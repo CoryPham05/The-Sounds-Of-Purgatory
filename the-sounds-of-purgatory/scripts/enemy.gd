@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var collision_damage: float = 10.0
 @export var damage_interval: float = 0.5
 @export var flash_duration: float = 0.2
+@export var damage_popup_scene: PackedScene
 
 var hp: float
 var player: Node2D = null
@@ -36,11 +37,21 @@ func _physics_process(delta: float) -> void:
 				break
 
 
-func take_damage(damage: float) -> void:
+func take_damage(damage: float, 
+hit_pos: Vector2 = global_position) -> void:
 	hp -= damage
 	flash_hit()
+	spawn_damage_popup(damage, hit_pos)
 	if hp <= 0.0:
 		queue_free()
+		
+func spawn_damage_popup(amount: float, spawn_pos: Vector2) -> void:
+	if not damage_popup_scene:
+		return
+	var popup := damage_popup_scene.instantiate()
+	popup.global_position = spawn_pos
+	get_tree().current_scene.add_child(popup)
+	popup.setup(amount)
 
 func flash_hit() -> void:
 	if sprite and sprite.material is ShaderMaterial:

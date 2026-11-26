@@ -7,7 +7,8 @@ extends Node2D
 var time_remaining: float
 
 @onready var player: CharacterBody2D = $Player
-@onready var health: Label = $HUD/HealthLabel
+@onready var health_bar: ProgressBar = $HUD/HealthBar
+@onready var health_label: Label = $HUD/HealthBar/HealthLabel
 @onready var timer_label: Label = $HUD/TimerLabel
 
 func _ready() -> void:
@@ -35,7 +36,9 @@ func timeout() -> void:
 	add_child(enemy)
 
 func health_change(current_hp: float, max_hp: float) -> void:
-	health.text = "HP: %d / %d" % [current_hp, max_hp]
+	health_bar.max_value = max_hp
+	health_bar.value = clampf(current_hp, 0.0, max_hp)
+	health_label.text = "%d/%d" % [roundi(clampf(current_hp, 0.0, max_hp)), roundi(max_hp)]
 
 func update_timer_ui() -> void:
 	var total_seconds := ceili(time_remaining)

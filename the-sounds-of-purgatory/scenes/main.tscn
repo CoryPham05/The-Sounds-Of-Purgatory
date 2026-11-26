@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://bvovoabc6swb3" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemy.tscn" id="2_jyhfs"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(1, 0.31616944, 0.32081592, 1)
+
 [node name="Main" type="Node2D" unique_id=1203570165]
 script = ExtResource("1_sugp2")
 enemy_scene = ExtResource("2_jyhfs")
@@ -16,14 +19,24 @@ autostart = true
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=464093868]
 
-[node name="HealthLabel" type="Label" parent="HUD" unique_id=43203406]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 60.0
-offset_bottom = 43.0
-
 [node name="TimerLabel" type="Label" parent="HUD" unique_id=65073894]
 offset_left = 540.0
 offset_top = 20.0
 offset_right = 580.0
 offset_bottom = 43.0
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=226390071]
+offset_right = 220.0
+offset_bottom = 28.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_sugp2")
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HUD/HealthBar" unique_id=43203406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
