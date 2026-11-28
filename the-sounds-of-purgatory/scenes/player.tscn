@@ -30,3 +30,8 @@ shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
 script = ExtResource("2_g2els")
+
+[node name="DashTrail" type="Line2D" parent="." unique_id=1410110618]
+z_index = -1
+width = 20.0
+default_color = Color(0.13725491, 1, 1, 1)

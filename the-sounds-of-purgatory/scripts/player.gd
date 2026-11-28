@@ -4,50 +4,111 @@ signal health_change(current_hp: float, max_hp: float)
 signal death
 
 @export var speed: float = 250.0
+
+# Dash settings
 @export var dash_speed: float = 600.0
-@export var dash_duration: float = 0.15
+@export var dash_duration: float = 0.3
+@export var dash_cooldown: float = 1.2
+
+# Trail Settings
+@export var max_trail_points: int = 14
+@export var trail_fade_duration: float = 0.18
 
 @export var max_hp: float = 100.0
 @export var attack_rate: float = 0.25
 @export var projectile_scene: PackedScene
 
 var hp: float
+
 var is_dashing: bool = false
 var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+var dash_direction: Vector2 = Vector2.ZERO
+
+var trail_fade_timer: float = 0.0
 var attack_cd: float = 0.0
 
+@onready var dash_trail: Line2D = $DashTrail
 
 func _ready() -> void:
 	hp = max_hp
 	health_change.emit(hp, max_hp)
+	
+	# This makes the trail points use the world coordinates
+	dash_trail.top_level = true
+	dash_trail.global_position = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
-	# Dash timing
-	if is_dashing:
-		dash_timer -= delta
-		if dash_timer <= 0.0:
-			is_dashing = false
-			
+	# Cooldown 
+	if dash_cooldown_timer > 0.0:
+		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
+	
+	# Attack Cooldown
 	if attack_cd > 0.0:
 		attack_cd -= delta
+	
+	# Dash Duration
+	if is_dashing:
+		dash_timer -= delta
+	
+		if dash_timer <= 0.0:
+			is_dashing = false
+			trail_fade_timer = trail_fade_duration
 
 	# Directional Input (WASD)
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	# Dash
-	if Input.is_action_just_pressed("dash") and not is_dashing and input_dir != Vector2.ZERO:
+	# Starting the dash
+	if (
+		Input.is_action_just_pressed("dash") 
+		and not is_dashing 
+		and dash_cooldown_timer <= 0.0
+		and input_dir != Vector2.ZERO
+	):
 		is_dashing = true
 		dash_timer = dash_duration
-
-	# Velocity
-	var current_speed = dash_speed if is_dashing else speed
-	if input_dir != Vector2.ZERO:
-		velocity = input_dir.normalized() * current_speed
-	else:
-		velocity = Vector2.ZERO
-
+		dash_cooldown_timer = dash_cooldown
+		
+		# Lock the player into the dash direction (No strafing while dashing)
+		dash_direction = input_dir.normalized()
+		
+		# Reset the trail
+		dash_trail.clear_points()
+		dash_trail.modulate.a = 1.0
+		trail_fade_timer = 0.0
+		
+	# Velocity 
+	if is_dashing: 
+		velocity = dash_direction * dash_speed
+		
+		# Record the trail position
+		dash_trail.add_point(global_position)
+		
+		# Limit the trail length (so it isn't infitietly long)
+		while dash_trail.get_point_count() > max_trail_points:
+			dash_trail.remove_point(0)
+			
+	else: 
+		velocity = input_dir.normalized() * speed
+	
 	move_and_slide()
+	
+	# Fade the trail after the dash
+	if not is_dashing and trail_fade_timer > 0.0:
+		trail_fade_timer -= delta
+		
+		var alpha := clampf(
+			trail_fade_timer / trail_fade_duration,
+			0.0,
+			1.0
+		)
+		
+		dash_trail.modulate.a = alpha
+		
+		if trail_fade_timer <= 0.0:
+			dash_trail.clear_points()
+			dash_trail.modulate.a = 1.0
 	
 	# Cursor
 	var mouse_pos := get_global_mouse_position()
