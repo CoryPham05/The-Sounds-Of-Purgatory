@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dhonrbs784iye" path="res://icon.svg" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://bb4i4p2s5git3" path="res://scripts/enemy.gd" id="1_md0e3"]
 [ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_4ra3w"]
+
 [ext_resource type="PackedScene" uid="uid://c8xq2tuna13u4" path="res://scenes/damage_calculated.tscn" id="2_5uy6h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_softn"]
@@ -15,7 +16,7 @@ shader_parameter/flash_amount = 0.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_k10nl"]
 radius = 41.01219
 
-[node name="Enemy" type="CharacterBody2D" unique_id=781956685]
+[node name="Enemy" type="CharacterBody2D" unique_id=781956685 groups=["enemies"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_md0e3")
