@@ -8,6 +8,10 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks/path="res://assets/fmod/Desktop"
+
 [application]
 
 config/name="The Sounds Of Purgatory"
@@ -15,10 +19,18 @@ run/main_scene="uid://c6wgte5s3lhby"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Conductor="*uid://c38qkhyv00b5s"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/fmod/plugin.cfg")
 
 [input]
 

@@ -10,6 +10,15 @@ signal death
 @export var dash_duration: float = 0.3
 @export var dash_cooldown: float = 1.2
 
+@export var perfect_dash_color: Color = Color("f4e153b8")
+@export var perfect_dash_duration_multiplier: float = 1.0
+
+@export var good_dash_color: Color = Color("877a39b8")
+@export var good_dash_duration_multiplier: float = 0.5
+
+@export var miss_dash_color: Color = Color("3a3404b8")
+@export var miss_dash_duration_multiplier: float = 0.25
+
 # Trail Settings
 @export var max_trail_points: int = 14
 @export var trail_fade_duration: float = 0.18
@@ -27,6 +36,10 @@ var dash_direction: Vector2 = Vector2.ZERO
 
 var trail_fade_timer: float = 0.0
 var attack_cd: float = 0.0
+
+var perfect_damage_multiplier: float = 1.5
+var good_damage_multiplier: float = 1.0
+var miss_damage_multiplier: float = 0.5
 
 @onready var dash_trail: Line2D = $DashTrail
 
@@ -66,9 +79,29 @@ func _physics_process(delta: float) -> void:
 		and dash_cooldown_timer <= 0.0
 		and input_dir != Vector2.ZERO
 	):
+		var dash_judgement : TimingJudge.TimingGrade = TimingJudge.evaluate(Conductor.get_song_position_ms(), Conductor.last_beat_ms, Conductor.current_tempo)
+		
 		is_dashing = true
-		dash_timer = dash_duration
-		dash_cooldown_timer = dash_cooldown
+		match dash_judgement:
+			TimingJudge.TimingGrade.PERFECT:
+				#Perfect Dash = Cooldown refund
+				dash_cooldown_timer = 0.01;
+				
+				dash_timer = dash_duration
+				dash_trail.default_color = perfect_dash_color
+			TimingJudge.TimingGrade.GOOD:
+				dash_cooldown_timer = dash_cooldown;
+				
+				dash_timer = dash_duration * good_dash_duration_multiplier
+				dash_trail.default_color = good_dash_color
+			TimingJudge.TimingGrade.MISS:
+				
+				dash_timer = dash_duration * miss_dash_duration_multiplier
+				dash_cooldown_timer = dash_cooldown
+				dash_trail.default_color = miss_dash_color
+
+		
+
 		
 		# Lock the player into the dash direction (No strafing while dashing)
 		dash_direction = input_dir.normalized()
@@ -124,9 +157,27 @@ func shoot() -> void:
 	if not projectile_scene:
 		return
 
+	var timing_judgement : TimingJudge.TimingGrade = TimingJudge.evaluate(
+	Conductor.get_song_position_ms(), 
+	Conductor.last_beat_ms, 
+	Conductor.current_tempo
+	)
+	
 	attack_cd = attack_rate
 	var bullet := projectile_scene.instantiate()
 	bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
+	
+	match timing_judgement:
+		TimingJudge.TimingGrade.PERFECT:
+			print("Perfect")
+			bullet.damage *= perfect_damage_multiplier
+		TimingJudge.TimingGrade.GOOD:
+			print("Good")
+			bullet.damage *= good_damage_multiplier
+		TimingJudge.TimingGrade.MISS:
+			print("Miss")
+			bullet.damage *= miss_damage_multiplier
+
 	get_tree().current_scene.add_child(bullet)
 
 

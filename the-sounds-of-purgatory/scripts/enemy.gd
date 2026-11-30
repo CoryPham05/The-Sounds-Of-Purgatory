@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # Movement settings
-# Can change to be faster/slwoer depending on 
+# Can change to be faster/slower depending on 
 # pace of the game
 @export var speed: float = 100.0
 @export var preferred_distance: float = 190.0
@@ -46,6 +46,8 @@ var normal_modulate: Color
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 
 func _ready() -> void:
+	Conductor.beat_occurred.connect(_on_beat_occurred);
+	
 	hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
 	
@@ -105,7 +107,8 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			
 			if state_timer <= 0.0:
-				change_state(AIState.LUNGE, lunge_duration)
+				print("Waiting for beat to lunge")
+				state_timer = INF
 			
 		
 		AIState.LUNGE:
@@ -172,3 +175,8 @@ func flash_hit() -> void:
 		
 		flash_tween = create_tween()
 		flash_tween.tween_property(sprite.material, "shader_parameter/flash_amount", 0.0, flash_duration)
+		
+func _on_beat_occurred(beat:int, bar:int) -> void:
+	match current_state:
+		AIState.WINDUP:
+			change_state(AIState.LUNGE, lunge_duration)
