@@ -1,3 +1,4 @@
+class_name Enemy
 extends CharacterBody2D
 
 # Movement settings
@@ -17,6 +18,10 @@ extends CharacterBody2D
 # Health and Collision
 @export var max_hp: float = 50.0
 @export var collision_damage: float = 10.0
+
+#EXP Gain
+@export var exp_reward: float = 10.0
+
 # May need to modify how often the damage ticks
 @export var damage_interval: float = 0.8
 @export var flash_duration: float = 0.2
@@ -151,8 +156,10 @@ func take_damage(damage: float, hit_pos: Vector2 = global_position) -> void:
 	spawn_damage_popup(damage, hit_pos)
 
 	if hp <= 0.0:
+		if is_instance_valid(player) and player.has_method("gain_exp"):
+			player.gain_exp(exp_reward)
+			
 		queue_free()
-
 
 func spawn_damage_popup(amount: float, spawn_pos: Vector2) -> void:
 	if not damage_popup_scene:

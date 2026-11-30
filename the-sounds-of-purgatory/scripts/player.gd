@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 signal health_change(current_hp: float, max_hp: float)
 signal death
+signal exp_changed(current_exp: float, exp_to_next_level: float, current_level: int)
+signal leveled_up(new_level: int)
 
 @export var speed: float = 250.0
 
@@ -14,9 +16,18 @@ signal death
 @export var max_trail_points: int = 14
 @export var trail_fade_duration: float = 0.18
 
+#HP and Attack Rate
 @export var max_hp: float = 100.0
 @export var attack_rate: float = 0.25
 @export var projectile_scene: PackedScene
+
+#EXP base growth and value
+@export var base_exp_to_level: float = 30.0
+@export var exp_growth_factor: float = 1.25
+
+var level: int = 1
+var current_exp: float = 0.0
+var exp_to_next_level: float
 
 var hp: float
 
@@ -31,8 +42,13 @@ var attack_cd: float = 0.0
 @onready var dash_trail: Line2D = $DashTrail
 
 func _ready() -> void:
+	# set hp
 	hp = max_hp
 	health_change.emit(hp, max_hp)
+	
+	# set exp
+	exp_to_next_level = base_exp_to_level
+	exp_changed.emit(current_exp, exp_to_next_level, level)
 	
 	# This makes the trail points use the world coordinates
 	dash_trail.top_level = true
@@ -136,3 +152,17 @@ func take_damage(damage: float) -> void:
 	if hp <= 0.0:
 		death.emit()
 		queue_free()
+
+func gain_exp(amount: float) -> void:
+	if amount <= 0.0:
+		return
+
+	current_exp += amount
+
+	while current_exp >= exp_to_next_level:
+		current_exp -= exp_to_next_level
+		level += 1
+		exp_to_next_level = snappedf(base_exp_to_level * pow(exp_growth_factor, level - 1), 1.0)
+		leveled_up.emit(level)
+
+	exp_changed.emit(current_exp, exp_to_next_level, level)
