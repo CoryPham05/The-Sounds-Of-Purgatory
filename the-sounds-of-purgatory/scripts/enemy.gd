@@ -1,20 +1,6 @@
 class_name Enemy
 extends CharacterBody2D
 
-# Movement settings
-# Can change to be faster/slower depending on 
-# pace of the game
-@export var speed: float = 100.0
-@export var preferred_distance: float = 190.0
-@export var strafe_speed: float = 120.0
-
-# Attack settings
-# Change the time to make attacks faster/slwoer
-@export var lunge_speed: float = 420.0
-@export var windup_duration: float = 0.55
-@export var lunge_duration: float = 0.28
-@export var recovery_duration: float = 0.8
-
 # Health and Collision
 @export var max_hp: float = 50.0
 # This is initially set to zero, but enemy type will change it
@@ -38,8 +24,6 @@ var normal_modulate: Color
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 
 func _ready() -> void:
-	Conductor.beat_occurred.connect(_on_beat_occurred);
-	
 	hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
 	
@@ -59,58 +43,6 @@ func _physics_process(delta: float) -> void:
 	# This is to let the child enemy handle it's own AI behavior
 	_update_ai(delta)
 	
-	match current_state:
-		
-		AIState.APPROACH:
-			velocity = to_player * speed
-			
-			if distance <= preferred_distance:
-				change_state(AIState.STRAFE, randf_range(1.0, 2.0))
-
-		AIState.STRAFE:
-			if distance > preferred_distance + 45.0:
-				change_state(AIState.APPROACH)
-	
-			else:
-				var tangent := Vector2(
-					-to_player.y,
-					to_player.x
-				) * orbit_direction
-				
-				var radial := Vector2.ZERO
-				
-				if distance < preferred_distance - 35.0:
-					radial = -to_player * 0.7
-					
-				velocity = (tangent + radial).normalized() * strafe_speed
-				
-				if state_timer <= 0.0:
-					lunge_direction = to_player
-					change_state(AIState.WINDUP, windup_duration)
-					
-		AIState.WINDUP:
-			velocity = Vector2.ZERO
-			
-			if state_timer <= 0.0:
-				print("Waiting for beat to lunge")
-				state_timer = INF
-			
-		
-		AIState.LUNGE:
-			velocity = lunge_direction * lunge_speed
-			
-			if state_timer <= 0.0:
-				change_state(AIState.RECOVER, recovery_duration)
-			
-		AIState.RECOVER:
-			velocity = Vector2.ZERO
-			
-			if state_timer <= 0.0:
-				if distance <= preferred_distance + 45.0:
-					change_state(AIState.STRAFE, randf_range(1.0, 2.0))
-				else:
-					change_state(AIState.APPROACH)
-		
 	move_and_slide()
 	
 	_handle_contact_damage()
@@ -164,8 +96,3 @@ func flash_hit() -> void:
 		
 		flash_tween = create_tween()
 		flash_tween.tween_property(sprite.material, "shader_parameter/flash_amount", 0.0, flash_duration)
-		
-func _on_beat_occurred(beat:int, bar:int) -> void:
-	match current_state:
-		AIState.WINDUP:
-			change_state(AIState.LUNGE, lunge_duration)
