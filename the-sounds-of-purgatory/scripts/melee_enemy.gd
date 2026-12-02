@@ -57,7 +57,10 @@ func _update_ai(delta: float) -> void:
 				change_state(AIState.APPROACH)
 	
 			else:
-				var tangent := Vector2(-to_player.y, to_player.x) * orbit_direction
+				var tangent := Vector2(
+					-to_player.y,
+					to_player.x
+				) * orbit_direction
 				
 				var radial := Vector2.ZERO
 				
@@ -72,9 +75,9 @@ func _update_ai(delta: float) -> void:
 					
 		AIState.WINDUP:
 			velocity = Vector2.ZERO
-			
 			if state_timer <= 0.0:
-				change_state(AIState.LUNGE, lunge_duration)
+				print("Waiting for beat to lunge")
+				state_timer = INF
 			
 		
 		AIState.LUNGE:
@@ -103,3 +106,8 @@ func change_state(new_state: AIState, duration: float = 0.0) -> void:
 		
 		else:
 			sprite.modulate = normal_modulate
+			
+func _on_beat_occurred(_beat:int, _bar:int) -> void:
+	match current_state:
+		AIState.WINDUP:
+			change_state(AIState.LUNGE, lunge_duration)
