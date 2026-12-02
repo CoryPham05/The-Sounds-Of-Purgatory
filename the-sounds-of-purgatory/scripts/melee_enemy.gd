@@ -15,6 +15,9 @@ extends Enemy
 @export var lunge_duration: float = 0.28
 @export var recovery_duration: float = 0.8
 
+@export var normal_texture: Texture2D
+@export var windup_texture: Texture2D
+
 # States of the AI
 enum AIState {
 	APPROACH,
@@ -44,6 +47,8 @@ func _update_ai(delta: float) -> void:
 	var to_player := global_position.direction_to(player.global_position)
 	var distance := global_position.distance_to(player.global_position)
 	
+	sprite.flip_h = player.global_position.x < global_position.x
+	
 	match current_state:
 		
 		AIState.APPROACH:
@@ -57,7 +62,10 @@ func _update_ai(delta: float) -> void:
 				change_state(AIState.APPROACH)
 	
 			else:
-				var tangent := Vector2(-to_player.y, to_player.x) * orbit_direction
+				var tangent := Vector2(
+					-to_player.y,
+					to_player.x
+				) * orbit_direction
 				
 				var radial := Vector2.ZERO
 				
@@ -72,9 +80,9 @@ func _update_ai(delta: float) -> void:
 					
 		AIState.WINDUP:
 			velocity = Vector2.ZERO
-			
 			if state_timer <= 0.0:
-				change_state(AIState.LUNGE, lunge_duration)
+				print("Waiting for beat to lunge")
+				state_timer = INF
 			
 		
 		AIState.LUNGE:
@@ -86,6 +94,7 @@ func _update_ai(delta: float) -> void:
 		AIState.RECOVER:
 			velocity = Vector2.ZERO
 			
+			sprite.texture = normal_texture
 			if state_timer <= 0.0:
 				if distance <= preferred_distance + 45.0:
 					change_state(AIState.STRAFE, randf_range(1.0, 2.0))
@@ -98,8 +107,13 @@ func change_state(new_state: AIState, duration: float = 0.0) -> void:
 		
 		if new_state == AIState.WINDUP:
 			# Visual warning before lunging. 
-			# Would need to change if enemy has attack sprite
-			sprite.modulate = Color(1.0, 0.65, 0.2, 1.0)
+			# Enemy has attack sprite
+			sprite.texture = windup_texture
 		
 		else:
 			sprite.modulate = normal_modulate
+			
+func _on_beat_occurred(_beat:int, _bar:int) -> void:
+	match current_state:
+		AIState.WINDUP:
+			change_state(AIState.LUNGE, lunge_duration)
