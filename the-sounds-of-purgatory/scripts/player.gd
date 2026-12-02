@@ -185,13 +185,13 @@ func shoot() -> void:
 	
 	match timing_judgement:
 		TimingJudge.TimingGrade.PERFECT:
-			print("Perfect")
+			#print("Perfect")
 			bullet.damage *= perfect_damage_multiplier
 		TimingJudge.TimingGrade.GOOD:
-			print("Good")
+			#print("Good")
 			bullet.damage *= good_damage_multiplier
 		TimingJudge.TimingGrade.MISS:
-			print("Miss")
+			#print("Miss")
 			bullet.damage *= miss_damage_multiplier
 
 	get_tree().current_scene.add_child(bullet)
