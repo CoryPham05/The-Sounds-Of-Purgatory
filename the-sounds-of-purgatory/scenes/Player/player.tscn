@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4k8o5x58bu1d" path="res://scripts/player.gd" id="1_dqkch"]
 [ext_resource type="Script" uid="uid://blye4j317gjut" path="res://scripts/camera_control.gd" id="2_g2els"]
-[ext_resource type="Texture2D" uid="uid://74ucxjmpf6by" path="res://assets/sprites/main_character_sprite.png" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://74ucxjmpf6by" path="res://assets/sprites/MC and Projectiles/main_character_sprite.png" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://1lk35if1nqwg" path="res://scenes/Player/projectile.tscn" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://b4q6hs8feuw8q" path="res://scripts/Music & Rhythm/timing_indicator.gd" id="5_tuyoq"]
 
@@ -30,6 +30,7 @@ scale = Vector2(0.6, 0.8)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
+zoom = Vector2(0.6, 0.6)
 script = ExtResource("2_g2els")
 
 [node name="DashTrail" type="Line2D" parent="." unique_id=1410110618]

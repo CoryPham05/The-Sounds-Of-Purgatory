@@ -1,6 +1,9 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal hit(damage: float, hit_pos: Vector2)
+signal enemy_death(enemy: Enemy)
+
 # Health and Collision
 @export var max_hp: float = 50.0
 # This is initially set to zero, but enemy type will change it
@@ -71,13 +74,15 @@ func _handle_contact_damage() -> void:
 
 func take_damage(damage: float, hit_pos: Vector2 = global_position) -> void:
 	hp -= damage
+	hit.emit(damage, hit_pos)
 	flash_hit()
 	spawn_damage_popup(damage, hit_pos)
 
 	if hp <= 0.0:
 		if is_instance_valid(player) and player.has_method("gain_exp"):
 			player.gain_exp(exp_reward)
-			
+
+		enemy_death.emit(self)
 		queue_free()
 
 func spawn_damage_popup(amount: float, spawn_pos: Vector2) -> void:
