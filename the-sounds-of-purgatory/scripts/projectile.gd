@@ -1,17 +1,17 @@
 extends Area2D
 
-
-@export var speed: float = 650.0
-@export var damage: float = 15.0
+var speed: float = 650.0
+var damage: float = 15.0
 
 func _ready() -> void:
+	speed = PlayerStats.projectile_speed
+	if damage <= 0.0:
+		damage = PlayerStats.projectile_damage
 	body_entered.connect(_on_body_entered)
 	$VisibleOnScreenNotifier2D.screen_exited.connect(queue_free)
 
-
 func _physics_process(delta: float) -> void:
 	position += transform.x * speed * delta
-
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
