@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://duughygohudq4"]
+
+[ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemies/enemy.tscn" id="1_4ymlp"]
+[ext_resource type="Script" uid="uid://b5tv82px34xr4" path="res://scripts/Enemies/minion_enemy.gd" id="2_g3y3f"]
+[ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_u4low"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4low"]
+resource_local_to_scene = true
+shader = ExtResource("2_u4low")
+shader_parameter/flash_amount = 0.0
+
+[node name="MinionEnemy" unique_id=781956685 instance=ExtResource("1_4ymlp")]
+script = ExtResource("2_g3y3f")
+speed = 145.0
+max_hp = 20.0
+exp_reward = 0.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+material = SubResource("ShaderMaterial_u4low")

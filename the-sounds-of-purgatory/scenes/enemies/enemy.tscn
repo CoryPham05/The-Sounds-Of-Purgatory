@@ -19,6 +19,9 @@ radius = 41.01219
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_md0e3")
+max_hp = 70.0
+collision_damage = 5.0
+exp_reward = 25.0
 damage_popup_scene = ExtResource("2_5uy6h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1482777339]

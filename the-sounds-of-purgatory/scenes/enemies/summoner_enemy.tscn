@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://5b3eqopv6uch"]
+
+[ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemies/enemy.tscn" id="1_8c6u1"]
+[ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_2hx34"]
+[ext_resource type="Script" uid="uid://bahmqs5q80cth" path="res://scripts/Enemies/summoner_enemy.gd" id="2_h2skj"]
+[ext_resource type="PackedScene" uid="uid://duughygohudq4" path="res://scenes/enemies/minion_enemy.tscn" id="3_h2skj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j52ew"]
+resource_local_to_scene = true
+shader = ExtResource("2_2hx34")
+shader_parameter/flash_amount = 0.0
+
+[node name="SummonerEnemy" unique_id=781956685 instance=ExtResource("1_8c6u1")]
+script = ExtResource("2_h2skj")
+speed = 80.0
+preferred_distance = 450.0
+distance_tolerance = 40.0
+minion_scene = ExtResource("3_h2skj")
+max_minions = 4
+minions_per_summon = 2
+beats_between_summons = 4
+
+[node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+material = SubResource("ShaderMaterial_j52ew")

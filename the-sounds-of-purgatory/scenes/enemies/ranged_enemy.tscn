@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj1c46utpddu0" path="res://scripts/Enemies/ranged_enemy.gd" id="1_d5ppq"]
 [ext_resource type="PackedScene" uid="uid://pefajaqapob2" path="res://scenes/enemies/enemy_projectile.tscn" id="2_yiki0"]
+[ext_resource type="PackedScene" uid="uid://c8xq2tuna13u4" path="res://scenes/damage_calculated.tscn" id="3_fejvx"]
 [ext_resource type="Texture2D" uid="uid://ek1wgjnpsvm7" path="res://assets/sprites/meleeEnemy/melee.png" id="3_g1mby"]
 [ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="5_wqnc6"]
 
@@ -16,11 +17,15 @@ shader_parameter/flash_amount = 0.0
 radius = 41.01219
 
 [node name="RangedEnemy" type="CharacterBody2D" unique_id=1160219915]
+collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_d5ppq")
+preferred_distance = 400.0
 projectile_scene = ExtResource("2_yiki0")
 max_hp = 40.0
 collision_damage = 5.0
 exp_reward = 15.0
+damage_popup_scene = ExtResource("3_fejvx")
 metadata/_custom_type_script = "uid://dj1c46utpddu0"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=298218375]
