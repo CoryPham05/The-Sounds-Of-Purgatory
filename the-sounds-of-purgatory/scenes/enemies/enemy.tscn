@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://l5oru0ildlbw"]
 
 [ext_resource type="Texture2D" uid="uid://dhonrbs784iye" path="res://icon.svg" id="1_7p1mj"]
-[ext_resource type="Script" uid="uid://bb4i4p2s5git3" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://bb4i4p2s5git3" path="res://scripts/Enemies/enemy.gd" id="1_md0e3"]
 [ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_4ra3w"]
-
 [ext_resource type="PackedScene" uid="uid://c8xq2tuna13u4" path="res://scenes/damage_calculated.tscn" id="2_5uy6h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_softn"]

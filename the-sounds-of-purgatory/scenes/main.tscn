@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c6wgte5s3lhby"]
 
-[ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://bvovoabc6swb3" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://8nekryejqwfv" path="res://scenes/enemies/melee_enemy.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://beto684rvbfob" path="res://scenes/enemies/ranged_enemy.tscn" id="3_jyhfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -12,7 +13,7 @@ bg_color = Color(0.6672357, 0.5030553, 0.104208775, 1)
 
 [node name="Main" type="Node2D" unique_id=1203570165]
 script = ExtResource("1_sugp2")
-enemy_scenes = Array[PackedScene]([ExtResource("2_sugp2")])
+enemy_scenes = Array[PackedScene]([ExtResource("2_sugp2"), ExtResource("3_jyhfs")])
 
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("1_o5qli")]
 
