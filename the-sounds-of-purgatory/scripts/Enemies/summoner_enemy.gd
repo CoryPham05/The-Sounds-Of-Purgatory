@@ -57,7 +57,7 @@ func _on_beat_occurred(_beat: int, _bar: int) -> void:
 				current_state = AIState.PREPARE_SUMMON
 				beats_until_summon = 1
 				# Change to the summon sprite whenever that gets made
-				sprite.modulate = Color(0.7, 0.3, 1.0)
+				sprite.modulate = Color(17.27, 12.053, 0.0, 1.0)
 		
 		AIState.PREPARE_SUMMON:
 			beats_until_summon -= 1
