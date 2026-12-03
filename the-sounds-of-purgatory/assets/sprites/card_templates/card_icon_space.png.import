@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4mp2m2dopi6y"
-path="res://.godot/imported/projectile.png-b30ac95c7332a01cec9cb5a32cb7793e.ctex"
+uid="uid://0dg18rx27t6i"
+path="res://.godot/imported/card_icon_space.png-c94af6961c3e0995682af202ffe506e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/projectile.png"
-dest_files=["res://.godot/imported/projectile.png-b30ac95c7332a01cec9cb5a32cb7793e.ctex"]
+source_file="res://assets/sprites/card_templates/card_icon_space.png"
+dest_files=["res://.godot/imported/card_icon_space.png-c94af6961c3e0995682af202ffe506e1.ctex"]
 
 [params]
 

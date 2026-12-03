@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8xq2tuna13u4"]
+
+[ext_resource type="Script" uid="uid://blddjyu0ey7tu" path="res://scripts/damage_displayed.gd" id="1_esui6"]
+[ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="2_l23to"]
+
+[node name="DamageDisplayed" type="Node2D" unique_id=2116649336]
+script = ExtResource("1_esui6")
+
+[node name="Label" type="Label" parent="." unique_id=1955740670]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_l23to")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1

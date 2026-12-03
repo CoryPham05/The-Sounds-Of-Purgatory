@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://74ucxjmpf6by"
-path="res://.godot/imported/main_character_sprite.png-4f3a4335397d186f97e997d5e60b6620.ctex"
+uid="uid://b17xr6wimvby6"
+path="res://.godot/imported/range.png-c1d820738d67414f69c9867bab2328d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/main_character_sprite.png"
-dest_files=["res://.godot/imported/main_character_sprite.png-4f3a4335397d186f97e997d5e60b6620.ctex"]
+source_file="res://assets/sprites/rangedEnemy/range.png"
+dest_files=["res://.godot/imported/range.png-c1d820738d67414f69c9867bab2328d8.ctex"]
 
 [params]
 

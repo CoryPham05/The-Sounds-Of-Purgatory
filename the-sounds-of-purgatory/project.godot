@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Conductor="*uid://c38qkhyv00b5s"
+PlayerStats="*uid://be8ue8uqyp06x"
 
 [display]
 

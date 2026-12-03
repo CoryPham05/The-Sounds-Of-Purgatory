@@ -13,6 +13,12 @@ var time_remaining: float
 @onready var exp_label: Label = $HUD/ExpBar/ExpLabel
 @onready var timer_label: Label = $HUD/TimerLabel
 
+@export var card_scene: PackedScene = preload("res://scenes/card.tscn")
+@export var card_pool: Array[CardData] = []
+
+@onready var level_up_screen: CanvasLayer = $LevelUpScreen
+@onready var card_container: Control = $LevelUpScreen/CardContainer
+
 func _ready() -> void:
 	time_remaining = wave_timer
 	$SpawnTimer.timeout.connect(timeout)
@@ -57,7 +63,43 @@ func _on_player_exp_changed(exp_val: float, needed_exp: float, current_lvl: int)
 
 func _on_player_leveled_up(new_level: int) -> void:
 	# cards shown here
+	open_card_selection()
 	print("Leveled up to %d!" % new_level)
+	
+func open_card_selection() -> void:
+	for child in card_container.get_children():
+		child.queue_free()
+
+	var pool_copy := card_pool.duplicate()
+	pool_copy.shuffle()
+
+	var draw_count := mini(3, pool_copy.size())
+	for i in range(draw_count):
+		var card_instance: Card = card_scene.instantiate()
+		card_container.add_child(card_instance)
+		card_instance.apply_data(pool_copy[i])
+		card_instance.card_selected.connect(_on_card_chosen)
+
+	level_up_screen.visible = true
+	get_tree().paused = true
+	
+func _on_card_chosen(chosen_card: Card) -> void:
+	if chosen_card and chosen_card.data:
+		apply_card_upgrade(chosen_card.data)
+
+	level_up_screen.visible = false
+	get_tree().paused = false
+
+	for child in card_container.get_children():
+		child.queue_free()
+
+func apply_card_upgrade(upgrade: CardData) -> void:
+	if upgrade == null:
+		return
+		
+	#apply upgrades
+	PlayerStats.apply_card(upgrade)
+	print("Selected upgrade: ", upgrade.card_name)
 	
 func update_timer_ui() -> void:
 	var total_seconds := ceili(time_remaining)
