@@ -36,25 +36,28 @@ func _on_beat_occurred(_beat:int, _bar:int):
 
 func _on_player_shot_fired(grade: TimingJudge.TimingGrade) -> void:
 	# update timing indicator
-	_consume_oldest_beat()
-	_spawn_hit_burst(grade, BurstKind.SHOT)
+	var start_scale := _consume_oldest_beat()
+	_spawn_hit_burst(grade, BurstKind.SHOT, start_scale)
 
 func _on_player_dashed(grade: TimingJudge.TimingGrade) -> void:
-	_consume_oldest_beat()
-	_spawn_hit_burst(grade, BurstKind.DASH)
+	var start_scale := _consume_oldest_beat()
+	_spawn_hit_burst(grade, BurstKind.DASH, start_scale)
 
-func _consume_oldest_beat() -> void:
+func _consume_oldest_beat() -> float:
 	if beats.is_empty():
-		return
+		return 1.0
 	var oldest: TimingIndicatorBeat = beats.front()
-	if Conductor.is_same_beat(oldest.get_ms_until_beat(), 0.0):
-		oldest.queue_free()
+	if not Conductor.is_same_beat(oldest.get_ms_until_beat(), 0.0):
+		return 1.0
+	oldest.queue_free()
+	return oldest.current_distance / points[2].x
 
-func _spawn_hit_burst(grade: TimingJudge.TimingGrade, kind: BurstKind) -> void:
+func _spawn_hit_burst(grade: TimingJudge.TimingGrade, kind: BurstKind, start_scale: float) -> void:
 	var burst := Line2D.new()
 	burst.points = points
 	burst.closed = true
 	burst.width = burst_width
+	burst.scale = Vector2.ONE * start_scale
 
 	var end_scale := 1.0
 	match grade:
@@ -73,6 +76,6 @@ func _spawn_hit_burst(grade: TimingJudge.TimingGrade, kind: BurstKind) -> void:
 	add_child(burst)
 
 	var tween := burst.create_tween().set_parallel()
-	tween.tween_property(burst, "scale", Vector2.ONE * end_scale, burst_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(burst, "scale", Vector2.ONE * start_scale * end_scale, burst_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(burst, "modulate:a", 0.0, burst_duration)
 	tween.chain().tween_callback(burst.queue_free)

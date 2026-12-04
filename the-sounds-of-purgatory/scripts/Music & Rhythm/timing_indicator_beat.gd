@@ -3,6 +3,8 @@ extends Line2D
 
 @export var starting_distance: float = 200.0
 @export var ending_distance: float = 90.0
+@export var fade_in_ms: float = 150.0
+@export var fade_out_ms: float = 200.0
 
 var current_distance: float = starting_distance
 var shrink_speed: float
@@ -31,6 +33,8 @@ func _process(delta: float) -> void:
 	# don't use song timestamp to avoid bug when song loops - joshua
 	var ms_past_beat: float = -get_ms_until_beat()
 	if ms_past_beat > 0.0:
-		modulate.a = 1.0 - ms_past_beat / TimingJudge.GOOD_WINDOW
-	if ms_past_beat > TimingJudge.GOOD_WINDOW:
+		modulate.a = maxf(1.0 - ms_past_beat / fade_out_ms, 0.0)
+	else:
+		modulate.a = minf(age_ms / fade_in_ms, 1.0)
+	if ms_past_beat > maxf(fade_out_ms, TimingJudge.GOOD_WINDOW):
 		queue_free()
