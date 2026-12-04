@@ -1,20 +1,15 @@
 extends Line2D
 
 @export var beat_indicator: PackedScene = preload("res://scenes/timing_indicator_beat.tscn")
+@export var approach_speed_scale: float = 1.0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Line2D initialized: ", get_instance_id())
-	Conductor.beat_occurred.connect(_on_beat_occurred);
-	pass # Replace with function body.
+	Conductor.beat_occurred.connect(_on_beat_occurred)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
-func _on_beat_occurred(_beat:int, _bar:int):
-	print(_beat)
+func _on_beat_occurred(_beat: int, _bar: int) -> void:
 	var beat_instance = beat_indicator.instantiate()
+	beat_instance.approach_speed_scale = approach_speed_scale
 	add_child(beat_instance)
-	pass

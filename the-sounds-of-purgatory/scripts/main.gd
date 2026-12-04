@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var enemy_scenes: Array[PackedScene] = []
-@export var spawn_dist: float = 650.0
+@export var spawn_dist: float = 1100.0
 @export var wave_timer: float = 50.0 
 
 var time_remaining: float

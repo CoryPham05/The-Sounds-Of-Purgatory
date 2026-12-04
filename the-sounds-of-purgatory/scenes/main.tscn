@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/golem.tres" id="5_choun"]
 [ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
+[ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -87,3 +88,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 36
 alignment = 1
+
+[node name="VFXManager" type="Node" parent="." unique_id=1981805011]
+unique_name_in_owner = true
+script = ExtResource("11_ya4ey")
