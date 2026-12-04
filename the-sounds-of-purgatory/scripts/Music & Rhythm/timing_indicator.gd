@@ -1,5 +1,8 @@
 extends Line2D
 
+# shot burst grows, dash burst shrinks
+enum BurstKind { SHOT, DASH }
+
 @export var beat_indicator: PackedScene = preload("res://scenes/timing_indicator_beat.tscn")
 
 @export var perfect_burst_color: Color = Color("f4e153")
@@ -34,7 +37,11 @@ func _on_beat_occurred(_beat:int, _bar:int):
 func _on_player_shot_fired(grade: TimingJudge.TimingGrade) -> void:
 	# update timing indicator
 	_consume_oldest_beat()
-	_spawn_hit_burst(grade)
+	_spawn_hit_burst(grade, BurstKind.SHOT)
+
+func _on_player_dashed(grade: TimingJudge.TimingGrade) -> void:
+	_consume_oldest_beat()
+	_spawn_hit_burst(grade, BurstKind.DASH)
 
 func _consume_oldest_beat() -> void:
 	if beats.is_empty():
@@ -43,7 +50,7 @@ func _consume_oldest_beat() -> void:
 	if Conductor.is_same_beat(oldest.get_ms_until_beat(), 0.0):
 		oldest.queue_free()
 
-func _spawn_hit_burst(grade: TimingJudge.TimingGrade) -> void:
+func _spawn_hit_burst(grade: TimingJudge.TimingGrade, kind: BurstKind) -> void:
 	var burst := Line2D.new()
 	burst.points = points
 	burst.closed = true
@@ -59,6 +66,9 @@ func _spawn_hit_burst(grade: TimingJudge.TimingGrade) -> void:
 			end_scale = good_burst_scale
 		TimingJudge.TimingGrade.MISS:
 			burst.default_color = miss_burst_color
+
+	if kind == BurstKind.DASH:
+		end_scale = 1.0 / end_scale
 
 	add_child(burst)
 

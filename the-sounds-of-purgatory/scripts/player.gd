@@ -5,6 +5,7 @@ signal death
 signal exp_changed(current_exp: float, exp_to_next_level: float, current_level: int)
 signal leveled_up(new_level: int)
 signal shot_fired(grade: TimingJudge.TimingGrade)
+signal dashed(grade: TimingJudge.TimingGrade)
 
 # Dash settings
 @export var dash_speed: float = 600.0
@@ -112,6 +113,8 @@ func _physics_process(delta: float) -> void:
 				dash_timer = dash_duration * miss_dash_duration_multiplier
 				dash_cooldown_timer = dash_cooldown
 				dash_trail.default_color = miss_dash_color
+
+		dashed.emit(dash_judgement)
 
 		# Lock the player into the dash direction (No strafing while dashing)
 		dash_direction = input_dir.normalized()
