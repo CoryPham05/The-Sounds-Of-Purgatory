@@ -2,6 +2,16 @@ extends Line2D
 
 @export var beat_indicator: PackedScene = preload("res://scenes/timing_indicator_beat.tscn")
 
+@export var perfect_burst_color: Color = Color("f4e153")
+@export var good_burst_color: Color = Color.WHITE
+@export var miss_burst_color: Color = Color("e0303a")
+@export var perfect_burst_scale: float = 1.4
+@export var good_burst_scale: float = 1.2
+@export var burst_duration: float = 0.25
+@export var burst_width: float = 6.0
+
+var beats: Array[TimingIndicatorBeat] = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("Line2D initialized: ", get_instance_id())
@@ -15,6 +25,44 @@ func _process(delta: float) -> void:
 
 func _on_beat_occurred(_beat:int, _bar:int):
 	print(_beat)
-	var beat_instance = beat_indicator.instantiate()
+	var beat_instance := beat_indicator.instantiate() as TimingIndicatorBeat
 	add_child(beat_instance)
+	beats.append(beat_instance)
+	beat_instance.tree_exited.connect(beats.erase.bind(beat_instance))
 	pass
+
+func _on_player_shot_fired(grade: TimingJudge.TimingGrade) -> void:
+	# update timing indicator
+	_consume_oldest_beat()
+	_spawn_hit_burst(grade)
+
+func _consume_oldest_beat() -> void:
+	if beats.is_empty():
+		return
+	var oldest: TimingIndicatorBeat = beats.front()
+	if Conductor.is_same_beat(oldest.get_ms_until_beat(), 0.0):
+		oldest.queue_free()
+
+func _spawn_hit_burst(grade: TimingJudge.TimingGrade) -> void:
+	var burst := Line2D.new()
+	burst.points = points
+	burst.closed = true
+	burst.width = burst_width
+
+	var end_scale := 1.0
+	match grade:
+		TimingJudge.TimingGrade.PERFECT:
+			burst.default_color = perfect_burst_color
+			end_scale = perfect_burst_scale
+		TimingJudge.TimingGrade.GOOD:
+			burst.default_color = good_burst_color
+			end_scale = good_burst_scale
+		TimingJudge.TimingGrade.MISS:
+			burst.default_color = miss_burst_color
+
+	add_child(burst)
+
+	var tween := burst.create_tween().set_parallel()
+	tween.tween_property(burst, "scale", Vector2.ONE * end_scale, burst_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(burst, "modulate:a", 0.0, burst_duration)
+	tween.chain().tween_callback(burst.queue_free)
