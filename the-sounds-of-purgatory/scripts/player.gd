@@ -4,6 +4,8 @@ signal health_change(current_hp: float, max_hp: float)
 signal death
 signal exp_changed(current_exp: float, exp_to_next_level: float, current_level: int)
 signal leveled_up(new_level: int)
+signal shot_fired(grade: TimingJudge.TimingGrade)
+signal dashed(grade: TimingJudge.TimingGrade)
 
 # Dash settings
 @export var dash_speed: float = 600.0
@@ -43,7 +45,10 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
 var trail_fade_timer: float = 0.0
+# if we decide to keep one shot per beat, we might not need attack_cd anymoore.
+# would require reworking some existing upgrades
 var attack_cd: float = 0.0
+var last_shot_beat_ms: float = -INF # for one shot per beat
 
 @onready var dash_trail: Line2D = $DashTrail
 
@@ -109,6 +114,8 @@ func _physics_process(delta: float) -> void:
 				dash_cooldown_timer = dash_cooldown
 				dash_trail.default_color = miss_dash_color
 
+		dashed.emit(dash_judgement)
+
 		# Lock the player into the dash direction (No strafing while dashing)
 		dash_direction = input_dir.normalized()
 
@@ -154,12 +161,20 @@ func _physics_process(delta: float) -> void:
 	$Sprite2D.flip_h = mouse_pos.x < global_position.x
 
 	# Attack
-	if Input.is_action_pressed("attack") and attack_cd <= 0.0:
+	if Input.is_action_just_pressed("attack") and attack_cd <= 0.0:
 		shoot()
 
 func shoot() -> void:
-	if not projectile_scene:
+	if not projectile_scene or Conductor.current_tempo <= 0.0:
 		return
+
+	# idea: each shot belongs to a beat. if the new shot is the same beat as
+	# the last shot, ignore it. - joshua
+	var nearest_beat_ms := Conductor.get_nearest_beat_ms()
+	if Conductor.is_same_beat(nearest_beat_ms, last_shot_beat_ms):
+		# tried firing twice on the same beat, ignore
+		return
+	last_shot_beat_ms = nearest_beat_ms
 
 	var timing_judgement : TimingJudge.TimingGrade = TimingJudge.evaluate(
 		Conductor.get_song_position_ms(),
@@ -173,6 +188,7 @@ func shoot() -> void:
 	bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
 
 	get_tree().current_scene.add_child(bullet)
+	shot_fired.emit(timing_judgement)
 
 func take_damage(damage: float) -> void:
 	hp = clampf(hp - damage, 0.0, max_hp)

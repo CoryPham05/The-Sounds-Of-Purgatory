@@ -44,3 +44,6 @@ closed = true
 width = 3.0
 default_color = Color(1, 1, 1, 0.23137255)
 script = ExtResource("5_tuyoq")
+
+[connection signal="dashed" from="." to="Line2D" method="_on_player_dashed"]
+[connection signal="shot_fired" from="." to="Line2D" method="_on_player_shot_fired"]
