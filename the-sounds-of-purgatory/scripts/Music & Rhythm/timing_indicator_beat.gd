@@ -5,18 +5,21 @@ extends Line2D
 @export var ending_distance: float = 90.0
 @export var fade_in_ms: float = 150.0
 @export var fade_out_ms: float = 200.0
+@export var approach_speed_scale: float = 1.0
 
-var current_distance: float = starting_distance
+var current_distance: float
 var shrink_speed: float
 var age_ms: float = 0.0
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	shrink_speed = (starting_distance - ending_distance) * Conductor.current_tempo / 60
+	var travel := (starting_distance - ending_distance) * approach_speed_scale
+	current_distance = ending_distance + travel
+	var beat_duration := 60.0 / Conductor.current_tempo
+	shrink_speed = travel / beat_duration
 
 func get_ms_until_beat() -> float:
 	return 60000.0 / Conductor.current_tempo - age_ms
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	age_ms += delta * 1000.0
 	current_distance = maxf(current_distance - shrink_speed * delta, ending_distance)

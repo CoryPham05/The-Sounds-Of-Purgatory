@@ -30,6 +30,7 @@ scale = Vector2(0.6, 0.8)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
+zoom = Vector2(0.6, 0.6)
 script = ExtResource("2_g2els")
 
 [node name="DashTrail" type="Line2D" parent="." unique_id=1410110618]
