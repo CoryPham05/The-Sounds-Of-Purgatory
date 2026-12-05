@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Maestro"
+description = "+30% Damage
++30% Fire Rate
++0.5x Perfect Damage"
+category = 1
+rarity = 3
+min_level = 6
+max_stacks = 1
+tags = Array[String](["attack", "perfect"])
+damage_bonus = 0.3
+fire_rate_bonus = 0.3
+perfect_timing_dmg_bonus = 0.5
