@@ -24,10 +24,12 @@ var time_remaining: float
 @export var hand_size: int = 3
 ## 0 = random run. Set a number to replay the same card draws (useful for testing).
 @export var run_seed: int = 0
+@export var card_pick_delay: float = 1.0 # seconds
 
 var card_deck: CardDeck
 # Level-ups waiting for a pick (gain_exp can level up several times at once)
 var pending_level_ups: int = 0
+var card_pick_unlock_ms: int = 0
 
 @onready var level_up_screen: CanvasLayer = $LevelUpScreen
 @onready var card_container: Control = $LevelUpScreen/CardContainer
@@ -122,8 +124,14 @@ func open_card_selection() -> void:
 
 	level_up_screen.visible = true
 	get_tree().paused = true
+	
+	card_pick_unlock_ms = Time.get_ticks_msec() + roundi(card_pick_delay * 1000.0)
 
 func _on_card_chosen(chosen_card: Card) -> void:
+	# ignore clicks pressed too fast (likely misclick)
+	if Time.get_ticks_msec() < card_pick_unlock_ms:
+		return
+
 	if chosen_card and chosen_card.data:
 		apply_card_upgrade(chosen_card.data)
 
