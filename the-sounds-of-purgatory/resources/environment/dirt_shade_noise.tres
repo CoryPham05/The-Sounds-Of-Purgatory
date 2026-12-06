@@ -1,0 +1,10 @@
+[gd_resource type="NoiseTexture2D" format=3 uid="uid://byhg1xiglg1qm"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dirt_shade_noise"]
+noise_type = 3
+frequency = 0.1
+fractal_octaves = 3
+
+[resource]
+noise = SubResource("FastNoiseLite_dirt_shade_noise")
+seamless = true
