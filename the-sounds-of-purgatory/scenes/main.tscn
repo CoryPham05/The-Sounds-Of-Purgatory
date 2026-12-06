@@ -13,6 +13,13 @@
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
 [ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
+[ext_resource type="Script" path="res://scripts/sfx/sfx_manager.gd" id="22_sfxmgr"]
+[ext_resource type="AudioStream" path="res://assets/sfx/ShootFail.wav" id="23_shotmiss"]
+[ext_resource type="AudioStream" path="res://assets/sfx/ShootGood.wav" id="24_shotgood"]
+[ext_resource type="AudioStream" path="res://assets/sfx/ShootPerfect.wav" id="25_shotperfect"]
+[ext_resource type="AudioStream" path="res://assets/sfx/EnemyHit.wav" id="26_enemyhit"]
+[ext_resource type="AudioStream" path="res://assets/sfx/EnemyDeath.wav" id="27_enemydeath"]
+[ext_resource type="AudioStream" path="res://assets/sfx/PlayerHit.wav" id="28_playerhit"]
 [ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="12_envmat"]
 [ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="13_gpn"]
 [ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="14_gsn"]
@@ -116,5 +123,15 @@ alignment = 1
 [node name="VFXManager" type="Node" parent="." unique_id=1981805011]
 unique_name_in_owner = true
 script = ExtResource("11_ya4ey")
+
+[node name="SFXManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("22_sfxmgr")
+shot_perfect_sound = ExtResource("25_shotperfect")
+shot_good_sound = ExtResource("24_shotgood")
+shot_miss_sound = ExtResource("23_shotmiss")
+enemy_hit_sound = ExtResource("26_enemyhit")
+enemy_death_sound = ExtResource("27_enemydeath")
+player_hurt_sound = ExtResource("28_playerhit")
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
