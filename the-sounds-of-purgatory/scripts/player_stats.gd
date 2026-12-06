@@ -23,6 +23,8 @@ var projectile_speed_bonus: float = 0.0
 var dash_cooldown_reduction: float = 0.0
 var miss_timing_dmg_bonus: float = 0.0
 var bullet_pierce_bonus: int = 0.0
+var good_window_multiplier: float = 1.0
+var perfect_window_multiplier: float = 1.0
 
 # Current computed values (updated whenever a card is applied)
 var player_speed: float = 250.0
@@ -32,6 +34,9 @@ var projectile_speed: float = 650.0
 var current_pt_mult: float = 1.5
 var current_miss_mult: float = 0.5
 var dash_cooldown_mult: float = 1.0
+var bullet_pierce: int = 1
+var good_window_ms: float = 100.0
+var perfect_window_ms: float = 50.0
 
 # Cards taken this run: CardData -> number of stacks
 var owned_cards: Dictionary = {}
@@ -41,9 +46,7 @@ var owned_cards: Dictionary = {}
 var perfects_since_level: int = 0
 var goods_since_level: int = 0
 var misses_since_level: int = 0
-var bullet_pierce: int = 1
 
-var 
 
 func _ready() -> void:
 	recalculate_stats()
@@ -73,6 +76,10 @@ func apply_card(upgrade: CardData) -> void:
 	projectile_speed_bonus += upgrade.projectile_speed_bonus
 	dash_cooldown_reduction += upgrade.dash_cooldown_reduction
 	miss_timing_dmg_bonus += upgrade.miss_timing_dmg_bonus
+	good_window_multiplier += upgrade.good_window_multiplier
+	perfect_window_multiplier += upgrade.perfect_window_multiplier
+	
+
 	recalculate_stats()
 
 func get_stacks(card: CardData) -> int:
@@ -85,9 +92,17 @@ func recalculate_stats() -> void:
 	projectile_speed = base_projectile_speed * maxf(0.1, 1.0 + projectile_speed_bonus)
 	current_pt_mult = perfect_damage_multiplier + perfect_timing_dmg_bonus
 	current_miss_mult = minf(miss_damage_multiplier + miss_timing_dmg_bonus, good_damage_multiplier)
+	
+	# Cap maximum windows
+	good_window_ms = max(base_good_window * good_window_multiplier, 200.0)
+	perfect_window_ms = max(base_perfect_window * perfect_window_multiplier, 100.0)
+	
+	
+	
 	# Never drop the dash cooldown below 25% of its base value
 	dash_cooldown_mult = maxf(0.25, 1.0 - dash_cooldown_reduction)
 	bullet_pierce = base_bullet_pierce + bullet_pierce_bonus
+	
 
 func get_shot_damage(timing_judgement: TimingJudge.TimingGrade) -> float:
 	var timing_mult := good_damage_multiplier
