@@ -47,10 +47,6 @@ dirt_objects = Array[ExtResource("16_so")]([ExtResource("18_rock")])
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("9_choun")]
 cheats_enabled = true
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id=632581054]
-wait_time = 1.5
-autostart = true
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=464093868]
 
 [node name="TimerLabel" type="Label" parent="HUD" unique_id=65073894]
@@ -114,5 +110,13 @@ alignment = 1
 [node name="VFXManager" type="Node" parent="." unique_id=1981805011]
 unique_name_in_owner = true
 script = ExtResource("11_ya4ey")
+
+[node name="WaveManager" type="Node" parent="." unique_id=1298440501]
+
+[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=632581054]
+wait_time = 1.5
+autostart = true
+
+[node name="SubwaveTimer" type="Timer" parent="WaveManager" unique_id=949035200]
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("20_gqmmt")]
