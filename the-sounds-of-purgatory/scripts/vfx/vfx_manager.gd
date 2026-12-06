@@ -5,6 +5,10 @@ extends Node
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
+	# player already exists in the tree
+	for node in get_tree().get_nodes_in_group("player"):
+		_on_node_added(node)
+
 func _on_node_added(node: Node) -> void:
 	# enemy does not know vfx exist, vfx observes when the
 	# enemy enters the scene and connects itself to the enemy
