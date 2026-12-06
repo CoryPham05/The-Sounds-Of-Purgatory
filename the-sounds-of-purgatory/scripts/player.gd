@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal health_change(current_hp: float, max_hp: float)
 signal death
+signal hurt(damage: float)
 signal exp_changed(current_exp: float, exp_to_next_level: float, current_level: int)
 signal leveled_up(new_level: int)
 signal shot_fired(grade: TimingJudge.TimingGrade)
@@ -211,7 +212,10 @@ func shoot() -> void:
 	var bullet := projectile_scene.instantiate()
 	bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
 	bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
+	bullet.grade = timing_judgement
 	PlayerStats.record_timing(timing_judgement)
+	
+	bullet.remaining_pierce = PlayerStats.bullet_pierce
 
 	get_tree().current_scene.add_child(bullet)
 	shot_fired.emit(timing_judgement)
@@ -221,6 +225,7 @@ func take_damage(damage: float) -> void:
 		return
 	hp = clampf(hp - damage, 0.0, max_hp)
 	health_change.emit(hp, max_hp)
+	hurt.emit(damage)
 	if hp <= 0.0:
 		death.emit()
 		queue_free()
