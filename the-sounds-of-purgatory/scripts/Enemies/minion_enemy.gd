@@ -9,8 +9,8 @@ func _update_ai(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 		
-	var to_player := global_position.direction_to(player.global_position)
+	var to_player := center().direction_to(player.center())
 	
 	velocity = to_player * speed
 	
-	sprite.flip_h = player.global_position.x < global_position.x
+	sprite.flip_h = player.center().x < center().x

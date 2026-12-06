@@ -18,7 +18,7 @@ signal enemy_death(enemy: Enemy)
 @export var damage_popup_scene: PackedScene
 
 var hp: float
-var player: Node2D = null
+var player: Player = null
 var damage_cd: float = 0.0
 var flash_tween: Tween = null
 var normal_modulate: Color
@@ -30,7 +30,7 @@ func _ready() -> void:
 	Conductor.beat_occurred.connect(_on_beat_occurred);
 	
 	hp = max_hp
-	player = get_tree().get_first_node_in_group("player")
+	player = get_tree().get_first_node_in_group("player") as Player
 	
 	if sprite: 
 		normal_modulate = sprite.modulate
@@ -52,6 +52,12 @@ func _physics_process(delta: float) -> void:
 	
 	_handle_contact_damage()
 
+# body center
+func center() -> Vector2:
+	var c := get_node_or_null("Center") as Node2D
+	return c.global_position if c else global_position
+
+
 func _update_ai(_delta: float) -> void:
 	# Base enemy has no specific movement behavior.
 	# The pass goes to whatever enemy type it needs to
@@ -72,7 +78,10 @@ func _handle_contact_damage() -> void:
 			damage_cd = damage_interval
 			break
 
-func take_damage(damage: float, hit_pos: Vector2 = global_position) -> void:
+func take_damage(damage: float, hit_pos: Vector2 = Vector2.INF) -> void:
+	if hit_pos == Vector2.INF:
+		# no hit position given, use the body center
+		hit_pos = center()
 	hp -= damage
 	hit.emit(damage, hit_pos)
 	flash_hit()

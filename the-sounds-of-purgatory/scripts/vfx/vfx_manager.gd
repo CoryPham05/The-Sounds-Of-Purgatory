@@ -12,7 +12,7 @@ func _on_node_added(node: Node) -> void:
 	if node is Enemy:
 		node.enemy_death.connect(spawn_death_effect)
 
-func spawn_death_effect(enemy: Node2D) -> void:
+func spawn_death_effect(enemy: Enemy) -> void:
 	var effect := death_effect_scene.instantiate()
-	effect.global_position = enemy.global_position
+	effect.global_position = enemy.center()
 	get_tree().current_scene.add_child(effect)

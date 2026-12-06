@@ -15,6 +15,7 @@ script = ExtResource("1_dqkch")
 projectile_scene = ExtResource("3_qhqgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=899049776]
+position = Vector2(0, -50)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_dqkch")
 
@@ -25,11 +26,15 @@ position = Vector2(160, 0)
 scale = Vector2(4, 4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1499298559]
-position = Vector2(0, -0.5)
+position = Vector2(0, -50.5)
 scale = Vector2(0.6, 0.8)
 shape = SubResource("RectangleShape2D_0wfyh")
 
+[node name="Center" type="Marker2D" parent="."]
+position = Vector2(0, -50)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
+position = Vector2(0, -50)
 zoom = Vector2(0.6, 0.6)
 script = ExtResource("2_g2els")
 
@@ -39,6 +44,7 @@ width = 20.0
 default_color = Color(0.13725491, 1, 1, 1)
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1936191300]
+position = Vector2(0, -50)
 points = PackedVector2Array(-100, 0, 0, 100, 100, 0, 0, -100)
 closed = true
 width = 3.0

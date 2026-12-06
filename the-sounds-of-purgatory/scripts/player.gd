@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 signal health_change(current_hp: float, max_hp: float)
@@ -129,7 +130,7 @@ func _physics_process(delta: float) -> void:
 		velocity = dash_direction * dash_speed
 
 		# Record the trail position
-		dash_trail.add_point(global_position)
+		dash_trail.add_point($Center.global_position)
 
 		# Limit the trail length (so it isn't infinitely long)
 		while dash_trail.get_point_count() > max_trail_points:
@@ -210,3 +211,8 @@ func gain_exp(amount: float) -> void:
 		leveled_up.emit(level)
 
 	exp_changed.emit(current_exp, exp_to_next_level, level)
+
+
+# body center
+func center() -> Vector2:
+	return $Center.global_position

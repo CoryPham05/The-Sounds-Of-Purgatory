@@ -39,8 +39,8 @@ func _update_ai(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 	
-	var direction := global_position.direction_to(player.global_position)
-	var distance:= global_position.distance_to(player.global_position)
+	var direction := center().direction_to(player.center())
+	var distance:= center().distance_to(player.center())
 	
 	if distance > preferred_distance + distance_tolerance:
 		velocity = direction * speed

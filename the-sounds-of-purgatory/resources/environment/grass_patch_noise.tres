@@ -1,0 +1,10 @@
+[gd_resource type="NoiseTexture2D" format=3 uid="uid://bej4x7yd4rgts"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_grass_patch_noise"]
+noise_type = 3
+frequency = 0.012
+fractal_octaves = 1
+
+[resource]
+noise = SubResource("FastNoiseLite_grass_patch_noise")
+normalize = false
