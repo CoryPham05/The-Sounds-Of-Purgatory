@@ -46,6 +46,7 @@ enum Rarity {
 @export var fire_rate_bonus: float = 0.0
 @export var movement_speed_bonus: float = 0.0
 @export var perfect_timing_dmg_bonus: float = 0.0
+
 @export var projectile_speed_bonus: float = 0.0
 ## Fraction of dash cooldown removed: 0.15 = 15% shorter cooldown.
 @export var dash_cooldown_reduction: float = 0.0
@@ -57,3 +58,9 @@ enum Rarity {
 @export var max_hp_bonus: float = 0.0
 ## HP restored immediately when the card is picked.
 @export var heal_on_pick: float = 0.0
+
+@export var pierce_bonus: int = 0
+
+#These should be additive
+@export var perfect_window_multiplier: float = 1.0
+@export var good_window_multiplier: float = 1.0

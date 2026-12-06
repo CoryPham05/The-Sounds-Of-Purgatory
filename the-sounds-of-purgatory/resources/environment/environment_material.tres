@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://calj12wbs0ltf"]
+
+[ext_resource type="Shader" uid="uid://b8igshr5nk5nl" path="res://scripts/Environment/environment.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="2_grass"]
+[ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="3_dirt"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/grass_shade_tex = ExtResource("2_grass")
+shader_parameter/dirt_shade_tex = ExtResource("3_dirt")
+shader_parameter/grass_shade_world_size = 4096.0
+shader_parameter/dirt_shade_world_size = 4096.0
+shader_parameter/grass_threshold = 0.62
+shader_parameter/edge_softness = 0.03
+shader_parameter/grass_shade_threshold = 0.5
+shader_parameter/grass_shade_softness = 0.15
+shader_parameter/edge_shade = 0.4
+shader_parameter/dirt_variation = 0.22
+shader_parameter/dirt_color = Color(0.29, 0.26, 0.25, 1)
+shader_parameter/grass_light = Color(0.47, 0.5, 0.42, 1)
+shader_parameter/grass_dark = Color(0.24, 0.3, 0.28, 1)
+shader_parameter/pulse = 0.0

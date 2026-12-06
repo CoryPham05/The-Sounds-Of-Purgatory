@@ -5,19 +5,32 @@ extends Node
 @export var base_attack_rate: float = 0.25
 @export var base_projectile_damage: float = 15.0
 @export var base_projectile_speed: float = 650.0
+@export var base_bullet_pierce: float = 1.0
 
+# Rhythm stats
 @export var perfect_damage_multiplier: float = 1.5
 @export var good_damage_multiplier: float = 1.0
 @export var miss_damage_multiplier: float = 0.5
+
+@export var base_perfect_window_ms: float = 50.0
+@export var base_good_window_ms: float = 100.0
 
 # Accumulated card bonuses
 var damage_bonus: float = 0.0
 var fire_rate_bonus: float = 0.0
 var movement_speed_bonus: float = 0.0
 var perfect_timing_dmg_bonus: float = 0.0
+
 var projectile_speed_bonus: float = 0.0
 var dash_cooldown_reduction: float = 0.0
 var miss_timing_dmg_bonus: float = 0.0
+
+var bullet_pierce_bonus: int = 0.0
+var perfect_window: float = 50.0
+
+#In ms, not a multiplier
+var perfect_window_bonus: float = 0.0
+var good_window_bonus: float = 0.0
 
 # Current computed values (updated whenever a card is applied)
 var player_speed: float = 250.0
@@ -25,8 +38,13 @@ var attack_rate: float = 0.25
 var projectile_damage: float = 15.0
 var projectile_speed: float = 650.0
 var current_pt_mult: float = 1.5
+
 var current_miss_mult: float = 0.5
 var dash_cooldown_mult: float = 1.0
+
+var bullet_pierce: int = 1
+var perfect_window_ms: float = 50.0
+var good_window_ms: float = 100.0
 
 # Cards taken this run: CardData -> number of stacks
 var owned_cards: Dictionary = {}
@@ -36,6 +54,8 @@ var owned_cards: Dictionary = {}
 var perfects_since_level: int = 0
 var goods_since_level: int = 0
 var misses_since_level: int = 0
+
+
 
 func _ready() -> void:
 	recalculate_stats()
@@ -62,9 +82,15 @@ func apply_card(upgrade: CardData) -> void:
 	fire_rate_bonus += upgrade.fire_rate_bonus
 	movement_speed_bonus += upgrade.movement_speed_bonus
 	perfect_timing_dmg_bonus += upgrade.perfect_timing_dmg_bonus
+
 	projectile_speed_bonus += upgrade.projectile_speed_bonus
 	dash_cooldown_reduction += upgrade.dash_cooldown_reduction
 	miss_timing_dmg_bonus += upgrade.miss_timing_dmg_bonus
+
+	bullet_pierce_bonus += upgrade.pierce_bonus
+	perfect_window_bonus += (perfect_window_ms * upgrade.perfect_window_multiplier)
+	good_window_bonus += (good_window_ms * upgrade.good_window_multiplier)
+	
 	recalculate_stats()
 
 func get_stacks(card: CardData) -> int:
@@ -76,9 +102,16 @@ func recalculate_stats() -> void:
 	projectile_damage = base_projectile_damage * maxf(0.1, 1.0 + damage_bonus)
 	projectile_speed = base_projectile_speed * maxf(0.1, 1.0 + projectile_speed_bonus)
 	current_pt_mult = perfect_damage_multiplier + perfect_timing_dmg_bonus
+
 	current_miss_mult = minf(miss_damage_multiplier + miss_timing_dmg_bonus, good_damage_multiplier)
+	
 	# Never drop the dash cooldown below 25% of its base value
 	dash_cooldown_mult = maxf(0.25, 1.0 - dash_cooldown_reduction)
+
+	bullet_pierce = base_bullet_pierce + bullet_pierce_bonus
+	perfect_window_ms = base_perfect_window_ms + perfect_window_bonus
+	good_window_ms = base_good_window_ms + good_window_bonus
+
 
 func get_shot_damage(timing_judgement: TimingJudge.TimingGrade) -> float:
 	var timing_mult := good_damage_multiplier
