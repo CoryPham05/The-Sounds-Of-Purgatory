@@ -8,6 +8,8 @@ signal leveled_up(new_level: int)
 signal shot_fired(grade: TimingJudge.TimingGrade)
 signal dashed(grade: TimingJudge.TimingGrade)
 
+@export var cheats_enabled: bool = false
+
 # Dash settings
 @export var dash_speed: float = 600.0
 @export var dash_duration: float = 0.3
@@ -67,6 +69,10 @@ func _ready() -> void:
 	dash_trail.global_position = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
+	if cheats_enabled:
+		if(Input.is_action_just_pressed("cheat_exp")):
+			cheat_exp_level()
+	
 	# Cooldown
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
@@ -228,6 +234,8 @@ func gain_exp(amount: float) -> void:
 
 	exp_changed.emit(current_exp, exp_to_next_level, level)
 
+func cheat_exp_level() -> void:
+	gain_exp(100)
 
 # body center
 func center() -> Vector2:

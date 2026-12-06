@@ -53,6 +53,11 @@ enum Rarity {
 ## Added to the damage multiplier for Miss shots (base 0.5).
 @export var miss_timing_dmg_bonus: float = 0.0
 
+# 1.0 = Keep window the same. #1.5 = Increase window by +(0.5 * base_window_ms)
+# Stacks Additively
+@export var perfect_window_multiplier: float = 1.0
+@export var good_window_multiplier: float = 1.0
+
 @export_group("Health")
 ## Flat HP added to max HP.
 @export var max_hp_bonus: float = 0.0
@@ -60,7 +65,3 @@ enum Rarity {
 @export var heal_on_pick: float = 0.0
 
 @export var pierce_bonus: int = 0
-
-#These should be additive
-@export var perfect_window_multiplier: float = 1.0
-@export var good_window_multiplier: float = 1.0
