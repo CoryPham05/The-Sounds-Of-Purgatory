@@ -10,4 +10,4 @@ extends Resource
 	
 @export var spawn_timer: float = 5
 @export var enemy_pool: Array[PackedScene] = []
-@export var enemy_weights: Array[int] = []
+@export var enemy_weights: Array[float] = []

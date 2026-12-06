@@ -8,6 +8,7 @@ extends Node2D
 var time_remaining: float
 
 @onready var player: CharacterBody2D = $Player
+@onready var wave_manager: WaveManager = $WaveManager
 @onready var health_bar: ProgressBar = $HUD/HealthBar
 @onready var health_label: Label = $HUD/HealthBar/HealthLabel
 @onready var exp_bar: ProgressBar = $HUD/ExpBar
@@ -32,8 +33,10 @@ var pending_level_ups: int = 0
 @onready var card_container: Control = $LevelUpScreen/CardContainer
 
 func _ready() -> void:
+	wave_manager.player = player
+	
 	time_remaining = wave_timer
-	$SpawnTimer.timeout.connect(timeout)
+	#$SpawnTimer.timeout.connect(timeout)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
