@@ -9,7 +9,7 @@ extends Node
 @export var perfect_damage_multiplier: float = 1.5
 @export var good_damage_multiplier: float = 1.0
 @export var miss_damage_multiplier: float = 0.5
-
+@export var base_bullet_pierce: int = 1
 @export var base_good_window: float = 100.0
 @export var base_perfect_window: float = 100.0
 
@@ -21,7 +21,7 @@ var perfect_timing_dmg_bonus: float = 0.0
 var projectile_speed_bonus: float = 0.0
 var dash_cooldown_reduction: float = 0.0
 var miss_timing_dmg_bonus: float = 0.0
-var bullet_pierce_bonus: int = 0.0
+var bullet_pierce_bonus: int = 0
 var good_window_multiplier: float = 1.0
 var perfect_window_multiplier: float = 1.0
 

@@ -12,6 +12,6 @@ description = "1.05x Timing windows
 +5.0 ms for Good)"
 icon = ExtResource("1_7or2b")
 type = ExtResource("3_3pxe6")
-perfect_window_multiplier = 1.05
-good_window_multiplier = 1.05
+perfect_window_multiplier = 0.05
+good_window_multiplier = 0.05
 metadata/_custom_type_script = "uid://d3gnnqlgvuwcf"
