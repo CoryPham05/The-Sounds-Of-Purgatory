@@ -25,6 +25,16 @@ exp_reward = 15.0
 damage_popup_scene = ExtResource("4_j52ew")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+position = Vector2(0, -43)
 modulate = Color(1, 1, 1, 1)
 material = SubResource("ShaderMaterial_de1y4")
 texture = ExtResource("6_de1y4")
+
+[node name="CollisionShape2D" parent="." unique_id=734930374]
+position = Vector2(0, -43)
+
+[node name="Hitbox" parent="." unique_id=2111863641]
+position = Vector2(0, -43)
+
+[node name="Center" parent="."]
+position = Vector2(0, -43)

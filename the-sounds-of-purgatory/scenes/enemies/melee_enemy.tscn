@@ -26,5 +26,15 @@ windup_texture = ExtResource("4_nw5r8")
 damage_popup_scene = ExtResource("3_p6yma")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+position = Vector2(0, -56)
 material = SubResource("ShaderMaterial_nw5r8")
 texture = ExtResource("4_c1gin")
+
+[node name="CollisionShape2D" parent="." unique_id=734930374]
+position = Vector2(0, -56)
+
+[node name="Hitbox" parent="." unique_id=2111863641]
+position = Vector2(0, -56)
+
+[node name="Center" parent="."]
+position = Vector2(0, -56)

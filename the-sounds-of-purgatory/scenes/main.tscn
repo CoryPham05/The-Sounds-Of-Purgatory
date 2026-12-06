@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="13_gpn"]
 [ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="14_gsn"]
 [ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="15_dsn"]
+[ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="16_so"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="17_tree"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -24,18 +27,21 @@ bg_color = Color(1, 0.31616944, 0.32081592, 1)
 bg_color = Color(0.6672357, 0.5030553, 0.104208775, 1)
 
 [node name="Main" type="Node2D" unique_id=1203570165]
+y_sort_enabled = true
 script = ExtResource("1_sugp2")
 enemy_scenes = Array[PackedScene]([ExtResource("2_sugp2"), ExtResource("3_jyhfs"), ExtResource("4_tbgi4")])
 card_pool = Array[ExtResource("3_tipki")]([ExtResource("4_85g3d"), ExtResource("5_choun"), ExtResource("6_ya4ey")])
 
 [node name="EnvironmentGenerator" type="Node2D" parent="." unique_id=1437000702]
 z_index = -100
+y_sort_enabled = true
 script = ExtResource("10_envgn")
-world_seed = null
 ground_material = ExtResource("12_envmat")
 grass_patch_noise = ExtResource("13_gpn")
 grass_shade_noise = ExtResource("14_gsn")
 dirt_shade_noise = ExtResource("15_dsn")
+grass_objects = Array[ExtResource("16_so")]([ExtResource("17_tree")])
+dirt_objects = Array[ExtResource("16_so")]([ExtResource("18_rock")])
 
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("9_choun")]
 

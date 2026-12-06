@@ -29,15 +29,21 @@ damage_popup_scene = ExtResource("3_fejvx")
 metadata/_custom_type_script = "uid://dj1c46utpddu0"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=298218375]
+position = Vector2(0, -56)
 material = SubResource("ShaderMaterial_yiki0")
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("5_fejvx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=274826692]
+position = Vector2(0, -56)
 shape = SubResource("CircleShape2D_fejvx")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1607042451]
+position = Vector2(0, -56)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=62460309]
 shape = SubResource("CircleShape2D_a7ubc")
+
+[node name="Center" type="Marker2D" parent="."]
+position = Vector2(0, -56)
