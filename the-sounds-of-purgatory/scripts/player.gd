@@ -1,9 +1,14 @@
+class_name Player
 extends CharacterBody2D
 
 signal health_change(current_hp: float, max_hp: float)
 signal death
 signal exp_changed(current_exp: float, exp_to_next_level: float, current_level: int)
 signal leveled_up(new_level: int)
+signal shot_fired(grade: TimingJudge.TimingGrade)
+signal dashed(grade: TimingJudge.TimingGrade)
+
+@export var cheats_enabled: bool = false
 
 # Dash settings
 @export var dash_speed: float = 600.0
@@ -43,7 +48,12 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
 var trail_fade_timer: float = 0.0
+# if we decide to keep one shot per beat, we might not need attack_cd anymoore.
+# would require reworking some existing upgrades
 var attack_cd: float = 0.0
+var last_shot_beat_ms: float = -INF # for one shot per beat
+
+var previous_debug_position: Vector2
 
 @onready var dash_trail: Line2D = $DashTrail
 
@@ -59,8 +69,14 @@ func _ready() -> void:
 	# This makes the trail points use the world coordinates
 	dash_trail.top_level = true
 	dash_trail.global_position = Vector2.ZERO
+	
+	previous_debug_position = global_position
 
 func _physics_process(delta: float) -> void:
+	if cheats_enabled:
+		if(Input.is_action_just_pressed("cheat_exp")):
+			cheat_exp_level()
+	
 	# Cooldown
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
@@ -90,8 +106,13 @@ func _physics_process(delta: float) -> void:
 		var dash_judgement : TimingJudge.TimingGrade = TimingJudge.evaluate(
 			Conductor.get_song_position_ms(),
 			Conductor.last_beat_ms,
-			Conductor.current_tempo
+			Conductor.current_tempo,
+			PlayerStats.good_window_ms,
+			PlayerStats.perfect_window_ms
 		)
+
+		PlayerStats.record_timing(dash_judgement)
+		var cooldown: float = dash_cooldown * PlayerStats.dash_cooldown_mult
 
 		is_dashing = true
 		match dash_judgement:
@@ -101,13 +122,15 @@ func _physics_process(delta: float) -> void:
 				dash_timer = dash_duration
 				dash_trail.default_color = perfect_dash_color
 			TimingJudge.TimingGrade.GOOD:
-				dash_cooldown_timer = dash_cooldown
+				dash_cooldown_timer = cooldown
 				dash_timer = dash_duration * good_dash_duration_multiplier
 				dash_trail.default_color = good_dash_color
 			TimingJudge.TimingGrade.MISS:
 				dash_timer = dash_duration * miss_dash_duration_multiplier
-				dash_cooldown_timer = dash_cooldown
+				dash_cooldown_timer = cooldown
 				dash_trail.default_color = miss_dash_color
+
+		dashed.emit(dash_judgement)
 
 		# Lock the player into the dash direction (No strafing while dashing)
 		dash_direction = input_dir.normalized()
@@ -122,7 +145,7 @@ func _physics_process(delta: float) -> void:
 		velocity = dash_direction * dash_speed
 
 		# Record the trail position
-		dash_trail.add_point(global_position)
+		dash_trail.add_point($Center.global_position)
 
 		# Limit the trail length (so it isn't infinitely long)
 		while dash_trail.get_point_count() > max_trail_points:
@@ -131,6 +154,13 @@ func _physics_process(delta: float) -> void:
 		velocity = input_dir.normalized() * PlayerStats.player_speed
 
 	move_and_slide()
+	
+	if global_position.distance_to(previous_debug_position) > 200.0:
+		print("PLAYER POSITION JUMP!")
+		print("Previous: ", previous_debug_position)
+		print("Current: ", global_position)
+
+	previous_debug_position = global_position
 
 	# Fade the trail after the dash
 	if not is_dashing and trail_fade_timer > 0.0:
@@ -154,32 +184,52 @@ func _physics_process(delta: float) -> void:
 	$Sprite2D.flip_h = mouse_pos.x < global_position.x
 
 	# Attack
-	if Input.is_action_pressed("attack") and attack_cd <= 0.0:
+	if Input.is_action_just_pressed("attack") and attack_cd <= 0.0:
 		shoot()
 
 func shoot() -> void:
-	if not projectile_scene:
+	if not projectile_scene or Conductor.current_tempo <= 0.0:
 		return
+
+	# idea: each shot belongs to a beat. if the new shot is the same beat as
+	# the last shot, ignore it. - joshua
+	var nearest_beat_ms := Conductor.get_nearest_beat_ms()
+	if Conductor.is_same_beat(nearest_beat_ms, last_shot_beat_ms):
+		# tried firing twice on the same beat, ignore
+		return
+	last_shot_beat_ms = nearest_beat_ms
 
 	var timing_judgement : TimingJudge.TimingGrade = TimingJudge.evaluate(
 		Conductor.get_song_position_ms(),
 		Conductor.last_beat_ms,
-		Conductor.current_tempo
+		Conductor.current_tempo,
+		PlayerStats.good_window_ms,
+		PlayerStats.perfect_window_ms,
 	)
 
 	attack_cd = PlayerStats.attack_rate
 	var bullet := projectile_scene.instantiate()
 	bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
 	bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
+	PlayerStats.record_timing(timing_judgement)
 
 	get_tree().current_scene.add_child(bullet)
+	shot_fired.emit(timing_judgement)
 
 func take_damage(damage: float) -> void:
+	if hp <= 0.0:
+		return
 	hp = clampf(hp - damage, 0.0, max_hp)
 	health_change.emit(hp, max_hp)
 	if hp <= 0.0:
 		death.emit()
 		queue_free()
+
+## Called by main.gd when a card changes max HP or heals on pick.
+func apply_health_card(max_hp_bonus: float, heal_amount: float) -> void:
+	max_hp = maxf(1.0, max_hp + max_hp_bonus)
+	hp = clampf(hp + maxf(max_hp_bonus, 0.0) + heal_amount, 1.0, max_hp)
+	health_change.emit(hp, max_hp)
 
 func gain_exp(amount: float) -> void:
 	if amount <= 0.0:
@@ -194,3 +244,10 @@ func gain_exp(amount: float) -> void:
 		leveled_up.emit(level)
 
 	exp_changed.emit(current_exp, exp_to_next_level, level)
+
+func cheat_exp_level() -> void:
+	gain_exp(100)
+
+# body center
+func center() -> Vector2:
+	return $Center.global_position

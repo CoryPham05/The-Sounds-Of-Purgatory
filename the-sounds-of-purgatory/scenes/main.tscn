@@ -3,15 +3,23 @@
 [ext_resource type="Script" uid="uid://bvovoabc6swb3" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://8nekryejqwfv" path="res://scenes/enemies/melee_enemy.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://beto684rvbfob" path="res://scenes/enemies/ranged_enemy.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="3_tipki"]
+[ext_resource type="Resource" uid="uid://dvec0310152nv" path="res://resources/cards/sharper_bullets.tres" id="4_85g3d"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://5b3eqopv6uch" path="res://scenes/enemies/summoner_enemy.tscn" id="4_tbgi4"]
-<<<<<<< Updated upstream
 [ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/golem.tres" id="5_choun"]
-[ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
-=======
 [ext_resource type="PackedScene" uid="uid://yfvelpd1mug8" path="res://scenes/enemies/bosses/melee_boss.tscn" id="5_gqmmt"]
->>>>>>> Stashed changes
+[ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
+[ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
+[ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
+[ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="12_envmat"]
+[ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="13_gpn"]
+[ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="14_gsn"]
+[ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="15_dsn"]
+[ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="16_so"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="17_tree"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -20,15 +28,25 @@ bg_color = Color(1, 0.31616944, 0.32081592, 1)
 bg_color = Color(0.6672357, 0.5030553, 0.104208775, 1)
 
 [node name="Main" type="Node2D" unique_id=1203570165]
+y_sort_enabled = true
 script = ExtResource("1_sugp2")
 enemy_scenes = Array[PackedScene]([ExtResource("2_sugp2"), ExtResource("3_jyhfs"), ExtResource("4_tbgi4")])
-<<<<<<< Updated upstream
-card_pool = Array[ExtResource("3_tipki")]([ExtResource("4_85g3d"), ExtResource("5_choun"), ExtResource("6_ya4ey")])
-=======
 melee_boss_scene = ExtResource("5_gqmmt")
->>>>>>> Stashed changes
+card_pool = Array[ExtResource("3_tipki")]([ExtResource("4_85g3d"), ExtResource("5_choun"), ExtResource("6_ya4ey")])
+
+[node name="EnvironmentGenerator" type="Node2D" parent="." unique_id=1437000702]
+z_index = -100
+y_sort_enabled = true
+script = ExtResource("10_envgn")
+ground_material = ExtResource("12_envmat")
+grass_patch_noise = ExtResource("13_gpn")
+grass_shade_noise = ExtResource("14_gsn")
+dirt_shade_noise = ExtResource("15_dsn")
+grass_objects = Array[ExtResource("16_so")]([ExtResource("17_tree")])
+dirt_objects = Array[ExtResource("16_so")]([ExtResource("18_rock")])
 
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("9_choun")]
+cheats_enabled = true
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=632581054]
 wait_time = 1.5
@@ -93,3 +111,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 36
 alignment = 1
+
+[node name="VFXManager" type="Node" parent="." unique_id=1981805011]
+unique_name_in_owner = true
+script = ExtResource("11_ya4ey")
