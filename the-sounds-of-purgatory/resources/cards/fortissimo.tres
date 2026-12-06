@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Fortissimo"
+description = "+50% Damage
+-25% Fire Rate"
+category = 1
+rarity = 3
+min_level = 5
+max_stacks = 1
+tags = Array[String](["attack", "risk"])
+damage_bonus = 0.5
+fire_rate_bonus = -0.25

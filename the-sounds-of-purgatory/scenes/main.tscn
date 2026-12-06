@@ -46,6 +46,7 @@ grass_objects = Array[ExtResource("16_so")]([ExtResource("17_tree")])
 dirt_objects = Array[ExtResource("16_so")]([ExtResource("18_rock")])
 
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("9_choun")]
+cheats_enabled = true
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=632581054]
 wait_time = 1.5

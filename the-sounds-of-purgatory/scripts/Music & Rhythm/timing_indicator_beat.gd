@@ -39,5 +39,5 @@ func _process(delta: float) -> void:
 		modulate.a = maxf(1.0 - ms_past_beat / fade_out_ms, 0.0)
 	else:
 		modulate.a = minf(age_ms / fade_in_ms, 1.0)
-	if ms_past_beat > maxf(fade_out_ms, TimingJudge.GOOD_WINDOW):
+	if ms_past_beat > maxf(fade_out_ms, PlayerStats.good_window_ms):
 		queue_free()
