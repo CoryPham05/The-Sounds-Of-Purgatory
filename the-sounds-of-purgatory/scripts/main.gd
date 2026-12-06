@@ -36,7 +36,7 @@ func _ready() -> void:
 	wave_manager.player = player
 	
 	time_remaining = wave_timer
-	#$SpawnTimer.timeout.connect(timeout)
+	wave_manager.wave_done.connect(wave_finish)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
@@ -161,7 +161,7 @@ func dead() -> void:
 	timer_label.text = "YOU DIED"
 
 func wave_finish() -> void:
-	$SpawnTimer.stop()
+	#$SpawnTimer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
 	

@@ -11,3 +11,6 @@ extends Resource
 @export var spawn_timer: float = 5
 @export var enemy_pool: Array[PackedScene] = []
 @export var enemy_weights: Array[float] = []
+
+@export var is_boss_subwave: bool = false
+@export var boss_enemy: PackedScene

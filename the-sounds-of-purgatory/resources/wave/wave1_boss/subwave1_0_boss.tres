@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Subwave" format=3 uid="uid://cracbaa6811if"]
+
+[ext_resource type="PackedScene" uid="uid://yfvelpd1mug8" path="res://scenes/enemies/bosses/melee_boss.tscn" id="1_j7b1o"]
+[ext_resource type="PackedScene" uid="uid://8nekryejqwfv" path="res://scenes/enemies/melee_enemy.tscn" id="2_amefm"]
+[ext_resource type="PackedScene" uid="uid://beto684rvbfob" path="res://scenes/enemies/ranged_enemy.tscn" id="3_opu1r"]
+[ext_resource type="Script" uid="uid://di03bd2ivjfe5" path="res://scripts/wave/subwave.gd" id="4_7m86y"]
+
+[resource]
+script = ExtResource("4_7m86y")
+subwave_name = "subwave0_2_boss"
+subwave_length = 0.0
+spawn_timer = 3.0
+enemy_pool = Array[PackedScene]([ExtResource("2_amefm"), ExtResource("3_opu1r")])
+enemy_weights = Array[float]([30.0, 70.0])
+is_boss_subwave = true
+boss_enemy = ExtResource("1_j7b1o")
+metadata/_custom_type_script = "uid://di03bd2ivjfe5"

@@ -130,4 +130,6 @@ autostart = true
 wait_time = 6.0
 autostart = true
 
+[node name="Timer" type="Timer" parent="WaveManager" unique_id=896776529]
+
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
