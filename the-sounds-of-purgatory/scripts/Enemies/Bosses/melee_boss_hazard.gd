@@ -14,10 +14,10 @@ func _ready() -> void:
 	
 func _draw() -> void:
 	if activated: 
-		draw_circle(Vector2.ZERO, 200.0, Color(1.0, 0.1, 0.1, 0.75))
+		draw_circle(Vector2.ZERO, 250.0, Color(1.0, 0.1, 0.1, 0.75))
 	else:
-		draw_circle(Vector2.ZERO, 200.0, Color(1.0, 0.1, 0.1, 0.2))
-		draw_arc(Vector2.ZERO, 200.0, 0.0, TAU, 48, Color(1.0, 0.2, 0.2, 1.0), 5.0)
+		draw_circle(Vector2.ZERO, 250.0, Color(1.0, 0.1, 0.1, 0.2))
+		draw_arc(Vector2.ZERO, 250.0, 0.0, TAU, 48, Color(1.0, 0.2, 0.2, 1.0), 5.0)
 
 func _on_beat_occurred(_beat: int, _bar: int) -> void:
 	if activated:

@@ -129,5 +129,5 @@ func spawn_melee_boss() -> void:
 		return
 	
 	var boss = melee_boss_scene.instantiate()
-	boss.global_position = player.global_position + Vector2(400,0)
+	boss.global_position = player.global_position + Vector2(randf_range(600.0, 1000.0), randf_range(600.0, 1000.0))
 	add_child(boss)
