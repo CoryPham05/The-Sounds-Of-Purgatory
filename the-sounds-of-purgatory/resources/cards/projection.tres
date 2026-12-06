@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Projection"
+description = "+20% Projectile Speed"
+category = 1
+weight = 0.8
+max_stacks = 2
+tags = Array[String](["attack"])
+projectile_speed_bonus = 0.2

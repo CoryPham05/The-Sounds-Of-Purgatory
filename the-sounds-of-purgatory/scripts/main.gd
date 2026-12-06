@@ -14,7 +14,18 @@ var time_remaining: float
 @onready var timer_label: Label = $HUD/TimerLabel
 
 @export var card_scene: PackedScene = preload("res://scenes/card.tscn")
+## Cards added by hand in the Inspector. Every card in `card_folder` is added too.
 @export var card_pool: Array[CardData] = []
+## Every CardData .tres in this folder joins the pool automatically.
+@export_dir var card_folder: String = "res://resources/cards"
+## Number of cards offered per level-up.
+@export var hand_size: int = 3
+## 0 = random run. Set a number to replay the same card draws (useful for testing).
+@export var run_seed: int = 0
+
+#var card_deck: CardDeck
+# Level-ups waiting for a pick (gain_exp can level up several times at once)
+var pending_level_ups: int = 0
 
 @onready var level_up_screen: CanvasLayer = $LevelUpScreen
 @onready var card_container: Control = $LevelUpScreen/CardContainer
@@ -22,6 +33,7 @@ var time_remaining: float
 func _ready() -> void:
 	time_remaining = wave_timer
 	$SpawnTimer.timeout.connect(timeout)
+	_setup_card_deck()
 	
 	if is_instance_valid(player):
 		player.health_change.connect(health_change)
@@ -61,46 +73,79 @@ func _on_player_exp_changed(exp_val: float, needed_exp: float, current_lvl: int)
 	exp_bar.value = clampf(exp_val, 0.0, needed_exp)
 	exp_label.text = "EXP: %.0f / %.0f (Lv. %d)" % [exp_val, needed_exp, current_lvl]
 
+func _setup_card_deck() -> void:
+	PlayerStats.reset_run()
+	var cards: Array[CardData] = []
+	cards.assign(card_pool)
+	for card in CardDeck.load_cards_from_folder(card_folder):
+		if card not in cards:
+			cards.append(card)
+	#card_deck = CardDeck.new(cards, run_seed)
+	#print("Card pool: %d cards, run seed: %d" % [cards.size(), card_deck.rng.seed])
+
 func _on_player_leveled_up(new_level: int) -> void:
-	# cards shown here
-	open_card_selection()
 	print("Leveled up to %d!" % new_level)
-	
+	pending_level_ups += 1
+	# If the card screen is already open, this level-up waits its turn
+	if not level_up_screen.visible:
+		open_card_selection()
+
 func open_card_selection() -> void:
+	if not is_instance_valid(player):
+		pending_level_ups = 0
+		return
+
 	for child in card_container.get_children():
 		child.queue_free()
 
-	var pool_copy := card_pool.duplicate()
-	pool_copy.shuffle()
+	var hp_ratio: float = player.hp / player.max_hp
+	#var hand := card_deck.generate_hand(player.level, hp_ratio, hand_size)
+	# Start measuring performance fresh for the next hand
+	PlayerStats.reset_performance()
 
-	var draw_count := mini(3, pool_copy.size())
-	for i in range(draw_count):
-		var card_instance: Card = card_scene.instantiate()
-		card_container.add_child(card_instance)
-		card_instance.apply_data(pool_copy[i])
-		card_instance.card_selected.connect(_on_card_chosen)
+	# Every card is maxed out: nothing to offer
+	#if hand.is_empty():
+		#pending_level_ups = 0
+		#level_up_screen.visible = false
+		#get_tree().paused = false
+		#return
+
+	#for card_data in hand:
+		#var card_instance: Card = card_scene.instantiate()
+		#card_container.add_child(card_instance)
+		#card_instance.apply_data(card_data)
+		#card_instance.card_selected.connect(_on_card_chosen)
 
 	level_up_screen.visible = true
 	get_tree().paused = true
-	
+
 func _on_card_chosen(chosen_card: Card) -> void:
 	if chosen_card and chosen_card.data:
 		apply_card_upgrade(chosen_card.data)
 
-	level_up_screen.visible = false
-	get_tree().paused = false
-
 	for child in card_container.get_children():
 		child.queue_free()
+
+	pending_level_ups = maxi(pending_level_ups - 1, 0)
+	if pending_level_ups > 0:
+		open_card_selection()
+	else:
+		level_up_screen.visible = false
+		get_tree().paused = false
 
 func apply_card_upgrade(upgrade: CardData) -> void:
 	if upgrade == null:
 		return
-		
-	#apply upgrades
+
+	# Apply stat upgrades
 	PlayerStats.apply_card(upgrade)
+
+	# HP lives on the player, so health cards are applied there
+	if is_instance_valid(player) and (upgrade.max_hp_bonus != 0.0 or upgrade.heal_on_pick > 0.0):
+		player.apply_health_card(upgrade.max_hp_bonus, upgrade.heal_on_pick)
+
 	print("Selected upgrade: ", upgrade.card_name)
-	
+
 func update_timer_ui() -> void:
 	var total_seconds := ceili(time_remaining)
 	var minutes := floori(total_seconds / 60.0)
