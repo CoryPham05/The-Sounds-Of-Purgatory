@@ -3,6 +3,7 @@ extends Node2D
 @export var enemy_scenes: Array[PackedScene] = []
 @export var spawn_dist: float = 1100.0
 @export var wave_timer: float = 50.0 
+@export var melee_boss_scene: PackedScene
 
 var time_remaining: float
 
@@ -115,3 +116,18 @@ func wave_finish() -> void:
 	$SpawnTimer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
+	
+	await get_tree().create_timer(1.5).timeout
+	timer_label.text = "BOSS INCOMING!"
+	await get_tree().create_timer(2.0).timeout
+	spawn_melee_boss()
+	await get_tree().create_timer(1.0).timeout
+	timer_label.text = ""
+	
+func spawn_melee_boss() -> void:
+	if melee_boss_scene == null:
+		return
+	
+	var boss = melee_boss_scene.instantiate()
+	boss.global_position = player.global_position + Vector2(400,0)
+	add_child(boss)
