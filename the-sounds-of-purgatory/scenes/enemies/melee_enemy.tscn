@@ -23,18 +23,19 @@ lunge_duration = 0.28
 recovery_duration = 0.8
 normal_texture = ExtResource("4_c1gin")
 windup_texture = ExtResource("4_nw5r8")
+collision_damage = 10.0
 damage_popup_scene = ExtResource("3_p6yma")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
-position = Vector2(0, -56)
 material = SubResource("ShaderMaterial_nw5r8")
+position = Vector2(0, -56)
 texture = ExtResource("4_c1gin")
 
-[node name="CollisionShape2D" parent="." unique_id=734930374]
+[node name="CollisionShape2D" parent="." index="1" unique_id=734930374]
 position = Vector2(0, -56)
 
-[node name="Hitbox" parent="." unique_id=2111863641]
+[node name="Hitbox" parent="." index="2" unique_id=2111863641]
 position = Vector2(0, -56)
 
-[node name="Center" parent="."]
+[node name="Center" parent="." index="3" unique_id=1930114317]
 position = Vector2(0, -56)

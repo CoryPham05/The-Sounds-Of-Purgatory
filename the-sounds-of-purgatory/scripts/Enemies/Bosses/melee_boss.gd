@@ -1,14 +1,16 @@
 class_name MeleeBoss
 extends Enemy
 
-# Movement
-@export var move_speed: float = 85.0
-@export var preferred_distance: float = 260.0 
-@export var strafe_speed: float = 90.0
+# Movement 
+# I think he gotta be faster or same speed
+# as player to be an actual boss. 
+@export var move_speed: float = 300.0
+@export var preferred_distance: float = 250.0 
+@export var strafe_speed: float = 300.0
 
 # Lunge Attak
-@export var lunge_speed: float = 520.0
-@export var lunge_duration: float = 0.55
+@export var lunge_speed: float = 1200.0
+@export var lunge_duration: float = 0.3
 @export var lunge_recovery: float = 1.2
 
 # Ground slam / Area
@@ -16,7 +18,7 @@ extends Enemy
 # sprite if wanted, but a red circle lwk good enough
 # - Ethan W.
 @export var hazard_scene: PackedScene
-@export var hazards_per_slam: int = 3
+@export var hazards_per_slam: int = 4
 @export var beats_between_slam: int = 4
 
 enum BossState {
@@ -66,7 +68,7 @@ func _update_ai(delta: float) -> void:
 			var tangent := Vector2(-to_player.y, to_player.x) * orbit_direction
 			velocity = tangent * strafe_speed
 			
-			if distance > preferred_distance + 70.0:
+			if distance > preferred_distance + 150.0:
 				change_state(BossState.APPROACH)
 				
 			elif state_timer <= 0.0:

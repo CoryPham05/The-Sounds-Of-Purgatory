@@ -30,7 +30,7 @@ position = Vector2(0, -50.5)
 scale = Vector2(0.6, 0.8)
 shape = SubResource("RectangleShape2D_0wfyh")
 
-[node name="Center" type="Marker2D" parent="."]
+[node name="Center" type="Marker2D" parent="." unique_id=511208019]
 position = Vector2(0, -50)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
