@@ -94,11 +94,13 @@ func summon_minions() -> void:
 		if minion == null:
 			continue
 			
-		get_tree().current_scene.add_child(minion)
-		
 		var offset := Vector2(randf_range(-35.0, 35.0), randf_range(-35.0, 35.0))
 		
 		minion.global_position = global_position + offset
+		
+		get_tree().current_scene.add_child(minion)
+		
+
 		summoned_minions.append(minion)	
 
 

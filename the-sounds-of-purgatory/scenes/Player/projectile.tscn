@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1lk35if1nqwg"]
 
 [ext_resource type="Script" uid="uid://d31c628my88hf" path="res://scripts/projectile.gd" id="1_q3m7n"]
-[ext_resource type="Texture2D" uid="uid://d4mp2m2dopi6y" path="res://assets/sprites/MC and Projectiles/projectile.png" id="2_q3m7n"]
+[ext_resource type="Texture2D" uid="uid://d4mp2m2dopi6y" path="res://assets/sprites/projectile.png" id="2_q3m7n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jursw"]
 

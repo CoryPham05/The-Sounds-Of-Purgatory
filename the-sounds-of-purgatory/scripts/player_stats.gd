@@ -5,7 +5,6 @@ extends Node
 @export var base_attack_rate: float = 0.25
 @export var base_projectile_damage: float = 15.0
 @export var base_projectile_speed: float = 650.0
-@export var base_bullet_pierce: int = 1
 
 @export var perfect_damage_multiplier: float = 1.5
 @export var good_damage_multiplier: float = 1.0
