@@ -212,6 +212,8 @@ func shoot() -> void:
 	bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
 	bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
 	PlayerStats.record_timing(timing_judgement)
+	
+	bullet.remaining_pierce = PlayerStats.bullet_pierce
 
 	get_tree().current_scene.add_child(bullet)
 	shot_fired.emit(timing_judgement)

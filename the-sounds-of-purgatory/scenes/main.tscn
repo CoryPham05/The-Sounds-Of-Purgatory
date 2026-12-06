@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="16_so"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="17_tree"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
+[ext_resource type="PackedScene" uid="uid://8ovdt1wr0fcw" path="res://scenes/ui/pause_menu.tscn" id="21_yc10j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -115,3 +116,5 @@ alignment = 1
 [node name="VFXManager" type="Node" parent="." unique_id=1981805011]
 unique_name_in_owner = true
 script = ExtResource("11_ya4ey")
+
+[node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]

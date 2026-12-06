@@ -11,7 +11,7 @@ extends Node
 @export var miss_damage_multiplier: float = 0.5
 @export var base_bullet_pierce: int = 1
 @export var base_good_window: float = 100.0
-@export var base_perfect_window: float = 100.0
+@export var base_perfect_window: float = 50.0
 
 # Accumulated card bonuses
 var damage_bonus: float = 0.0
@@ -59,6 +59,7 @@ func reset_run() -> void:
 	projectile_speed_bonus = 0.0
 	dash_cooldown_reduction = 0.0
 	miss_timing_dmg_bonus = 0.0
+	bullet_pierce_bonus = 0
 	owned_cards.clear()
 	reset_performance()
 	recalculate_stats()
@@ -77,6 +78,8 @@ func apply_card(upgrade: CardData) -> void:
 	miss_timing_dmg_bonus += upgrade.miss_timing_dmg_bonus
 	good_window_multiplier += upgrade.good_window_multiplier
 	perfect_window_multiplier += upgrade.perfect_window_multiplier
+	
+	bullet_pierce_bonus += upgrade.pierce_bonus
 	
 
 	recalculate_stats()

@@ -2,6 +2,7 @@ extends Area2D
 
 var speed: float = 650.0
 var damage: float = 15.0
+var remaining_pierce: int = 1
 
 func _ready() -> void:
 	speed = PlayerStats.projectile_speed
@@ -16,4 +17,6 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(damage, global_position)
-		queue_free()
+		remaining_pierce -= 1
+		if remaining_pierce <= 0:
+			queue_free()
