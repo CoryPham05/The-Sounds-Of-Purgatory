@@ -15,23 +15,24 @@ shader_parameter/flash_amount = 0.0
 script = ExtResource("2_g3y3f")
 speed = 145.0
 max_hp = 20.0
+collision_damage = 1.0
 exp_reward = 3.0
 damage_popup_scene = ExtResource("3_g3y3f")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
-position = Vector2(0, -27)
 modulate = Color(1, 1, 1, 1)
 material = SubResource("ShaderMaterial_bvddx")
+position = Vector2(0, -27)
 texture = ExtResource("5_bvddx")
 
-[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(2111863641) index="0" unique_id=1916794770]
+[node name="CollisionShape2D" parent="." index="1" unique_id=734930374]
+position = Vector2(0, -27)
+
+[node name="Hitbox" parent="." index="2" unique_id=2111863641]
+position = Vector2(0, -27)
+
+[node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=1916794770]
 scale = Vector2(0.5, 0.5)
 
-[node name="CollisionShape2D" parent="." unique_id=734930374]
-position = Vector2(0, -27)
-
-[node name="Hitbox" parent="." unique_id=2111863641]
-position = Vector2(0, -27)
-
-[node name="Center" parent="."]
+[node name="Center" parent="." index="3" unique_id=1930114317]
 position = Vector2(0, -27)

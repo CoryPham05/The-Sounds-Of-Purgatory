@@ -51,6 +51,8 @@ var trail_fade_timer: float = 0.0
 var attack_cd: float = 0.0
 var last_shot_beat_ms: float = -INF # for one shot per beat
 
+var previous_debug_position: Vector2
+
 @onready var dash_trail: Line2D = $DashTrail
 
 func _ready() -> void:
@@ -65,6 +67,8 @@ func _ready() -> void:
 	# This makes the trail points use the world coordinates
 	dash_trail.top_level = true
 	dash_trail.global_position = Vector2.ZERO
+	
+	previous_debug_position = global_position
 
 func _physics_process(delta: float) -> void:
 	# Cooldown
@@ -139,6 +143,13 @@ func _physics_process(delta: float) -> void:
 		velocity = input_dir.normalized() * PlayerStats.player_speed
 
 	move_and_slide()
+	
+	if global_position.distance_to(previous_debug_position) > 200.0:
+		print("PLAYER POSITION JUMP!")
+		print("Previous: ", previous_debug_position)
+		print("Current: ", global_position)
+
+	previous_debug_position = global_position
 
 	# Fade the trail after the dash
 	if not is_dashing and trail_fade_timer > 0.0:
