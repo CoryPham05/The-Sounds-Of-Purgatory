@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dvec0310152nv"]
+
+[ext_resource type="Texture2D" uid="uid://frlw672fb5e" path="res://assets/sprites/card_icons/treble_clef.png" id="1_edjbr"]
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="2_071iy"]
+[ext_resource type="Texture2D" uid="uid://v53oipembi4q" path="res://assets/sprites/card_icons/common.png" id="3_edjbr"]
+
+[resource]
+script = ExtResource("2_071iy")
+card_name = "Treble Clef"
+description = "+10% Damage
++5% Fire Rate"
+icon = ExtResource("1_edjbr")
+type = ExtResource("3_edjbr")
+damage_bonus = 0.1
+fire_rate_bonus = 0.05
+metadata/_custom_type_script = "uid://d3gnnqlgvuwcf"
