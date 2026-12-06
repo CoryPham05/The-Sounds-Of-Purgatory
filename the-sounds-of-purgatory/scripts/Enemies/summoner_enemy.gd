@@ -93,12 +93,15 @@ func summon_minions() -> void:
 		var minion := minion_scene.instantiate() as Node2D
 		if minion == null:
 			continue
-		
+			
 		var offset := Vector2(randf_range(-35.0, 35.0), randf_range(-35.0, 35.0))
 		
 		minion.global_position = global_position + offset
+		
 		get_tree().current_scene.add_child(minion)
-		summoned_minions.append(minion)
+		
+
+		summoned_minions.append(minion)	
 
 
 func _clean_minion_list() -> void:
