@@ -23,7 +23,7 @@ var time_remaining: float
 ## 0 = random run. Set a number to replay the same card draws (useful for testing).
 @export var run_seed: int = 0
 
-#var card_deck: CardDeck
+var card_deck: CardDeck
 # Level-ups waiting for a pick (gain_exp can level up several times at once)
 var pending_level_ups: int = 0
 
@@ -80,8 +80,8 @@ func _setup_card_deck() -> void:
 	for card in CardDeck.load_cards_from_folder(card_folder):
 		if card not in cards:
 			cards.append(card)
-	#card_deck = CardDeck.new(cards, run_seed)
-	#print("Card pool: %d cards, run seed: %d" % [cards.size(), card_deck.rng.seed])
+	card_deck = CardDeck.new(cards, run_seed)
+	print("Card pool: %d cards, run seed: %d" % [cards.size(), card_deck.rng.seed])
 
 func _on_player_leveled_up(new_level: int) -> void:
 	print("Leveled up to %d!" % new_level)
@@ -99,22 +99,22 @@ func open_card_selection() -> void:
 		child.queue_free()
 
 	var hp_ratio: float = player.hp / player.max_hp
-	#var hand := card_deck.generate_hand(player.level, hp_ratio, hand_size)
+	var hand := card_deck.generate_hand(player.level, hp_ratio, hand_size)
 	# Start measuring performance fresh for the next hand
 	PlayerStats.reset_performance()
 
 	# Every card is maxed out: nothing to offer
-	#if hand.is_empty():
-		#pending_level_ups = 0
-		#level_up_screen.visible = false
-		#get_tree().paused = false
-		#return
+	if hand.is_empty():
+		pending_level_ups = 0
+		level_up_screen.visible = false
+		get_tree().paused = false
+		return
 
-	#for card_data in hand:
-		#var card_instance: Card = card_scene.instantiate()
-		#card_container.add_child(card_instance)
-		#card_instance.apply_data(card_data)
-		#card_instance.card_selected.connect(_on_card_chosen)
+	for card_data in hand:
+		var card_instance: Card = card_scene.instantiate()
+		card_container.add_child(card_instance)
+		card_instance.apply_data(card_data)
+		card_instance.card_selected.connect(_on_card_chosen)
 
 	level_up_screen.visible = true
 	get_tree().paused = true
