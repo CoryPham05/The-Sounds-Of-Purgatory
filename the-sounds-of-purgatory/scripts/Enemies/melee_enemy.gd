@@ -44,10 +44,10 @@ func _ready() -> void:
 func _update_ai(delta: float) -> void:
 	state_timer -= delta
 	
-	var to_player := global_position.direction_to(player.global_position)
-	var distance := global_position.distance_to(player.global_position)
+	var to_player := center().direction_to(player.center())
+	var distance := center().distance_to(player.center())
 	
-	sprite.flip_h = player.global_position.x < global_position.x
+	sprite.flip_h = player.center().x < center().x
 	
 	match current_state:
 		

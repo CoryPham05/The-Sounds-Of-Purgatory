@@ -25,10 +25,10 @@ func _ready() -> void:
 	super._ready()
 
 func _update_ai(delta: float) -> void:
-	var to_player := global_position.direction_to(player.global_position)
-	var distance := global_position.distance_to(player.global_position)
+	var to_player := center().direction_to(player.center())
+	var distance := center().distance_to(player.center())
 	
-	sprite.flip_h = player.global_position.x < global_position.x
+	sprite.flip_h = player.center().x < center().x
 	
 	# This is to make the ranged enemy maintain distance
 	if distance > preferred_distance + distance_tolerance:
@@ -44,7 +44,7 @@ func _on_beat_occurred(_beat: int, _bar: int) -> void:
 	if not is_instance_valid(player):
 		return
 		
-	var distance := global_position.distance_to(player.global_position)
+	var distance := center().distance_to(player.center())
 	
 	# Hold yo fire bruv, we can't even see the player!
 	if distance > preferred_distance + distance_tolerance:
@@ -56,7 +56,7 @@ func _on_beat_occurred(_beat: int, _bar: int) -> void:
 		return
 	
 	# FIRE AWAY!
-	var direction := global_position.direction_to(player.global_position)
+	var direction := center().direction_to(player.center())
 	shoot(direction)
 	
 	# Reset the beat cooldown
@@ -70,5 +70,5 @@ func shoot(direction: Vector2) -> void:
 	
 	get_tree().current_scene.add_child(projectile)
 	
-	projectile.global_position = global_position + direction * 30.0
+	projectile.global_position = center() + direction * 30.0
 	projectile.setup(direction)

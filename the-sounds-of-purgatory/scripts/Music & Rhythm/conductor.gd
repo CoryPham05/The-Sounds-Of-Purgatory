@@ -21,6 +21,17 @@ func stop_music() -> void:
 func get_song_position_ms() -> int:
 	return musicPlayer.get_timeline_position()
 
+# get the ms of the current nearest beat
+func get_nearest_beat_ms() -> float:
+	var beat_duration_ms: float = 60000.0 / current_tempo
+	var time_since_last_beat: float = get_song_position_ms() - last_beat_ms
+	return last_beat_ms + round(time_since_last_beat / beat_duration_ms) * beat_duration_ms
+
+# check if two ms are the same beat
+func is_same_beat(a_ms: float, b_ms: float) -> bool:
+	var half_beat_ms: float = 30000.0 / current_tempo
+	return absf(a_ms - b_ms) < half_beat_ms
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	musicPlayer.timeline_beat.connect(_on_timeline_beat)

@@ -5,6 +5,7 @@ extends Node
 @export var base_attack_rate: float = 0.25
 @export var base_projectile_damage: float = 15.0
 @export var base_projectile_speed: float = 650.0
+@export var base_bullet_pierce: int = 1
 
 @export var perfect_damage_multiplier: float = 1.5
 @export var good_damage_multiplier: float = 1.0
@@ -18,6 +19,7 @@ var perfect_timing_dmg_bonus: float = 0.0
 var projectile_speed_bonus: float = 0.0
 var dash_cooldown_reduction: float = 0.0
 var miss_timing_dmg_bonus: float = 0.0
+var bullet_pierce_bonus: int = 0.0
 
 # Current computed values (updated whenever a card is applied)
 var player_speed: float = 250.0
@@ -36,6 +38,7 @@ var owned_cards: Dictionary = {}
 var perfects_since_level: int = 0
 var goods_since_level: int = 0
 var misses_since_level: int = 0
+var bullet_pierce: int = 1
 
 func _ready() -> void:
 	recalculate_stats()
@@ -79,6 +82,7 @@ func recalculate_stats() -> void:
 	current_miss_mult = minf(miss_damage_multiplier + miss_timing_dmg_bonus, good_damage_multiplier)
 	# Never drop the dash cooldown below 25% of its base value
 	dash_cooldown_mult = maxf(0.25, 1.0 - dash_cooldown_reduction)
+	bullet_pierce = base_bullet_pierce + bullet_pierce_bonus
 
 func get_shot_damage(timing_judgement: TimingJudge.TimingGrade) -> float:
 	var timing_mult := good_damage_multiplier
