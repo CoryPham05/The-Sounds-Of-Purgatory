@@ -19,7 +19,6 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_q3m7n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1357910650]
-position = Vector2(-15, 15)
 shape = SubResource("RectangleShape2D_jursw")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1029631011]
