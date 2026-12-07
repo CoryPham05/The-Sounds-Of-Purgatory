@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddrja6p8gix3b"
-path="res://.godot/imported/sniper.png-8a498d45b33ad3bd0c4d3388bb04a550.ctex"
+path="res://.godot/imported/sniper.png-5142a0fc603616cd3a36f9c6b9590967.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/sniper.png"
-dest_files=["res://.godot/imported/sniper.png-8a498d45b33ad3bd0c4d3388bb04a550.ctex"]
+source_file="res://addons/assets/sprites/card_icons/sniper.png"
+dest_files=["res://.godot/imported/sniper.png-5142a0fc603616cd3a36f9c6b9590967.ctex"]
 
 [params]
 

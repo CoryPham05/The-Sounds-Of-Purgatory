@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://duughygohudq4"]
+
+[ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemies/enemy.tscn" id="1_4ymlp"]
+[ext_resource type="Script" uid="uid://b5tv82px34xr4" path="res://scripts/Enemies/minion_enemy.gd" id="2_g3y3f"]
+[ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_u4low"]
+[ext_resource type="PackedScene" uid="uid://c8xq2tuna13u4" path="res://scenes/damage_displayed.tscn" id="3_g3y3f"]
+[ext_resource type="Texture2D" uid="uid://xv5dvnuk70eb" path="res://assets/sprites/minionEnemy/minion.png" id="5_bvddx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bvddx"]
+resource_local_to_scene = true
+shader = ExtResource("2_u4low")
+shader_parameter/flash_amount = 0.0
+
+[node name="MinionEnemy" unique_id=781956685 instance=ExtResource("1_4ymlp")]
+script = ExtResource("2_g3y3f")
+speed = 145.0
+max_hp = 20.0
+collision_damage = 1.0
+exp_reward = 3.0
+damage_popup_scene = ExtResource("3_g3y3f")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+modulate = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_bvddx")
+position = Vector2(0, -27)
+texture = ExtResource("5_bvddx")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=734930374]
+position = Vector2(0, -27)
+
+[node name="Hitbox" parent="." index="2" unique_id=2111863641]
+position = Vector2(0, -27)
+
+[node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=1916794770]
+scale = Vector2(0.5, 0.5)
+
+[node name="Center" parent="." index="3" unique_id=1930114317]
+position = Vector2(0, -27)

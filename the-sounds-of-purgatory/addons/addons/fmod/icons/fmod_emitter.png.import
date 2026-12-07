@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cotpb54utx6d6"
-path="res://.godot/imported/fmod_emitter.png-6783a287e298e2a04e64a6deaa6fe366.ctex"
+path="res://.godot/imported/fmod_emitter.png-8919a1dbbd480fee258a0e67c74ffdc1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/fmod/icons/fmod_emitter.png"
-dest_files=["res://.godot/imported/fmod_emitter.png-6783a287e298e2a04e64a6deaa6fe366.ctex"]
+source_file="res://addons/addons/fmod/icons/fmod_emitter.png"
+dest_files=["res://.godot/imported/fmod_emitter.png-8919a1dbbd480fee258a0e67c74ffdc1.ctex"]
 
 [params]
 

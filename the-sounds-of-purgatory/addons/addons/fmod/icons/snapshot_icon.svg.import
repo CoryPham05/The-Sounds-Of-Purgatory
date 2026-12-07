@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4jxbh86chubi"
-path="res://.godot/imported/snapshot_icon.svg-7b517248819b3685844766808fbce2a5.ctex"
+path="res://.godot/imported/snapshot_icon.svg-6c9dd044bfa1efe4ab5a8581c06c4cfc.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/fmod/icons/snapshot_icon.svg"
-dest_files=["res://.godot/imported/snapshot_icon.svg-7b517248819b3685844766808fbce2a5.ctex"]
+source_file="res://addons/addons/fmod/icons/snapshot_icon.svg"
+dest_files=["res://.godot/imported/snapshot_icon.svg-6c9dd044bfa1efe4ab5a8581c06c4cfc.ctex"]
 
 [params]
 

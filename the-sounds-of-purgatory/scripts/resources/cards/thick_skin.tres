@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://8eulshbaetdv"]
+
+[ext_resource type="Texture2D" uid="uid://bdp3up2jycprr" path="res://assets/sprites/card_icons/thick_skin.png" id="1_6eegr"]
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://bwpnvohcdma60" path="res://assets/sprites/card_icons/uncommon.png" id="3_5r8c2"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Thick Skin"
+description = "+20 Max HP
+Heal 20 HP"
+icon = ExtResource("1_6eegr")
+type = ExtResource("3_5r8c2")
+rarity = 1
+max_stacks = 5
+tags = Array[String](["defense", "safety"])
+max_hp_bonus = 20.0
+heal_on_pick = 20.0

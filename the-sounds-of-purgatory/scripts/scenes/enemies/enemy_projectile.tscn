@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://pefajaqapob2"]
+
+[ext_resource type="Script" uid="uid://1wpdgdes4m27" path="res://scripts/Enemies/enemy_projectile.gd" id="1_lnuoc"]
+[ext_resource type="Texture2D" uid="uid://fg5hlh378e0w" path="res://assets/sprites/MC and Projectiles/enemy_projectile.png" id="2_lnuoc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jursw"]
+
+[node name="Projectile" type="Area2D" unique_id=1891350714]
+collision_layer = 128
+script = ExtResource("1_lnuoc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003120037]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_lnuoc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1357910650]
+position = Vector2(-15, 15)
+shape = SubResource("RectangleShape2D_jursw")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1029631011]

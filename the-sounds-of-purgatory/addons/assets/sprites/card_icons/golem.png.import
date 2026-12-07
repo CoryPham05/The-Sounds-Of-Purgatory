@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1tlg4c6p0sk0"
-path="res://.godot/imported/golem.png-f32bdec09697698d590d2057b99aa781.ctex"
+path="res://.godot/imported/golem.png-22dcc9f085c7619116661cdf6822a736.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/golem.png"
-dest_files=["res://.godot/imported/golem.png-f32bdec09697698d590d2057b99aa781.ctex"]
+source_file="res://addons/assets/sprites/card_icons/golem.png"
+dest_files=["res://.godot/imported/golem.png-22dcc9f085c7619116661cdf6822a736.ctex"]
 
 [params]
 
