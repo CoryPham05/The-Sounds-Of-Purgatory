@@ -45,9 +45,9 @@ func _ready() -> void:
 		if not indicator:
 			indicator = get_node_or_null("TimingIndicator")
 		if indicator:
-			if indicator.has_method("_on_player_shot_fired"):
+			if indicator.has_method("_on_player_shot_fired") and not player.shot_fired.is_connected(indicator._on_player_shot_fired):
 				player.shot_fired.connect(indicator._on_player_shot_fired)
-			if indicator.has_method("_on_player_dashed"):
+			if indicator.has_method("_on_player_dashed") and not player.dashed.is_connected(indicator._on_player_dashed):
 				player.dashed.connect(indicator._on_player_dashed)
 	
 	feedback_label.text = ""

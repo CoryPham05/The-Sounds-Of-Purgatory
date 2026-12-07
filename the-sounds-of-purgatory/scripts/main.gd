@@ -194,7 +194,7 @@ func dead() -> void:
 	timer_label.text = "YOU DIED"
 	timer_label.visible = true
 
-func announce_boss() -> void:
+func announce_boss(_boss: Enemy = null) -> void:
 	timer_label.text = "BOSS INCOMING!"
 	await get_tree().create_timer(2.0).timeout
 	timer_label.text = ""

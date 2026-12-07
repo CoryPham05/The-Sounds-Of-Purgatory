@@ -54,6 +54,8 @@ func track(new_boss: Enemy) -> void:
 
 func play_fill_in() -> void:
 	# fill in animation
+	if not is_instance_valid(boss):
+		return
 	bar.value = 0.0
 	drain_bar.value = 0.0
 	fill_tween = create_tween().set_parallel()
@@ -62,6 +64,9 @@ func play_fill_in() -> void:
 
 
 func _on_boss_hit(damage: float, _hit_pos: Vector2) -> void:
+	if not is_instance_valid(boss):
+		visible = false
+		return
 	if fill_tween and fill_tween.is_valid():
 		# kill fill-in animation
 		fill_tween.kill()

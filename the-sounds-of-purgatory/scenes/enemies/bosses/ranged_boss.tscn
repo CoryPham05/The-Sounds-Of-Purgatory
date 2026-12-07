@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dxasnnv5f24qo"]
 
 [ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemies/enemy.tscn" id="1_jfp21"]
-[ext_resource type="Script" uid="uid://dfxlonxub8rue" path="res://scripts/Enemies/Bosses/ranged_boss.gd" id="2_j073o"]
+[ext_resource type="Script" uid="uid://11gir6l7koha" path="res://scripts/Enemies/Bosses/ranged_boss.gd" id="2_j073o"]
 [ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_kkktg"]
 [ext_resource type="PackedScene" uid="uid://pefajaqapob2" path="res://scenes/enemies/enemy_projectile.tscn" id="3_j073o"]
+[ext_resource type="Texture2D" uid="uid://clwiemv0c70di" path="res://assets/sprites/rangedBoss/ranged_boss.png" id="5_l5ud8"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfp21"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j073o"]
 resource_local_to_scene = true
 shader = ExtResource("2_kkktg")
 shader_parameter/flash_amount = 0.0
@@ -30,4 +31,6 @@ max_hp = 500.0
 exp_reward = 100.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
-material = SubResource("ShaderMaterial_jfp21")
+modulate = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_j073o")
+texture = ExtResource("5_l5ud8")
