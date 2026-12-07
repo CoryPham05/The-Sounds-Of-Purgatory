@@ -14,7 +14,7 @@ var age_ms: float = 0.0
 func _ready() -> void:
 	var travel := (starting_distance - ending_distance) * approach_speed_scale
 	current_distance = ending_distance + travel
-	var beat_duration := 60.0 / Conductor.current_tempo
+	var beat_duration: float = 60.0 / Conductor.current_tempo
 	shrink_speed = travel / beat_duration
 
 func get_ms_until_beat() -> float:

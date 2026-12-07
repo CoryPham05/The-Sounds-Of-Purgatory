@@ -1,5 +1,10 @@
 extends Node2D
 
+# Sound/UI hooks
+signal wave_completed
+signal boss_incoming
+signal card_picked(card: CardData)
+
 @export var enemy_scenes: Array[PackedScene] = []
 @export var spawn_dist: float = 1100.0
 @export var wave_timer: float = 50.0 
@@ -23,10 +28,12 @@ var time_remaining: float
 @export var hand_size: int = 3
 ## 0 = random run. Set a number to replay the same card draws (useful for testing).
 @export var run_seed: int = 0
+@export var card_pick_delay: float = 1.0 # seconds
 
 var card_deck: CardDeck
 # Level-ups waiting for a pick (gain_exp can level up several times at once)
 var pending_level_ups: int = 0
+var card_pick_unlock_ms: int = 0
 
 @onready var level_up_screen: CanvasLayer = $LevelUpScreen
 @onready var card_container: Control = $LevelUpScreen/CardContainer
@@ -119,8 +126,14 @@ func open_card_selection() -> void:
 
 	level_up_screen.visible = true
 	get_tree().paused = true
+	
+	card_pick_unlock_ms = Time.get_ticks_msec() + roundi(card_pick_delay * 1000.0)
 
 func _on_card_chosen(chosen_card: Card) -> void:
+	# ignore clicks pressed too fast (likely misclick)
+	if Time.get_ticks_msec() < card_pick_unlock_ms:
+		return
+
 	if chosen_card and chosen_card.data:
 		apply_card_upgrade(chosen_card.data)
 
@@ -145,6 +158,7 @@ func apply_card_upgrade(upgrade: CardData) -> void:
 	if is_instance_valid(player) and (upgrade.max_hp_bonus != 0.0 or upgrade.heal_on_pick > 0.0):
 		player.apply_health_card(upgrade.max_hp_bonus, upgrade.heal_on_pick)
 
+	card_picked.emit(upgrade)
 	print("Selected upgrade: ", upgrade.card_name)
 
 func update_timer_ui() -> void:
@@ -161,9 +175,11 @@ func wave_finish() -> void:
 	$SpawnTimer.stop()
 	get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
+	wave_completed.emit()
 	
 	await get_tree().create_timer(1.5).timeout
 	timer_label.text = "BOSS INCOMING!"
+	boss_incoming.emit()
 	await get_tree().create_timer(2.0).timeout
 	spawn_melee_boss()
 	await get_tree().create_timer(1.0).timeout

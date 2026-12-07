@@ -1,4 +1,8 @@
+class_name MeleeBossHazard
 extends Area2D
+
+# Sound/VFX hook: the circle goes off
+signal exploded
 
 @export var warning_beats: int = 2
 @export var damage: float = 20.0
@@ -31,6 +35,7 @@ func _on_beat_occurred(_beat: int, _bar: int) -> void:
 func explode() -> void:
 	activated = true
 	queue_redraw()
+	exploded.emit()
 	
 	for body in get_overlapping_bodies():
 		if body.is_in_group("player") and body.has_method("take_damage"):

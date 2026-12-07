@@ -40,6 +40,10 @@ extends Node2D
 @export var dirt_max_per_chunk: int = 8:
 	set(v): dirt_max_per_chunk = v; _rebuild()
 
+@export_group("Beat Pulse")
+@export_range(0.0, 3.0) var pulse_strength: float = 0.8
+@export_range(0.05, 1.0) var pulse_fade_beats: float = 0.8 # fraction of beat
+
 # threshold for objects to be placed on grass
 const GRASS_SURFACE_THRESHOLD := 0.9
 const ATTEMPTS_PER_OBJECT := 20
@@ -50,6 +54,7 @@ var _chunks := {}
 var _chunk_images := {}
 var _chunk_objects := {}
 var _objects_root: Node2D
+var _pulse_tween: Tween
 
 
 func _ready() -> void:
@@ -62,6 +67,10 @@ func _ready() -> void:
 	_objects_root.z_index = 0
 	_objects_root.y_sort_enabled = true
 	add_child(_objects_root)
+	
+	# the Conductor autoload doesn't run in the editor
+	if not Engine.is_editor_hint():
+		Conductor.beat_occurred.connect(_on_beat_occurred)
 	
 	if randomize_seed and not Engine.is_editor_hint():
 		world_seed = randi() # setter rebuilds
@@ -293,3 +302,17 @@ func is_grass(world_pos: Vector2) -> bool:
 func set_pulse(amount: float) -> void:
 	if _material:
 		_material.set_shader_parameter("pulse", amount)
+
+
+func _on_beat_occurred(_beat: int, _bar: int) -> void:
+	if pulse_strength <= 0.0 or Conductor.current_tempo <= 0.0:
+		return
+	if _pulse_tween and _pulse_tween.is_valid():
+		_pulse_tween.kill()
+	
+	# jump to full brightness on the beat then ease back down
+	var fade_time: float = 60.0 / Conductor.current_tempo * pulse_fade_beats
+	_pulse_tween = create_tween()
+	_pulse_tween.tween_method(set_pulse, pulse_strength, 0.0, fade_time) \
+		.set_trans(Tween.TRANS_QUAD) \
+		.set_ease(Tween.EASE_OUT)

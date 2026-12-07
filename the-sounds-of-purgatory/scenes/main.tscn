@@ -21,6 +21,31 @@
 [ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="17_tree"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
 [ext_resource type="PackedScene" uid="uid://8ovdt1wr0fcw" path="res://scenes/ui/pause_menu.tscn" id="21_yc10j"]
+[ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="22_sfxmgr"]
+[ext_resource type="AudioStream" uid="uid://cghnsn0c14dp0" path="res://assets/sfx/ShootFail.wav" id="23_shotmiss"]
+[ext_resource type="AudioStream" uid="uid://iuf8u0ms36yb" path="res://assets/sfx/ShootGood.wav" id="24_shotgood"]
+[ext_resource type="AudioStream" uid="uid://c7antmv3gbbo3" path="res://assets/sfx/ShootPerfect.wav" id="25_shotperfect"]
+[ext_resource type="AudioStream" uid="uid://b8gqeobmt7byn" path="res://assets/sfx/DashPerfect.wav" id="25_txyw0"]
+[ext_resource type="AudioStream" uid="uid://dgbcrfpk6s5i7" path="res://assets/sfx/PlayerDeath.wav" id="26_5q0nq"]
+[ext_resource type="AudioStream" uid="uid://dctclvpcuo0yf" path="res://assets/sfx/EnemyHit.wav" id="26_enemyhit"]
+[ext_resource type="AudioStream" uid="uid://dfkemcgwd8dq7" path="res://assets/sfx/DashGood.wav" id="26_vc5cj"]
+[ext_resource type="AudioStream" uid="uid://da756cbne30jm" path="res://assets/sfx/LevelUp.wav" id="27_dgi5k"]
+[ext_resource type="AudioStream" uid="uid://c0t02d705p2ik" path="res://assets/sfx/EnemyDeath.wav" id="27_enemydeath"]
+[ext_resource type="AudioStream" uid="uid://dvqp7g4bbclly" path="res://assets/sfx/DashMiss.wav" id="27_nvyfr"]
+[ext_resource type="AudioStream" uid="uid://ct1d6ojsbitqu" path="res://assets/sfx/PlayerHit.wav" id="28_playerhit"]
+[ext_resource type="AudioStream" uid="uid://jf0dcwlmo00t" path="res://assets/sfx/MeleeWindup.wav" id="30_5poiv"]
+[ext_resource type="AudioStream" uid="uid://d0lx6qdmh8qn" path="res://assets/sfx/CardHover.wav" id="30_j8jky"]
+[ext_resource type="AudioStream" uid="uid://b1ldqf76licwk" path="res://assets/sfx/RangedShoot.wav" id="31_2cjbq"]
+[ext_resource type="AudioStream" uid="uid://bxj3horlnilbb" path="res://assets/sfx/CardSelect.wav" id="31_kmb1v"]
+[ext_resource type="AudioStream" uid="uid://d4jept3vjp5fl" path="res://assets/sfx/BossSpawn.wav" id="32_chjal"]
+[ext_resource type="AudioStream" uid="uid://db8ay61ni0811" path="res://assets/sfx/Button.wav" id="32_fuf3a"]
+[ext_resource type="AudioStream" uid="uid://cm8i0ru46vqqw" path="res://assets/sfx/BossLunge.wav" id="33_cjqg0"]
+[ext_resource type="AudioStream" uid="uid://cm6tyauiym0o7" path="res://assets/sfx/BossSlam.wav" id="34_vchkt"]
+[ext_resource type="AudioStream" uid="uid://dr3j02urlio3j" path="res://assets/sfx/HazardExplode.wav" id="35_txyw0"]
+[ext_resource type="AudioStream" uid="uid://bsaobg3a8dsrr" path="res://assets/sfx/Summon.wav" id="35_ty1g6"]
+[ext_resource type="AudioStream" uid="uid://2idl66hcrbev" path="res://assets/sfx/WaveComplete.wav" id="39_vc5cj"]
+[ext_resource type="AudioStream" uid="uid://b4lxvartqddi0" path="res://assets/sfx/BossDeath.wav" id="40_j2jfr"]
+[ext_resource type="AudioStream" uid="uid://egabmkc8avsw" path="res://assets/sfx/BossIncoming.wav" id="40_nvyfr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -116,5 +141,33 @@ alignment = 1
 [node name="VFXManager" type="Node" parent="." unique_id=1981805011]
 unique_name_in_owner = true
 script = ExtResource("11_ya4ey")
+
+[node name="SFXManager" type="Node" parent="." unique_id=1558469925]
+unique_name_in_owner = true
+script = ExtResource("22_sfxmgr")
+shot_perfect_sound = ExtResource("25_shotperfect")
+shot_good_sound = ExtResource("24_shotgood")
+shot_miss_sound = ExtResource("23_shotmiss")
+dash_perfect_sound = ExtResource("25_txyw0")
+dash_good_sound = ExtResource("26_vc5cj")
+dash_miss_sound = ExtResource("27_nvyfr")
+player_hurt_sound = ExtResource("28_playerhit")
+player_death_sound = ExtResource("26_5q0nq")
+level_up_sound = ExtResource("27_dgi5k")
+enemy_hit_sound = ExtResource("26_enemyhit")
+enemy_death_sound = ExtResource("27_enemydeath")
+melee_windup_sound = ExtResource("30_5poiv")
+ranged_shoot_sound = ExtResource("31_2cjbq")
+summon_sound = ExtResource("35_ty1g6")
+boss_spawn_sound = ExtResource("32_chjal")
+boss_lunge_windup_sound = ExtResource("33_cjqg0")
+boss_slam_warning_sound = ExtResource("34_vchkt")
+hazard_explode_sound = ExtResource("35_txyw0")
+boss_death_sound = ExtResource("40_j2jfr")
+card_hover_sound = ExtResource("30_j8jky")
+card_select_sound = ExtResource("31_kmb1v")
+button_sound = ExtResource("32_fuf3a")
+wave_complete_sound = ExtResource("39_vc5cj")
+boss_incoming_sound = ExtResource("40_nvyfr")
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
