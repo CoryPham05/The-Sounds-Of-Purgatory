@@ -1,5 +1,10 @@
 extends Node2D
 
+# Sound/UI hooks
+signal wave_completed
+signal boss_incoming
+signal card_picked(card: CardData)
+
 @export var enemy_scenes: Array[PackedScene] = []
 @export var spawn_dist: float = 1100.0
 @export var wave_timer: float = 50.0 
@@ -159,6 +164,7 @@ func apply_card_upgrade(upgrade: CardData) -> void:
 	if is_instance_valid(player) and (upgrade.max_hp_bonus != 0.0 or upgrade.heal_on_pick > 0.0):
 		player.apply_health_card(upgrade.max_hp_bonus, upgrade.heal_on_pick)
 
+	card_picked.emit(upgrade)
 	print("Selected upgrade: ", upgrade.card_name)
 
 func update_timer_ui(total_seconds: int) -> void:
@@ -175,9 +181,11 @@ func wave_finish() -> void:
 	#$SpawnTimer.stop()
 	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
+	wave_completed.emit()
 	
 	await get_tree().create_timer(1.5).timeout
 	timer_label.text = "BOSS INCOMING!"
+	boss_incoming.emit()
 	await get_tree().create_timer(2.0).timeout
 	#spawn_melee_boss()
 	await get_tree().create_timer(1.0).timeout

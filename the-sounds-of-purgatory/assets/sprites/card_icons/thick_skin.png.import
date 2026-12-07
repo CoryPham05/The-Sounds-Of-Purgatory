@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddrja6p8gix3b"
-path="res://.godot/imported/sniper.png-8a498d45b33ad3bd0c4d3388bb04a550.ctex"
+uid="uid://bdp3up2jycprr"
+path="res://.godot/imported/thick_skin.png-9584bb6f38ea8e8bdfe46e4493aff41d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/sniper.png"
-dest_files=["res://.godot/imported/sniper.png-8a498d45b33ad3bd0c4d3388bb04a550.ctex"]
+source_file="res://assets/sprites/card_icons/thick_skin.png"
+dest_files=["res://.godot/imported/thick_skin.png-9584bb6f38ea8e8bdfe46e4493aff41d.ctex"]
 
 [params]
 

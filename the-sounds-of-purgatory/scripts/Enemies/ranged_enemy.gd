@@ -1,6 +1,9 @@
 class_name RangedEnemy
 extends Enemy
 
+# Sound/VFX hook: emitted every time this enemy fires
+signal fired
+
 # Movement settings
 # Can change to be faster/slwoer depending on 
 # pace of the game
@@ -72,3 +75,4 @@ func shoot(direction: Vector2) -> void:
 	
 	projectile.global_position = center() + direction * 30.0
 	projectile.setup(direction)
+	fired.emit()

@@ -311,7 +311,7 @@ func _on_beat_occurred(_beat: int, _bar: int) -> void:
 		_pulse_tween.kill()
 	
 	# jump to full brightness on the beat then ease back down
-	var fade_time := 60.0 / Conductor.current_tempo * pulse_fade_beats
+	var fade_time: float = 60.0 / Conductor.current_tempo * pulse_fade_beats
 	_pulse_tween = create_tween()
 	_pulse_tween.tween_method(set_pulse, pulse_strength, 0.0, fade_time) \
 		.set_trans(Tween.TRANS_QUAD) \

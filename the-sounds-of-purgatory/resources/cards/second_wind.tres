@@ -1,11 +1,15 @@
-[gd_resource type="Resource" script_class="CardData" format=3]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://w17x5axxowwi"]
 
 [ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://ytc7henwoob6" path="res://assets/sprites/card_icons/second_wind.png" id="1_w5be3"]
+[ext_resource type="Texture2D" uid="uid://bwpnvohcdma60" path="res://assets/sprites/card_icons/uncommon.png" id="3_5nl87"]
 
 [resource]
 script = ExtResource("1_card")
 card_name = "Second Wind"
 description = "Heal 40 HP"
+icon = ExtResource("1_w5be3")
+type = ExtResource("3_5nl87")
 rarity = 1
 weight = 0.8
 min_level = 2

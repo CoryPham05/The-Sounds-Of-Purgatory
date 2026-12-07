@@ -1,11 +1,15 @@
-[gd_resource type="Resource" script_class="CardData" format=3]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://7p46yvjmxixp"]
 
+[ext_resource type="Texture2D" uid="uid://c5demrq61mh8l" path="res://assets/sprites/card_icons/heavy_notes.png" id="1_bbajo"]
 [ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://v53oipembi4q" path="res://assets/sprites/card_icons/common.png" id="3_le3op"]
 
 [resource]
 script = ExtResource("1_card")
 card_name = "Heavy Notes"
 description = "+15% Damage"
 category = 1
+icon = ExtResource("1_bbajo")
+type = ExtResource("3_le3op")
 tags = Array[String](["attack"])
 damage_bonus = 0.15
