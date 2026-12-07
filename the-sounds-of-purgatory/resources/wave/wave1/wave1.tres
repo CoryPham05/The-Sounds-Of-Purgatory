@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://chpcr4rrtev1s"]
+
+[ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="1_vm6bj"]
+[ext_resource type="Script" uid="uid://di03bd2ivjfe5" path="res://scripts/wave/subwave.gd" id="2_x72lo"]
+[ext_resource type="Resource" uid="uid://cghiojdv2ve1q" path="res://resources/wave/wave1/subwave1_0.tres" id="3_gh1i7"]
+[ext_resource type="Resource" uid="uid://b71wl83qr8lmw" path="res://resources/wave/wave1/subwave1_1.tres" id="4_x72lo"]
+[ext_resource type="Resource" uid="uid://btmnwkmm4vrw" path="res://resources/wave/wave1/subwave1_2ranged_boss.tres" id="5_gh1i7"]
+
+[resource]
+script = ExtResource("1_vm6bj")
+subwaves = Array[ExtResource("2_x72lo")]([ExtResource("3_gh1i7"), ExtResource("4_x72lo"), ExtResource("5_gh1i7")])
+metadata/_custom_type_script = "uid://chx4fjv35p40t"

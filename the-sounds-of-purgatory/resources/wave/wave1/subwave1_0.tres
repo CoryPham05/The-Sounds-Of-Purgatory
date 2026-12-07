@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Subwave" format=3 uid="uid://cghiojdv2ve1q"]
+
+[ext_resource type="PackedScene" uid="uid://beto684rvbfob" path="res://scenes/enemies/ranged_enemy.tscn" id="1_bx6ui"]
+[ext_resource type="Script" uid="uid://di03bd2ivjfe5" path="res://scripts/wave/subwave.gd" id="1_x3fsi"]
+
+[resource]
+script = ExtResource("1_x3fsi")
+subwave_name = "subwave1_0"
+subwave_length = 30.0
+spawn_timer = 2.0
+enemy_pool = Array[PackedScene]([ExtResource("1_bx6ui")])
+enemy_weights = Array[float]([1.0])
+metadata/_custom_type_script = "uid://di03bd2ivjfe5"

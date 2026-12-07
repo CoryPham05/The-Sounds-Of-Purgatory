@@ -9,6 +9,8 @@ signal leveled_up(new_level: int)
 signal shot_fired(grade: TimingJudge.TimingGrade)
 signal dashed(grade: TimingJudge.TimingGrade)
 
+signal cheat_skip_wave
+
 @export var cheats_enabled: bool = false
 
 # Dash settings
@@ -76,6 +78,8 @@ func _physics_process(delta: float) -> void:
 	if cheats_enabled:
 		if(Input.is_action_just_pressed("cheat_exp")):
 			cheat_exp_level()
+		if(Input.is_action_just_pressed("cheat_skip_wave")):
+			cheat_skip_wave.emit()
 	
 	# Cooldown
 	if dash_cooldown_timer > 0.0:

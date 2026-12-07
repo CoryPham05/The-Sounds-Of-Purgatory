@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dxasnnv5f24qo"]
+
+[ext_resource type="PackedScene" uid="uid://l5oru0ildlbw" path="res://scenes/enemies/enemy.tscn" id="1_jfp21"]
+[ext_resource type="Script" uid="uid://dfxlonxub8rue" path="res://scripts/Enemies/Bosses/ranged_boss.gd" id="2_j073o"]
+[ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_kkktg"]
+[ext_resource type="PackedScene" uid="uid://pefajaqapob2" path="res://scenes/enemies/enemy_projectile.tscn" id="3_j073o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfp21"]
+resource_local_to_scene = true
+shader = ExtResource("2_kkktg")
+shader_parameter/flash_amount = 0.0
+
+[node name="Enemy" unique_id=781956685 instance=ExtResource("1_jfp21")]
+script = ExtResource("2_j073o")
+move_speed = 500.0
+preferred_distance = 300.0
+distance_tolerance = 400.0
+strafe_speed = 800.0
+projectile_scene = ExtResource("3_j073o")
+projectile_spawn_distance = 35.0
+rapid_fire_projectile_speed = 900.0
+rapid_fire_projectile_damage = 2.0
+fan_projectile_count = 5
+fan_spread_degrees = 50.0
+radial_projectile_count = 30
+rapid_fire_duration = 2.5
+recovery_beats = 2
+rapid_fire_interval = 0.1
+max_hp = 500.0
+exp_reward = 100.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1482777339]
+material = SubResource("ShaderMaterial_jfp21")

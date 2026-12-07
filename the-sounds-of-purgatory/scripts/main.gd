@@ -7,7 +7,7 @@ signal card_picked(card: CardData)
 @export var enemy_scenes: Array[PackedScene] = []
 @export var spawn_dist: float = 1100.0
 @export var wave_timer: float = 50.0 
-@export var melee_boss_scene: PackedScene
+@export var boss_scenes: Array[PackedScene]
 
 var time_remaining: float
 
@@ -47,6 +47,9 @@ func _ready() -> void:
 	wave_manager.wave_done.connect(wave_finish)
 	wave_manager.ui_time_change.connect(update_timer_ui)
 	wave_manager.boss_incoming.connect(boss_banner.play)
+
+	#Maybe can combine these two?
+	wave_manager.boss_spawned.connect(announce_boss)
 	wave_manager.boss_spawned.connect(_on_boss_spawned)
 	_setup_card_deck()
 	
@@ -191,17 +194,22 @@ func dead() -> void:
 	timer_label.text = "YOU DIED"
 	timer_label.visible = true
 
+func announce_boss() -> void:
+	timer_label.text = "BOSS INCOMING!"
+	await get_tree().create_timer(2.0).timeout
+	timer_label.text = ""
+
 func wave_finish() -> void:
-	#TODO Clean this up. wave manager should handle the spawning of the boss.
-	#$SpawnTimer.stop()
-	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
 	wave_completed.emit()
 	
-func spawn_melee_boss() -> void:
-	if melee_boss_scene == null:
+func spawn_boss() -> void:
+	if boss_scenes.is_empty():
 		return
-	
-	var boss = melee_boss_scene.instantiate()
-	boss.global_position = player.global_position + Vector2(400,0)
-	add_child(boss)
+
+	var selected_boss_scene: PackedScene = boss_scenes.pick_random()
+	var boss = selected_boss_scene.instantiate()
+
+	boss.global_position = player.global_position + Vector2(randf_range(600.0, 1000.0), randf_range(600.0, 1000.0))
+
+	get_tree().current_scene.add_child(boss)
