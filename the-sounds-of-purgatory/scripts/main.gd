@@ -20,6 +20,7 @@ var time_remaining: float
 @onready var timer_label: Label = $HUD/TimerLabel
 @onready var boss_health_bar: BossHealthBar = $HUD/BossHealthBar
 @onready var boss_banner: BossBanner = $HUD/BossBanner
+@onready var death_screen: DeathScreen = $DeathScreen
 
 @export var card_scene: PackedScene = preload("res://scenes/card.tscn")
 ## Cards added by hand in the Inspector. Every card in `card_folder` is added too.
@@ -191,8 +192,7 @@ func _on_boss_died(_boss: Enemy) -> void:
 func dead() -> void:
 	#TODO Signal to wave manager to stop spawning things
 	#$SpawnTimer.stop()
-	timer_label.text = "YOU DIED"
-	timer_label.visible = true
+	death_screen.open()
 
 func announce_boss(_boss: Enemy = null) -> void:
 	timer_label.text = "BOSS INCOMING!"
