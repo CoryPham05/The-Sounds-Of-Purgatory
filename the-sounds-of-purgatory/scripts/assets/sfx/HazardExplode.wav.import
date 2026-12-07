@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dr3j02urlio3j"
-path="res://.godot/imported/HazardExplode.wav-98b98d4d8a455be3d6e1df738962d44d.sample"
+path="res://.godot/imported/HazardExplode.wav-9bf3eb73f8b74a3482d95798acb90d18.sample"
 
 [deps]
 
-source_file="res://assets/sfx/HazardExplode.wav"
-dest_files=["res://.godot/imported/HazardExplode.wav-98b98d4d8a455be3d6e1df738962d44d.sample"]
+source_file="res://scripts/assets/sfx/HazardExplode.wav"
+dest_files=["res://.godot/imported/HazardExplode.wav-9bf3eb73f8b74a3482d95798acb90d18.sample"]
 
 [params]
 

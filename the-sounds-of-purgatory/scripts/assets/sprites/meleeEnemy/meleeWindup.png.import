@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8y7wd1onfahp"
-path="res://.godot/imported/meleeWindup.png-d8a67840bda7b9579847280631dcb26d.ctex"
+path="res://.godot/imported/meleeWindup.png-c738ac970467e08c708c10c8bc334864.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/meleeEnemy/meleeWindup.png"
-dest_files=["res://.godot/imported/meleeWindup.png-d8a67840bda7b9579847280631dcb26d.ctex"]
+source_file="res://scripts/assets/sprites/meleeEnemy/meleeWindup.png"
+dest_files=["res://.godot/imported/meleeWindup.png-c738ac970467e08c708c10c8bc334864.ctex"]
 
 [params]
 

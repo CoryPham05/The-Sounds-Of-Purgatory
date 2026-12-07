@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b1ldqf76licwk"
-path="res://.godot/imported/RangedShoot.wav-c579c9e7d53ea5e401b04b1614f0b29c.sample"
+path="res://.godot/imported/RangedShoot.wav-675ca3fdb717a66b111c213bb80547a6.sample"
 
 [deps]
 
-source_file="res://assets/sfx/RangedShoot.wav"
-dest_files=["res://.godot/imported/RangedShoot.wav-c579c9e7d53ea5e401b04b1614f0b29c.sample"]
+source_file="res://scripts/assets/sfx/RangedShoot.wav"
+dest_files=["res://.godot/imported/RangedShoot.wav-675ca3fdb717a66b111c213bb80547a6.sample"]
 
 [params]
 

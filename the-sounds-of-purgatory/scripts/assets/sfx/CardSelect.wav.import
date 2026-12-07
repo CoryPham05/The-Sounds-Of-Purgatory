@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bxj3horlnilbb"
-path="res://.godot/imported/CardSelect.wav-d694d2cbb4f52f68c9c2039d1f9698e1.sample"
+path="res://.godot/imported/CardSelect.wav-9f78fa8e8651b093ff69c2cd13a3184f.sample"
 
 [deps]
 
-source_file="res://assets/sfx/CardSelect.wav"
-dest_files=["res://.godot/imported/CardSelect.wav-d694d2cbb4f52f68c9c2039d1f9698e1.sample"]
+source_file="res://scripts/assets/sfx/CardSelect.wav"
+dest_files=["res://.godot/imported/CardSelect.wav-9f78fa8e8651b093ff69c2cd13a3184f.sample"]
 
 [params]
 

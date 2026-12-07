@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://jf0dcwlmo00t"
-path="res://.godot/imported/MeleeWindup.wav-bed0405e5e453e098402fd6d55748240.sample"
+path="res://.godot/imported/MeleeWindup.wav-775adb507f78f352bb3ccf4418ad213b.sample"
 
 [deps]
 
-source_file="res://assets/sfx/MeleeWindup.wav"
-dest_files=["res://.godot/imported/MeleeWindup.wav-bed0405e5e453e098402fd6d55748240.sample"]
+source_file="res://scripts/assets/sfx/MeleeWindup.wav"
+dest_files=["res://.godot/imported/MeleeWindup.wav-775adb507f78f352bb3ccf4418ad213b.sample"]
 
 [params]
 

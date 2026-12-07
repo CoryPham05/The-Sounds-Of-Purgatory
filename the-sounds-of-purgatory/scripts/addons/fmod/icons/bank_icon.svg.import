@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o2chsr07oeqs"
-path="res://.godot/imported/bank_icon.svg-8de6c7bff09a67352e162b3c61b601de.ctex"
+path="res://.godot/imported/bank_icon.svg-45b222a772ace66b8ec3629fbef0f45b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://addons/fmod/icons/bank_icon.svg"
-dest_files=["res://.godot/imported/bank_icon.svg-8de6c7bff09a67352e162b3c61b601de.ctex"]
+source_file="res://scripts/addons/fmod/icons/bank_icon.svg"
+dest_files=["res://.godot/imported/bank_icon.svg-45b222a772ace66b8ec3629fbef0f45b.ctex"]
 
 [params]
 

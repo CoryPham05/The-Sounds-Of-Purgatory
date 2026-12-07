@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://broq6vwmfilac"
-path="res://.godot/imported/misc_card_template.png-b797fda6f1d0da13b8ef9de21d353831.ctex"
+path="res://.godot/imported/misc_card_template.png-c822f0483426e6be8fc4f3edb0c28683.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/assets/sprites/card_templates/misc_card_template.png"
-dest_files=["res://.godot/imported/misc_card_template.png-b797fda6f1d0da13b8ef9de21d353831.ctex"]
+source_file="res://assets/sprites/card_templates/misc_card_template.png"
+dest_files=["res://.godot/imported/misc_card_template.png-c822f0483426e6be8fc4f3edb0c28683.ctex"]
 
 [params]
 

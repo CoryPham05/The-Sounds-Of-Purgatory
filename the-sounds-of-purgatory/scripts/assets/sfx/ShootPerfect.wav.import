@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c7antmv3gbbo3"
-path="res://.godot/imported/ShootPerfect.wav-380bf4b0b0f2edf90f88c93be5b44a72.sample"
+path="res://.godot/imported/ShootPerfect.wav-70dd957dcea7c485197566176d32c5fe.sample"
 
 [deps]
 
-source_file="res://assets/sfx/ShootPerfect.wav"
-dest_files=["res://.godot/imported/ShootPerfect.wav-380bf4b0b0f2edf90f88c93be5b44a72.sample"]
+source_file="res://scripts/assets/sfx/ShootPerfect.wav"
+dest_files=["res://.godot/imported/ShootPerfect.wav-70dd957dcea7c485197566176d32c5fe.sample"]
 
 [params]
 

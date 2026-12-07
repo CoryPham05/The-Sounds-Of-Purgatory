@@ -1,6 +1,9 @@
 class_name SummonerEnemy
 extends Enemy
 
+# Sound/VFX hook: emitted when minions are summoned
+signal summoned
+
 # Movement Settings
 @export var speed: float = 80.0
 @export var preferred_distance: float = 450.0
@@ -88,6 +91,8 @@ func summon_minions() -> void:
 		
 	var available_slots := max_minions - summoned_minions.size()
 	var summon_count := mini(minions_per_summon, available_slots)
+	if summon_count > 0:
+		summoned.emit()
 	
 	for i in range(summon_count):
 		var minion := minion_scene.instantiate() as Node2D

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b8gqeobmt7byn"
-path="res://.godot/imported/DashPerfect.wav-6c813c93644339e15acaebb90b604604.sample"
+path="res://.godot/imported/DashPerfect.wav-6f02084c39a839fe520b410add658e44.sample"
 
 [deps]
 
-source_file="res://assets/sfx/DashPerfect.wav"
-dest_files=["res://.godot/imported/DashPerfect.wav-6c813c93644339e15acaebb90b604604.sample"]
+source_file="res://scripts/assets/sfx/DashPerfect.wav"
+dest_files=["res://.godot/imported/DashPerfect.wav-6f02084c39a839fe520b410add658e44.sample"]
 
 [params]
 

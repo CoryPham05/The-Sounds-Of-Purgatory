@@ -1,6 +1,9 @@
 class_name MeleeEnemy
 extends Enemy
 
+# Sound/VFX hook: the enemy is about to lunge on the next beat
+signal windup_started
+
 # Movement settings
 # Can change to be faster/slwoer depending on 
 # pace of the game
@@ -109,6 +112,7 @@ func change_state(new_state: AIState, duration: float = 0.0) -> void:
 			# Visual warning before lunging. 
 			# Enemy has attack sprite
 			sprite.texture = windup_texture
+			windup_started.emit()
 		
 		else:
 			sprite.modulate = normal_modulate

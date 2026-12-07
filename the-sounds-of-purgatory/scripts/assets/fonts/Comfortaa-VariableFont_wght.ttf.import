@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://d03evocrq0xr"
-path="res://.godot/imported/Comfortaa-VariableFont_wght.ttf-88499b5add33ccfed14dc3019e72a6bc.fontdata"
+path="res://.godot/imported/Comfortaa-VariableFont_wght.ttf-b1dc5178c375b95b8fbedf3986ef90c8.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Comfortaa-VariableFont_wght.ttf"
-dest_files=["res://.godot/imported/Comfortaa-VariableFont_wght.ttf-88499b5add33ccfed14dc3019e72a6bc.fontdata"]
+source_file="res://scripts/assets/fonts/Comfortaa-VariableFont_wght.ttf"
+dest_files=["res://.godot/imported/Comfortaa-VariableFont_wght.ttf-b1dc5178c375b95b8fbedf3986ef90c8.fontdata"]
 
 [params]
 

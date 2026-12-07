@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dctclvpcuo0yf"
-path="res://.godot/imported/EnemyHit.wav-52cc87a64c9429b661193f24055db2a2.sample"
+path="res://.godot/imported/EnemyHit.wav-a9493c9729ac396f16a477130660eeb3.sample"
 
 [deps]
 
-source_file="res://assets/sfx/EnemyHit.wav"
-dest_files=["res://.godot/imported/EnemyHit.wav-52cc87a64c9429b661193f24055db2a2.sample"]
+source_file="res://scripts/assets/sfx/EnemyHit.wav"
+dest_files=["res://.godot/imported/EnemyHit.wav-a9493c9729ac396f16a477130660eeb3.sample"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4mp2m2dopi6y"
-path="res://.godot/imported/projectile.png-6d3da38a6c152cc9d5ecb83d01985b2b.ctex"
+path="res://.godot/imported/projectile.png-8933fcc3bf2dc2c94e58dbe2928860ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/assets/sprites/MC and Projectiles/projectile.png"
-dest_files=["res://.godot/imported/projectile.png-6d3da38a6c152cc9d5ecb83d01985b2b.ctex"]
+source_file="res://assets/sprites/MC and Projectiles/projectile.png"
+dest_files=["res://.godot/imported/projectile.png-8933fcc3bf2dc2c94e58dbe2928860ee.ctex"]
 
 [params]
 

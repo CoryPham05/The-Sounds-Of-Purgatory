@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dfkemcgwd8dq7"
-path="res://.godot/imported/DashGood.wav-8e23cfdd703fef74848a17c0a48267a5.sample"
+path="res://.godot/imported/DashGood.wav-7a390a43fe27e4b209b70aee29192cd2.sample"
 
 [deps]
 
-source_file="res://assets/sfx/DashGood.wav"
-dest_files=["res://.godot/imported/DashGood.wav-8e23cfdd703fef74848a17c0a48267a5.sample"]
+source_file="res://scripts/assets/sfx/DashGood.wav"
+dest_files=["res://.godot/imported/DashGood.wav-7a390a43fe27e4b209b70aee29192cd2.sample"]
 
 [params]
 

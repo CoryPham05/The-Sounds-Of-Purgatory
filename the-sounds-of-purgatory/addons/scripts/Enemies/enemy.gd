@@ -26,6 +26,7 @@ var normal_modulate: Color
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hitbox: Area2D = get_node_or_null("Hitbox")
 
+
 func _ready() -> void:
 	Conductor.beat_occurred.connect(_on_beat_occurred);
 	
@@ -34,6 +35,7 @@ func _ready() -> void:
 	
 	if sprite: 
 		normal_modulate = sprite.modulate
+
 
 func _physics_process(delta: float) -> void:
 	# Upadte the contact damage cooldown
@@ -52,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	
 	_handle_contact_damage()
 
+
 # body center
 func center() -> Vector2:
 	var c := get_node_or_null("Center") as Node2D
@@ -62,6 +65,7 @@ func _update_ai(_delta: float) -> void:
 	# Base enemy has no specific movement behavior.
 	# The pass goes to whatever enemy type it needs to
 	pass
+
 
 # I added this because I thought the ranged and summoner enemy shouldn't 
 # damage the player from collision, but could change if end up being
@@ -78,6 +82,7 @@ func _handle_contact_damage() -> void:
 			damage_cd = damage_interval
 			break
 
+
 func take_damage(damage: float, hit_pos: Vector2 = Vector2.INF) -> void:
 	if hit_pos == Vector2.INF:
 		# no hit position given, use the body center
@@ -91,8 +96,14 @@ func take_damage(damage: float, hit_pos: Vector2 = Vector2.INF) -> void:
 		if is_instance_valid(player) and player.has_method("gain_exp"):
 			player.gain_exp(exp_reward)
 
-		enemy_death.emit(self)
-		queue_free()
+		kill()
+
+
+# kills the enemy
+func kill() -> void:
+	enemy_death.emit(self)
+	queue_free()
+
 
 func spawn_damage_popup(amount: float, spawn_pos: Vector2) -> void:
 	if not damage_popup_scene:
@@ -102,6 +113,7 @@ func spawn_damage_popup(amount: float, spawn_pos: Vector2) -> void:
 	popup.global_position = spawn_pos
 	get_tree().current_scene.add_child(popup)
 	popup.setup(amount)
+
 
 func flash_hit() -> void:
 	if sprite and sprite.material is ShaderMaterial:
@@ -113,6 +125,7 @@ func flash_hit() -> void:
 		flash_tween = create_tween()
 		flash_tween.tween_property(sprite.material, "shader_parameter/flash_amount", 0.0, flash_duration)
 		
+
 func _on_beat_occurred(_beat:int, _bar:int) -> void:
 	#Runs for each enemy on beat. "beat" cycles from 1-4 inclusive.
 	pass;

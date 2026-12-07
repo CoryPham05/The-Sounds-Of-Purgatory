@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c46fbifoflicd"]
+
+[ext_resource type="Texture2D" uid="uid://cvmjp5ptvnsml" path="res://assets/sprites/card_icons/bass_clef.png" id="1_4p8sh"]
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="2_6daxd"]
+[ext_resource type="Texture2D" uid="uid://v53oipembi4q" path="res://assets/sprites/card_icons/common.png" id="3_0abj7"]
+
+[resource]
+script = ExtResource("2_6daxd")
+card_name = "Bass Clef"
+description = "+1 Projectile
+-20% Damage"
+category = 1
+icon = ExtResource("1_4p8sh")
+type = ExtResource("3_0abj7")
+max_stacks = 1
+tags = Array[String](["attack"])
+damage_bonus = -0.2
+projectile_count_bonus = 1

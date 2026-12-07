@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ct1d6ojsbitqu"
-path="res://.godot/imported/PlayerHit.wav-2550bd1e989b6ccba1ebb37bf5b75046.sample"
+path="res://.godot/imported/PlayerHit.wav-36ef6fff5176c2d3e34d0935c156732b.sample"
 
 [deps]
 
-source_file="res://assets/sfx/PlayerHit.wav"
-dest_files=["res://.godot/imported/PlayerHit.wav-2550bd1e989b6ccba1ebb37bf5b75046.sample"]
+source_file="res://scripts/assets/sfx/PlayerHit.wav"
+dest_files=["res://.godot/imported/PlayerHit.wav-36ef6fff5176c2d3e34d0935c156732b.sample"]
 
 [params]
 

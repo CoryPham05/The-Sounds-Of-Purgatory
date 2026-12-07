@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6h3mkonq816p"
-path="res://.godot/imported/overture.png-dacd340d7e3f573958a8cd2795cf7bfd.ctex"
+path="res://.godot/imported/overture.png-d07bc9f7f2a7ff94bfa017048cee1236.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/overture.png"
-dest_files=["res://.godot/imported/overture.png-dacd340d7e3f573958a8cd2795cf7bfd.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/overture.png"
+dest_files=["res://.godot/imported/overture.png-d07bc9f7f2a7ff94bfa017048cee1236.ctex"]
 
 [params]
 

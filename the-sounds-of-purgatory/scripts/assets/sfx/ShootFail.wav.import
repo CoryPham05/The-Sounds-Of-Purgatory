@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cghnsn0c14dp0"
-path="res://.godot/imported/ShootFail.wav-edc758a716473ec9df9c75d54e07a1db.sample"
+path="res://.godot/imported/ShootFail.wav-9635fd26d66e0cf6b7633e98685a7590.sample"
 
 [deps]
 
-source_file="res://assets/sfx/ShootFail.wav"
-dest_files=["res://.godot/imported/ShootFail.wav-edc758a716473ec9df9c75d54e07a1db.sample"]
+source_file="res://scripts/assets/sfx/ShootFail.wav"
+dest_files=["res://.godot/imported/ShootFail.wav-9635fd26d66e0cf6b7633e98685a7590.sample"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3ste06pknsb"
-path="res://.godot/imported/fortissimo.png-dd131d16fa55a7e5ed5f92a438796e97.ctex"
+path="res://.godot/imported/fortissimo.png-e9f350cb625ffb067f255e41a572c216.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/fortissimo.png"
-dest_files=["res://.godot/imported/fortissimo.png-dd131d16fa55a7e5ed5f92a438796e97.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/fortissimo.png"
+dest_files=["res://.godot/imported/fortissimo.png-e9f350cb625ffb067f255e41a572c216.ctex"]
 
 [params]
 

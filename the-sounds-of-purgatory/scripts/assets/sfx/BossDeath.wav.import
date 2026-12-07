@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b4lxvartqddi0"
-path="res://.godot/imported/BossDeath.wav-da33305a76eb8e24ec310853edb8dc1b.sample"
+path="res://.godot/imported/BossDeath.wav-24400c33180183ecc33eb6de378ebe6e.sample"
 
 [deps]
 
-source_file="res://assets/sfx/BossDeath.wav"
-dest_files=["res://.godot/imported/BossDeath.wav-da33305a76eb8e24ec310853edb8dc1b.sample"]
+source_file="res://scripts/assets/sfx/BossDeath.wav"
+dest_files=["res://.godot/imported/BossDeath.wav-24400c33180183ecc33eb6de378ebe6e.sample"]
 
 [params]
 

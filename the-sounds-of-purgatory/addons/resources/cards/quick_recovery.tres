@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b513503sexysd"]
+
+[ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://irwdq6dnfg4m" path="res://assets/sprites/card_icons/quick_recovery.png" id="1_fu43h"]
+[ext_resource type="Texture2D" uid="uid://v53oipembi4q" path="res://assets/sprites/card_icons/common.png" id="3_3cjne"]
+
+[resource]
+script = ExtResource("1_card")
+card_name = "Quick Recovery"
+description = "-15% Dash Cooldown"
+icon = ExtResource("1_fu43h")
+type = ExtResource("3_3cjne")
+tags = Array[String](["dash", "movement"])
+dash_cooldown_reduction = 0.15

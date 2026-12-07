@@ -14,7 +14,7 @@ var age_ms: float = 0.0
 func _ready() -> void:
 	var travel := (starting_distance - ending_distance) * approach_speed_scale
 	current_distance = ending_distance + travel
-	var beat_duration := 60.0 / Conductor.current_tempo
+	var beat_duration: float = 60.0 / Conductor.current_tempo
 	shrink_speed = travel / beat_duration
 
 func get_ms_until_beat() -> float:
@@ -39,5 +39,5 @@ func _process(delta: float) -> void:
 		modulate.a = maxf(1.0 - ms_past_beat / fade_out_ms, 0.0)
 	else:
 		modulate.a = minf(age_ms / fade_in_ms, 1.0)
-	if ms_past_beat > maxf(fade_out_ms, TimingJudge.GOOD_WINDOW):
+	if ms_past_beat > maxf(fade_out_ms, PlayerStats.good_window_ms):
 		queue_free()

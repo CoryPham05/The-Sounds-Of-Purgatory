@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://d4jept3vjp5fl"
-path="res://.godot/imported/BossSpawn.wav-41c7b93dbc554a870677ef004c7bc293.sample"
+path="res://.godot/imported/BossSpawn.wav-926af1e0f7ec4aac1c9d28559ceee69c.sample"
 
 [deps]
 
-source_file="res://assets/sfx/BossSpawn.wav"
-dest_files=["res://.godot/imported/BossSpawn.wav-41c7b93dbc554a870677ef004c7bc293.sample"]
+source_file="res://scripts/assets/sfx/BossSpawn.wav"
+dest_files=["res://.godot/imported/BossSpawn.wav-926af1e0f7ec4aac1c9d28559ceee69c.sample"]
 
 [params]
 

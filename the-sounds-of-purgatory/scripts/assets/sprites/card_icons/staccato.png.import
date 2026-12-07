@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfmkibuv5c33c"
-path="res://.godot/imported/staccato.png-b16c374fcee7f6a612a9d4058a1f431a.ctex"
+path="res://.godot/imported/staccato.png-744249d4ba83d057f0c46545f3f68353.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/staccato.png"
-dest_files=["res://.godot/imported/staccato.png-b16c374fcee7f6a612a9d4058a1f431a.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/staccato.png"
+dest_files=["res://.godot/imported/staccato.png-744249d4ba83d057f0c46545f3f68353.ctex"]
 
 [params]
 

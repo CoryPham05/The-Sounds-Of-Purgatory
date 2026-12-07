@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu5wo7dxkh0l7"
-path="res://.godot/imported/legendary.png-2f175fb6257f1f1f0fd8d1e1eb40e36f.ctex"
+path="res://.godot/imported/legendary.png-6f57c66193016283e8b5aae342faf10b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/legendary.png"
-dest_files=["res://.godot/imported/legendary.png-2f175fb6257f1f1f0fd8d1e1eb40e36f.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/legendary.png"
+dest_files=["res://.godot/imported/legendary.png-6f57c66193016283e8b5aae342faf10b.ctex"]
 
 [params]
 

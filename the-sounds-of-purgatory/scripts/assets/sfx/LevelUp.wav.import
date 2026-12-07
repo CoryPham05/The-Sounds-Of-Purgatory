@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://da756cbne30jm"
-path="res://.godot/imported/LevelUp.wav-05b689af75c1b4a423460cefd67ee12f.sample"
+path="res://.godot/imported/LevelUp.wav-7a2d52bf36a27f873196d2fa13e60436.sample"
 
 [deps]
 
-source_file="res://assets/sfx/LevelUp.wav"
-dest_files=["res://.godot/imported/LevelUp.wav-05b689af75c1b4a423460cefd67ee12f.sample"]
+source_file="res://scripts/assets/sfx/LevelUp.wav"
+dest_files=["res://.godot/imported/LevelUp.wav-7a2d52bf36a27f873196d2fa13e60436.sample"]
 
 [params]
 

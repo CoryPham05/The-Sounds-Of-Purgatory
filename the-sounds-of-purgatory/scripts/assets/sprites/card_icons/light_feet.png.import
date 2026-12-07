@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://673xcj5ekm8y"
-path="res://.godot/imported/light_feet.png-6d58875c7df15f132675186a4d105460.ctex"
+path="res://.godot/imported/light_feet.png-3ce1ca9f62481c89e450a6dbd05baad9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/light_feet.png"
-dest_files=["res://.godot/imported/light_feet.png-6d58875c7df15f132675186a4d105460.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/light_feet.png"
+dest_files=["res://.godot/imported/light_feet.png-3ce1ca9f62481c89e450a6dbd05baad9.ctex"]
 
 [params]
 

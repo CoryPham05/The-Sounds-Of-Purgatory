@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cm8i0ru46vqqw"
-path="res://.godot/imported/BossLunge.wav-5397d9517adf059150e66a6f71546d39.sample"
+path="res://.godot/imported/BossLunge.wav-a70f089b035c5b9f3ffa5d386463810d.sample"
 
 [deps]
 
-source_file="res://assets/sfx/BossLunge.wav"
-dest_files=["res://.godot/imported/BossLunge.wav-5397d9517adf059150e66a6f71546d39.sample"]
+source_file="res://scripts/assets/sfx/BossLunge.wav"
+dest_files=["res://.godot/imported/BossLunge.wav-a70f089b035c5b9f3ffa5d386463810d.sample"]
 
 [params]
 

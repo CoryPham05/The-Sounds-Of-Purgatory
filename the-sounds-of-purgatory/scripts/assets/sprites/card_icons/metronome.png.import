@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crp8vlg2qfw8c"
-path="res://.godot/imported/metronome.png-6074442d9720b1a47dcf6e5719681349.ctex"
+path="res://.godot/imported/metronome.png-0566c8e46b3e56c7b7369e9df2ca1c3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/metronome.png"
-dest_files=["res://.godot/imported/metronome.png-6074442d9720b1a47dcf6e5719681349.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/metronome.png"
+dest_files=["res://.godot/imported/metronome.png-0566c8e46b3e56c7b7369e9df2ca1c3a.ctex"]
 
 [params]
 

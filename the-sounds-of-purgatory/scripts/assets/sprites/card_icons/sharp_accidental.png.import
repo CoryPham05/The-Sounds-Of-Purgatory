@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://1fg353ehvtmc"
-path="res://.godot/imported/sharp_accidental.png-9dcea72a907077916f42388219264c37.ctex"
+path="res://.godot/imported/sharp_accidental.png-ac6a2ae024c3714e9b7184e89a6299b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/card_icons/sharp_accidental.png"
-dest_files=["res://.godot/imported/sharp_accidental.png-9dcea72a907077916f42388219264c37.ctex"]
+source_file="res://scripts/assets/sprites/card_icons/sharp_accidental.png"
+dest_files=["res://.godot/imported/sharp_accidental.png-ac6a2ae024c3714e9b7184e89a6299b5.ctex"]
 
 [params]
 
