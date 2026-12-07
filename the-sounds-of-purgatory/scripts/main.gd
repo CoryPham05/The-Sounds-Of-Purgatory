@@ -57,7 +57,7 @@ func _ready() -> void:
 		player.exp_to_next_level, player.level)
 
 func _process(delta: float) -> void:
-	#Time functionality moved to waveManager
+	#Time functionality moved to wave_manager
 	pass
 	#if time_remaining > 0.0 and is_instance_valid(player):
 	#	time_remaining = maxf(0.0, time_remaining - delta)

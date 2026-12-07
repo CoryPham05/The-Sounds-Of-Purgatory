@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="16_so"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="17_tree"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
-[ext_resource type="Script" uid="uid://xt14gd0otguh" path="res://scripts/wave/waveManager.gd" id="21_jscy8"]
+[ext_resource type="Script" uid="uid://xt14gd0otguh" path="res://scripts/wave/wave_manager.gd" id="21_jscy8"]
 [ext_resource type="PackedScene" uid="uid://8ovdt1wr0fcw" path="res://scenes/ui/pause_menu.tscn" id="21_yc10j"]
 [ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="22_sfxmgr"]
 [ext_resource type="AudioStream" uid="uid://cghnsn0c14dp0" path="res://assets/sfx/ShootFail.wav" id="23_shotmiss"]
