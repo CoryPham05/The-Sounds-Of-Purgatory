@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vxavm1ku16jr" path="res://scripts/ui/title_screen.gd" id="1_eb34j"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="2_aqpy5"]
+[ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="2_w8uqo"]
 
 [node name="TitleScreen" type="Control" unique_id=409853883]
 layout_mode = 3
@@ -12,14 +13,31 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eb34j")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1266477053]
+[node name="WorldBackdrop" type="SubViewportContainer" parent="." unique_id=1892845703]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.07058824, 0.050980393, 0.08627451, 1)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="WorldBackdrop" unique_id=214287389]
+size = Vector2i(1152, 648)
+
+[node name="Background" type="ColorRect" parent="WorldBackdrop/SubViewport" unique_id=466850998]
+material = ExtResource("2_w8uqo")
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="VignetteOverlay" type="ColorRect" parent="." unique_id=1883236339]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.03137255, 0.07058824, 0.64705884)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=406942729]
 layout_mode = 1
@@ -57,6 +75,13 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 24
 text = "Play"
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2034159485]
+custom_minimum_size = Vector2(240, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_aqpy5")
+theme_override_font_sizes/font_size = 24
+text = "How to Play / Tutorial"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=523155907]
 custom_minimum_size = Vector2(240, 50)

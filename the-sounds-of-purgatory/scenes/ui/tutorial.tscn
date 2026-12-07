@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://5g72a3gks400"]
+
+[ext_resource type="Script" uid="uid://bmdkm6v6k35xq" path="res://scripts/ui/tutorial.gd" id="1_gcvyo"]
+[ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="2_nrihu"]
+[ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="3_egd42"]
+[ext_resource type="Texture2D" uid="uid://ek1wgjnpsvm7" path="res://assets/sprites/meleeEnemy/melee.png" id="4_ysljr"]
+[ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="5_suxr8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jursw"]
+radius = 24.0
+
+[node name="Tutorial" type="Node2D" unique_id=2096434663]
+script = ExtResource("1_gcvyo")
+
+[node name="Ground" type="ColorRect" parent="." unique_id=768337368]
+material = ExtResource("2_nrihu")
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+
+[node name="Player" parent="." unique_id=1792594008 instance=ExtResource("3_egd42")]
+
+[node name="TargetDummy" type="StaticBody2D" parent="." unique_id=558664121 groups=["enemies"]]
+position = Vector2(260, 0)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="TargetDummy" unique_id=1789641160]
+texture = ExtResource("4_ysljr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetDummy" unique_id=531703467]
+shape = SubResource("CircleShape2D_jursw")
+
+[node name="TutorialHUD" type="CanvasLayer" parent="." unique_id=1018297453]
+layer = 5
+
+[node name="TopBanner" type="PanelContainer" parent="TutorialHUD" unique_id=1343615208]
+custom_minimum_size = Vector2(0, 130)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialHUD/TopBanner" unique_id=145448270]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialHUD/TopBanner/MarginContainer" unique_id=164516731]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepTitle" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=521901069]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="StepDesc" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=1554179592]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=488760198]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BeatBarContainer" type="Control" parent="TutorialHUD" unique_id=242393639]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -758.0
+offset_right = 20.0
+offset_bottom = -718.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Track" type="ColorRect" parent="TutorialHUD/BeatBarContainer" unique_id=86467414]
+layout_mode = 0
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 8.0
+color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="HitZone" type="ColorRect" parent="TutorialHUD/BeatBarContainer" unique_id=1692826234]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -10.0
+offset_right = 18.0
+offset_bottom = 18.0
+color = Color(0.9019608, 0.72156864, 0.2, 1)
+
+[node name="BeatCursor" type="ColorRect" parent="TutorialHUD/BeatBarContainer" unique_id=1587657465]
+layout_mode = 0
+offset_left = -160.0
+offset_top = -12.0
+offset_right = -150.0
+offset_bottom = 20.0
+
+[node name="FeedbackLabel" type="Label" parent="TutorialHUD" unique_id=332411549]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -414.0
+offset_right = 20.0
+offset_bottom = -391.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="TutorialHUD" unique_id=1891112097]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+text = "Skip Tutorial >>"
