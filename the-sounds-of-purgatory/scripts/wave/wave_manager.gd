@@ -1,7 +1,6 @@
 class_name WaveManager
 extends Node
 
-signal boss_spawned()
 signal wave_done
 # fires warning_time seconds before the boss spawns
 signal boss_incoming(warning_time: float)
@@ -124,7 +123,7 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	boss.global_position = player.global_position + Vector2(400,0)
 	add_child(boss)
 	boss.enemy_death.connect(_boss_died)
-	boss_spawned.emit()
+	boss_spawned.emit(boss)
 	
 func _boss_died(enemy: Enemy):
 	# kill every other enemy to clear the field for the next set of waves.

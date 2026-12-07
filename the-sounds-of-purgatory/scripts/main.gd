@@ -196,7 +196,6 @@ func dead() -> void:
 
 func announce_boss() -> void:
 	timer_label.text = "BOSS INCOMING!"
-	boss_incoming.emit()
 	await get_tree().create_timer(2.0).timeout
 	timer_label.text = ""
 
