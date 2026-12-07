@@ -50,6 +50,8 @@
 [ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="48_j2jfr"]
 [ext_resource type="Resource" uid="uid://b7a7wbyjkx2j2" path="res://resources/wave/wave0/wave0.tres" id="49_bjg73"]
 [ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1/wave1.tres" id="50_bu4jf"]
+[ext_resource type="PackedScene" uid="uid://cmhyif71cxeeo" path="res://scenes/ui/boss_health_bar.tscn" id="51_bossbar"]
+[ext_resource type="PackedScene" uid="uid://3jpiet6ycob0" path="res://scenes/ui/boss_banner.tscn" id="52_bossbanner"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -121,6 +123,10 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_jyhfs")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BossHealthBar" parent="HUD" unique_id=1106868383 instance=ExtResource("51_bossbar")]
+
+[node name="BossBanner" parent="HUD" unique_id=1352597154 instance=ExtResource("52_bossbanner")]
 
 [node name="LevelUpScreen" type="CanvasLayer" parent="." unique_id=304632375]
 process_mode = 3

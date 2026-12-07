@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://5g72a3gks400"]
+
+[ext_resource type="Script" uid="uid://bmdkm6v6k35xq" path="res://scripts/ui/tutorial.gd" id="1_gcvyo"]
+[ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="2_nrihu"]
+[ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="3_egd42"]
+[ext_resource type="Script" uid="uid://b4q6hs8feuw8q" path="res://scripts/Music & Rhythm/timing_indicator.gd" id="4_71hdd"]
+[ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="5_suxr8"]
+[ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="6_31m7i"]
+[ext_resource type="AudioStream" uid="uid://c7antmv3gbbo3" path="res://assets/sfx/ShootPerfect.wav" id="7_gyul5"]
+[ext_resource type="AudioStream" uid="uid://iuf8u0ms36yb" path="res://assets/sfx/ShootGood.wav" id="8_itg3s"]
+[ext_resource type="AudioStream" uid="uid://cghnsn0c14dp0" path="res://assets/sfx/ShootFail.wav" id="9_lneln"]
+[ext_resource type="AudioStream" uid="uid://b8gqeobmt7byn" path="res://assets/sfx/DashPerfect.wav" id="10_ho8b1"]
+[ext_resource type="AudioStream" uid="uid://dfkemcgwd8dq7" path="res://assets/sfx/DashGood.wav" id="11_7ot34"]
+[ext_resource type="AudioStream" uid="uid://dvqp7g4bbclly" path="res://assets/sfx/DashMiss.wav" id="12_kdcf7"]
+[ext_resource type="AudioStream" uid="uid://ct1d6ojsbitqu" path="res://assets/sfx/PlayerHit.wav" id="13_mgvd2"]
+[ext_resource type="AudioStream" uid="uid://dgbcrfpk6s5i7" path="res://assets/sfx/PlayerDeath.wav" id="14_5g2ui"]
+[ext_resource type="AudioStream" uid="uid://da756cbne30jm" path="res://assets/sfx/LevelUp.wav" id="15_gax56"]
+[ext_resource type="AudioStream" uid="uid://dctclvpcuo0yf" path="res://assets/sfx/EnemyHit.wav" id="16_i7j5o"]
+[ext_resource type="AudioStream" uid="uid://c0t02d705p2ik" path="res://assets/sfx/EnemyDeath.wav" id="17_r30iu"]
+[ext_resource type="AudioStream" uid="uid://jf0dcwlmo00t" path="res://assets/sfx/MeleeWindup.wav" id="18_txcyl"]
+[ext_resource type="AudioStream" uid="uid://b1ldqf76licwk" path="res://assets/sfx/RangedShoot.wav" id="19_46xp8"]
+[ext_resource type="AudioStream" uid="uid://bsaobg3a8dsrr" path="res://assets/sfx/Summon.wav" id="20_33tc3"]
+[ext_resource type="AudioStream" uid="uid://d4jept3vjp5fl" path="res://assets/sfx/BossSpawn.wav" id="21_1588f"]
+[ext_resource type="AudioStream" uid="uid://cm8i0ru46vqqw" path="res://assets/sfx/BossLunge.wav" id="22_8sivr"]
+[ext_resource type="AudioStream" uid="uid://cm6tyauiym0o7" path="res://assets/sfx/BossSlam.wav" id="23_p67ru"]
+[ext_resource type="AudioStream" uid="uid://dr3j02urlio3j" path="res://assets/sfx/HazardExplode.wav" id="24_6d2lo"]
+[ext_resource type="AudioStream" uid="uid://b4lxvartqddi0" path="res://assets/sfx/BossDeath.wav" id="25_lu5jv"]
+[ext_resource type="AudioStream" uid="uid://d0lx6qdmh8qn" path="res://assets/sfx/CardHover.wav" id="26_ukur5"]
+[ext_resource type="AudioStream" uid="uid://bxj3horlnilbb" path="res://assets/sfx/CardSelect.wav" id="27_1f783"]
+[ext_resource type="AudioStream" uid="uid://db8ay61ni0811" path="res://assets/sfx/Button.wav" id="28_hy4qw"]
+[ext_resource type="AudioStream" uid="uid://2idl66hcrbev" path="res://assets/sfx/WaveComplete.wav" id="29_plf6p"]
+[ext_resource type="AudioStream" uid="uid://egabmkc8avsw" path="res://assets/sfx/BossIncoming.wav" id="30_xi6dp"]
+
+[node name="Tutorial" type="Node2D" unique_id=2096434663]
+script = ExtResource("1_gcvyo")
+
+[node name="Ground" type="ColorRect" parent="." unique_id=768337368]
+material = ExtResource("2_nrihu")
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+
+[node name="Player" parent="." unique_id=1792594008 instance=ExtResource("3_egd42")]
+
+[node name="TimingIndicator2" type="Line2D" parent="Player" unique_id=216525356]
+position = Vector2(0, -50)
+points = PackedVector2Array(-100, 0, 0, 100, 100, 0, 0, -100)
+closed = true
+width = 3.0
+default_color = Color(1, 1, 1, 0.23137255)
+script = ExtResource("4_71hdd")
+
+[node name="TutorialHUD" type="CanvasLayer" parent="." unique_id=1018297453]
+layer = 5
+
+[node name="TopBanner" type="PanelContainer" parent="TutorialHUD" unique_id=1343615208]
+custom_minimum_size = Vector2(0, 130)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialHUD/TopBanner" unique_id=145448270]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialHUD/TopBanner/MarginContainer" unique_id=164516731]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepTitle" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=521901069]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="StepDesc" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=1554179592]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="TutorialHUD/TopBanner/MarginContainer/VBoxContainer" unique_id=488760198]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="TutorialHUD" unique_id=332411549]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -414.0
+offset_right = 20.0
+offset_bottom = -391.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="TutorialHUD" unique_id=1891112097]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("5_suxr8")
+theme_override_font_sizes/font_size = 18
+text = "Skip Tutorial >>"
+
+[node name="SFXManager" type="Node" parent="." unique_id=502249795]
+unique_name_in_owner = true
+script = ExtResource("6_31m7i")
+shot_perfect_sound = ExtResource("7_gyul5")
+shot_good_sound = ExtResource("8_itg3s")
+shot_miss_sound = ExtResource("9_lneln")
+dash_perfect_sound = ExtResource("10_ho8b1")
+dash_good_sound = ExtResource("11_7ot34")
+dash_miss_sound = ExtResource("12_kdcf7")
+player_hurt_sound = ExtResource("13_mgvd2")
+player_death_sound = ExtResource("14_5g2ui")
+level_up_sound = ExtResource("15_gax56")
+enemy_hit_sound = ExtResource("16_i7j5o")
+enemy_death_sound = ExtResource("17_r30iu")
+melee_windup_sound = ExtResource("18_txcyl")
+ranged_shoot_sound = ExtResource("19_46xp8")
+summon_sound = ExtResource("20_33tc3")
+boss_spawn_sound = ExtResource("21_1588f")
+boss_lunge_windup_sound = ExtResource("22_8sivr")
+boss_slam_warning_sound = ExtResource("23_p67ru")
+hazard_explode_sound = ExtResource("24_6d2lo")
+boss_death_sound = ExtResource("25_lu5jv")
+card_hover_sound = ExtResource("26_ukur5")
+card_select_sound = ExtResource("27_1f783")
+button_sound = ExtResource("28_hy4qw")
+wave_complete_sound = ExtResource("29_plf6p")
+boss_incoming_sound = ExtResource("30_xi6dp")
+
+[node name="DummySpawnPoint" type="Marker2D" parent="." unique_id=1257011106]
+position = Vector2(260, 0)
