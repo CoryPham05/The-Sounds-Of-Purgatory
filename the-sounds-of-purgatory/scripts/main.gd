@@ -13,6 +13,7 @@ signal card_picked(card: CardData)
 var time_remaining: float
 
 @onready var player: CharacterBody2D = $Player
+@onready var wave_manager: WaveManager = $WaveManager
 @onready var health_bar: ProgressBar = $HUD/HealthBar
 @onready var health_label: Label = $HUD/HealthBar/HealthLabel
 @onready var exp_bar: ProgressBar = $HUD/ExpBar
@@ -39,8 +40,11 @@ var card_pick_unlock_ms: int = 0
 @onready var card_container: Control = $LevelUpScreen/CardContainer
 
 func _ready() -> void:
+	wave_manager.player = player
+	
 	time_remaining = wave_timer
-	$SpawnTimer.timeout.connect(timeout)
+	wave_manager.wave_done.connect(wave_finish)
+	wave_manager.ui_time_change.connect(update_timer_ui)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
@@ -53,12 +57,14 @@ func _ready() -> void:
 		player.exp_to_next_level, player.level)
 
 func _process(delta: float) -> void:
-	if time_remaining > 0.0 and is_instance_valid(player):
-		time_remaining = maxf(0.0, time_remaining - delta)
-		update_timer_ui()
-		
-		if time_remaining == 0.0:
-			wave_finish()
+	#Time functionality moved to waveManager
+	pass
+	#if time_remaining > 0.0 and is_instance_valid(player):
+	#	time_remaining = maxf(0.0, time_remaining - delta)
+	#update_timer_ui(3)
+	#	
+	#	if time_remaining == 0.0:
+	#		wave_finish()
 
 func timeout() -> void:
 	if enemy_scenes.is_empty() or not is_instance_valid(player):
@@ -161,19 +167,21 @@ func apply_card_upgrade(upgrade: CardData) -> void:
 	card_picked.emit(upgrade)
 	print("Selected upgrade: ", upgrade.card_name)
 
-func update_timer_ui() -> void:
-	var total_seconds := ceili(time_remaining)
+func update_timer_ui(total_seconds: int) -> void:
+	print("update timer with ", total_seconds)
 	var minutes := floori(total_seconds / 60.0)
 	var seconds := total_seconds % 60
 	timer_label.text = "Survive: %02d:%02d" % [minutes, seconds]
 
 func dead() -> void:
-	$SpawnTimer.stop()
+	#TODO Signal to wave manager to stop spawning things
+	#$SpawnTimer.stop()
 	timer_label.text = "YOU DIED"
 
 func wave_finish() -> void:
-	$SpawnTimer.stop()
-	get_tree().call_group("enemies", "queue_free")
+	#TODO Clean this up. wave manager should handle the spawning of the boss.
+	#$SpawnTimer.stop()
+	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
 	wave_completed.emit()
 	
@@ -181,9 +189,9 @@ func wave_finish() -> void:
 	timer_label.text = "BOSS INCOMING!"
 	boss_incoming.emit()
 	await get_tree().create_timer(2.0).timeout
-	spawn_melee_boss()
+	#spawn_melee_boss()
 	await get_tree().create_timer(1.0).timeout
-	timer_label.text = ""
+	#timer_label.text = ""
 	
 func spawn_melee_boss() -> void:
 	if melee_boss_scene == null:

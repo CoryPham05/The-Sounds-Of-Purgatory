@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cup2g6q13l4kw" path="res://scenes/enemies/bosses/melee_boss_hazard.tscn" id="3_lqow5"]
 [ext_resource type="Texture2D" uid="uid://dhonrbs784iye" path="res://icon.svg" id="3_xjpww"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdp51"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lqow5"]
 resource_local_to_scene = true
 shader = ExtResource("2_xjpww")
 shader_parameter/flash_amount = 0.0
@@ -27,5 +27,5 @@ collision_damage = 15.0
 exp_reward = 100.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
-material = SubResource("ShaderMaterial_sdp51")
+material = SubResource("ShaderMaterial_lqow5")
 texture = ExtResource("3_xjpww")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Subwave" format=3 uid="uid://c2oxdq8gvaswk"]
+
+[ext_resource type="PackedScene" uid="uid://8nekryejqwfv" path="res://scenes/enemies/melee_enemy.tscn" id="1_p7cq5"]
+[ext_resource type="Script" uid="uid://di03bd2ivjfe5" path="res://scripts/wave/subwave.gd" id="2_udf1w"]
+
+[resource]
+script = ExtResource("2_udf1w")
+subwave_name = "subwave0_0_OnlyMelee"
+subwave_length = 30.0
+spawn_timer = 3.0
+enemy_pool = Array[PackedScene]([ExtResource("1_p7cq5")])
+enemy_weights = Array[float]([1.0])
+metadata/_custom_type_script = "uid://di03bd2ivjfe5"
