@@ -4,9 +4,11 @@
 [ext_resource type="Script" uid="uid://yxdn0a8pvbxm" path="res://scripts/Enemies/Bosses/melee_boss.gd" id="2_doqll"]
 [ext_resource type="Shader" uid="uid://ydl7m8hv2fv6" path="res://scenes/enemy.gdshader" id="2_xjpww"]
 [ext_resource type="PackedScene" uid="uid://cup2g6q13l4kw" path="res://scenes/enemies/bosses/melee_boss_hazard.tscn" id="3_lqow5"]
-[ext_resource type="Texture2D" uid="uid://dhonrbs784iye" path="res://icon.svg" id="3_xjpww"]
+[ext_resource type="Texture2D" uid="uid://cci8k7jnc2vtx" path="res://assets/sprites/meleeBoss/melee_boss.png" id="5_lqow5"]
+[ext_resource type="Texture2D" uid="uid://brihorsw8gvp" path="res://assets/sprites/meleeBoss/melee_boss_circle_attack.png" id="5_sdp51"]
+[ext_resource type="Texture2D" uid="uid://bfjhht7urohoj" path="res://assets/sprites/meleeBoss/melee_boss_lunge.png" id="6_wx6xn"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lqow5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wx6xn"]
 resource_local_to_scene = true
 shader = ExtResource("2_xjpww")
 shader_parameter/flash_amount = 0.0
@@ -22,10 +24,14 @@ lunge_recovery = 1.2
 hazard_scene = ExtResource("3_lqow5")
 hazards_per_slam = 4
 beats_between_slam = 4
+normal_texture = ExtResource("5_lqow5")
+hazard_texture = ExtResource("5_sdp51")
+lunge_texture = ExtResource("6_wx6xn")
 max_hp = 500.0
 collision_damage = 15.0
 exp_reward = 100.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1482777339]
-material = SubResource("ShaderMaterial_lqow5")
-texture = ExtResource("3_xjpww")
+modulate = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_wx6xn")
+texture = ExtResource("5_lqow5")
