@@ -27,14 +27,14 @@ var is_currently_boss: bool = false
 ## Subwave over. Go to next subwave or end wave if needed
 func next_subwave() -> void:
 	current_subwave_index += 1
-	print("waveManager.gd: going to subwave ", current_subwave_index)
+	print("wave_manager.gd: going to subwave ", current_subwave_index)
 	if (current_subwave_index >= current_wave.subwaves.size()):
 		wave_done.emit()
-		print("waveManager.gd: Wave done!")
+		print("wave_manager.gd: Wave done!")
 		current_wave_index += 1
 		current_subwave_index = 0
 		if current_wave_index >= wave_list.size():
-			print("waveManager.gd: No more waves!")
+			print("wave_manager.gd: No more waves!")
 			return 
 		current_wave = wave_list[current_wave_index]
 	current_subwave = current_wave.subwaves[current_subwave_index]	
@@ -95,7 +95,7 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	if $SubwaveTimer.timeout.is_connected(next_subwave):
 		print("disconnecting")
 		$SubwaveTimer.timeout.disconnect(next_subwave)
-	print("waveManager.gd: Boss Spawned!")
+	print("wave_manager.gd: Boss Spawned!")
 	var boss = boss_scene.instantiate()
 	boss.global_position = player.global_position + Vector2(400,0)
 	add_child(boss)
