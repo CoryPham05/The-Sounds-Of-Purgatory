@@ -13,13 +13,11 @@ shader_parameter/flash_amount = 0.0
 
 [node name="Enemy" unique_id=781956685 instance=ExtResource("1_xykou")]
 script = ExtResource("2_doqll")
-move_speed = 600.0
-preferred_distance = 400.0
-strafe_speed = 400.0
-strafe_duration_min = 1.0
-strafe_duration_max = 4.0
-lunge_speed = 1600.0
-lunge_duration = 0.45
+move_speed = 300.0
+preferred_distance = 250.0
+strafe_speed = 300.0
+lunge_speed = 1200.0
+lunge_duration = 0.3
 lunge_recovery = 1.2
 hazard_scene = ExtResource("3_lqow5")
 hazards_per_slam = 4

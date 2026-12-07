@@ -43,7 +43,7 @@ z_index = -1
 width = 20.0
 default_color = Color(0.13725491, 1, 1, 1)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1936191300]
+[node name="TimingIndicator" type="Line2D" parent="." unique_id=1936191300]
 position = Vector2(0, -50)
 points = PackedVector2Array(-100, 0, 0, 100, 100, 0, 0, -100)
 closed = true
@@ -51,5 +51,5 @@ width = 3.0
 default_color = Color(1, 1, 1, 0.23137255)
 script = ExtResource("5_tuyoq")
 
-[connection signal="dashed" from="." to="Line2D" method="_on_player_dashed"]
-[connection signal="shot_fired" from="." to="Line2D" method="_on_player_shot_fired"]
+[connection signal="dashed" from="." to="TimingIndicator" method="_on_player_dashed"]
+[connection signal="shot_fired" from="." to="TimingIndicator" method="_on_player_shot_fired"]
