@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 Conductor="*uid://c38qkhyv00b5s"
 PlayerStats="*uid://be8ue8uqyp06x"
+RunProgress="*uid://dgdopkvj2bc06"
 
 [display]
 

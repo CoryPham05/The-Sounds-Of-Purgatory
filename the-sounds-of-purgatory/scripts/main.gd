@@ -20,6 +20,7 @@ var time_remaining: float
 @onready var timer_label: Label = $HUD/TimerLabel
 @onready var boss_health_bar: BossHealthBar = $HUD/BossHealthBar
 @onready var boss_banner: BossBanner = $HUD/BossBanner
+@onready var heart_label: Label = $HUD/HeartLabel
 @onready var death_screen: DeathScreen = $DeathScreen
 
 @export var card_scene: PackedScene = preload("res://scenes/card.tscn")
@@ -62,6 +63,9 @@ func _ready() -> void:
 		health_change(player.hp, player.max_hp)
 		_on_player_exp_changed(player.current_exp, 
 		player.exp_to_next_level, player.level)
+	
+	RunProgress.heart_progress_changed.connect(_on_heart_progress_changed)
+	_on_heart_progress_changed(RunProgress.heart_halves)
 
 func _process(delta: float) -> void:
 	#Time functionality moved to wave_manager
@@ -213,3 +217,14 @@ func spawn_boss() -> void:
 	boss.global_position = player.global_position + Vector2(randf_range(600.0, 1000.0), randf_range(600.0, 1000.0))
 
 	get_tree().current_scene.add_child(boss)
+
+func _on_heart_progress_changed(halves_collected: int) -> void:
+	var heart_display := ""
+
+	for i in range(RunProgress.MAX_HEART_HALVES):
+		if i < halves_collected:
+			heart_display += "♥ "
+		else:
+			heart_display += "♡ "
+
+	heart_label.text = "HEART: " + heart_display

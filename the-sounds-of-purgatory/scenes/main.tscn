@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://cmhyif71cxeeo" path="res://scenes/ui/boss_health_bar.tscn" id="51_bossbar"]
 [ext_resource type="PackedScene" uid="uid://3jpiet6ycob0" path="res://scenes/ui/boss_banner.tscn" id="52_bossbanner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="53_deathscreen"]
+[ext_resource type="PackedScene" uid="uid://ef23jdn4q64c" path="res://scenes/hearthalf.tscn" id="54_0loja"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -129,6 +130,15 @@ vertical_alignment = 1
 
 [node name="BossBanner" parent="HUD" unique_id=1352597154 instance=ExtResource("52_bossbanner")]
 
+[node name="HeartLabel" type="Label" parent="HUD" unique_id=1399746472]
+offset_top = 35.0
+offset_right = 220.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 25
+text = "HEART: ♡ ♡"
+vertical_alignment = 1
+
 [node name="LevelUpScreen" type="CanvasLayer" parent="." unique_id=304632375]
 process_mode = 3
 visible = false
@@ -184,6 +194,7 @@ boss_incoming_sound = ExtResource("40_nvyfr")
 [node name="WaveManager" type="Node" parent="." unique_id=45354754 node_paths=PackedStringArray("player")]
 script = ExtResource("21_jscy8")
 wave_list = Array[ExtResource("48_j2jfr")]([ExtResource("49_bjg73"), ExtResource("50_bu4jf")])
+heart_half_scene = ExtResource("54_0loja")
 player = NodePath("../Player")
 metadata/_custom_type_script = "uid://xt14gd0otguh"
 
