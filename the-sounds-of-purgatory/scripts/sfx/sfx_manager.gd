@@ -64,11 +64,10 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "", true, false):
 		_on_node_added(node)
 
-	# Main scene signals (wave end, boss warning, card picked)
+	# Main scene signals (wave end, card picked)
 	var main = get_parent()
 	if main and main.has_signal("wave_completed"):
 		main.wave_completed.connect(play_ui_sound.bind(wave_complete_sound))
-		main.boss_incoming.connect(play_ui_sound.bind(boss_incoming_sound))
 		main.card_picked.connect(play_card_select)
 
 
@@ -91,6 +90,8 @@ func _on_node_added(node: Node) -> void:
 			node.fired.connect(play_sound.bind(ranged_shoot_sound))
 		elif node is SummonerEnemy:
 			node.summoned.connect(play_sound.bind(summon_sound))
+	elif node is WaveManager:
+		node.boss_incoming.connect(play_ui_sound.bind(boss_incoming_sound).unbind(1))
 	elif node is MeleeBossHazard:
 		node.exploded.connect(play_sound.bind(hazard_explode_sound))
 	elif node is Player:

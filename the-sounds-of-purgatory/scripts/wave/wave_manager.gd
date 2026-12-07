@@ -2,10 +2,15 @@ class_name WaveManager
 extends Node
 
 signal wave_done
+# fires warning_time seconds before the boss spawns
+signal boss_incoming(warning_time: float)
+signal boss_spawned(boss: Enemy)
 signal ui_time_change(total_seconds: int)
 
 @export var wave_list: Array[Wave] 
 @export var spawn_dist: float = 1100.0
+# seconds before boss spawns
+@export var boss_warning_time: float = 2.5
 
 @export var player: Player
 
@@ -44,7 +49,7 @@ func next_subwave() -> void:
 	print("Checking if subwave is boss, name ", current_subwave.subwave_name)
 	if current_subwave.is_boss_subwave:
 		print("Subwave has boss")
-		_spawn_boss(current_subwave.boss_enemy)
+		_warn_then_spawn_boss(current_subwave.boss_enemy)
 	else:
 		print("Subwave does not have boss")
 
@@ -79,7 +84,10 @@ func _ready() -> void:
 	set_wave_timer()
 	
 	if current_subwave.is_boss_subwave:
-		_spawn_boss(current_subwave.boss_enemy)
+		# main.gd has not connected the banner and boss bar yet.
+		# wait until the scene is ready (fixes boss first wave
+		# edge case) - joshua
+		_warn_then_spawn_boss.call_deferred(current_subwave.boss_enemy)
 		#Stop the timer. Wave ends when boss dies
 		$SubwaveTimer.stop()
 
@@ -90,6 +98,16 @@ func _calculate_current_wave_length() -> void:
 		if not subwave.is_boss_subwave:
 			total_time_in_wave += subwave.subwave_length
 		
+func _warn_then_spawn_boss(boss_scene: PackedScene) -> void:
+	boss_incoming.emit(boss_warning_time)
+	# no new enemies while the warning is up
+	$SpawnTimer.paused = true
+	
+	# create timer with process_always=false so pausing pauses it
+	await get_tree().create_timer(boss_warning_time, false).timeout
+	$SpawnTimer.paused = false
+	_spawn_boss(boss_scene)
+
 func _spawn_boss(boss_scene: PackedScene) -> void:
 	#From main
 	if $SubwaveTimer.timeout.is_connected(next_subwave):
@@ -100,6 +118,7 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	boss.global_position = player.global_position + Vector2(400,0)
 	add_child(boss)
 	boss.enemy_death.connect(_boss_died)
+	boss_spawned.emit(boss)
 	
 func _boss_died(enemy: Enemy):
 	# kill every other enemy to clear the field for the next set of waves.
