@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bae3ifpk45k2v"]
+
+[ext_resource type="Script" uid="uid://c4k8o5x58bu1d" path="res://scripts/player.gd" id="1_dqkch"]
+[ext_resource type="Script" uid="uid://blye4j317gjut" path="res://scripts/camera_control.gd" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://74ucxjmpf6by" path="res://assets/sprites/MC and Projectiles/main_character_sprite.png" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://1lk35if1nqwg" path="res://scenes/Player/projectile.tscn" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://b4q6hs8feuw8q" path="res://scripts/Music & Rhythm/timing_indicator.gd" id="5_tuyoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(126, 127)
+
+[node name="Player" type="CharacterBody2D" unique_id=1792594008 groups=["player"]]
+collision_mask = 3
+script = ExtResource("1_dqkch")
+projectile_scene = ExtResource("3_qhqgy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=899049776]
+position = Vector2(0, -50)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_dqkch")
+
+[node name="Aim" type="Node2D" parent="Sprite2D" unique_id=115491557]
+
+[node name="Muzzle" type="Marker2D" parent="Sprite2D/Aim" unique_id=1941177808]
+position = Vector2(160, 0)
+scale = Vector2(4, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1499298559]
+position = Vector2(0, -50.5)
+scale = Vector2(0.6, 0.8)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Center" type="Marker2D" parent="." unique_id=511208019]
+position = Vector2(0, -50)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=870975501]
+position = Vector2(0, -50)
+zoom = Vector2(0.6, 0.6)
+script = ExtResource("2_g2els")
+
+[node name="DashTrail" type="Line2D" parent="." unique_id=1410110618]
+z_index = -1
+width = 20.0
+default_color = Color(0.13725491, 1, 1, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1936191300]
+position = Vector2(0, -50)
+points = PackedVector2Array(-100, 0, 0, 100, 100, 0, 0, -100)
+closed = true
+width = 3.0
+default_color = Color(1, 1, 1, 0.23137255)
+script = ExtResource("5_tuyoq")
+
+[connection signal="dashed" from="." to="Line2D" method="_on_player_dashed"]
+[connection signal="shot_fired" from="." to="Line2D" method="_on_player_shot_fired"]

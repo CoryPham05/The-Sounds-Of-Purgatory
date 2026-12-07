@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://fuiuqe6n0c0w"]
+
+[ext_resource type="Script" uid="uid://b75on2hacuwva" path="res://scripts/card.gd" id="1_ktuci"]
+[ext_resource type="Texture2D" uid="uid://c5vgn0j5lia3b" path="res://assets/sprites/card_templates/base_card_template.png" id="2_kg30u"]
+[ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="3_sy11y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+bg_color = Color(0, 0.9785703, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[node name="Card" type="Button" unique_id=907549543]
+custom_minimum_size = Vector2(200, 332)
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_tipki")
+script = ExtResource("1_ktuci")
+
+[node name="Template" type="TextureRect" parent="." unique_id=1406202847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_kg30u")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="." unique_id=2049131386]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 99.0
+offset_right = 151.0
+offset_bottom = 195.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Name" type="Label" parent="." unique_id=143387512]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 220.0
+offset_right = 160.0
+offset_bottom = 250.0
+theme_override_fonts/font = ExtResource("3_sy11y")
+
+[node name="Description" type="Label" parent="." unique_id=1066892851]
+custom_maximum_size = Vector2(120, 70)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 160.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("3_sy11y")
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="Type" type="TextureRect" parent="." unique_id=254839665]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 30.0
+offset_right = 120.0
+offset_bottom = 70.0
+mouse_filter = 2
+expand_mode = 1
