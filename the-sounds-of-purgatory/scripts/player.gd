@@ -194,7 +194,7 @@ func shoot() -> void:
 
 	# idea: each shot belongs to a beat. if the new shot is the same beat as
 	# the last shot, ignore it. - joshua
-	var nearest_beat_ms := Conductor.get_nearest_beat_ms()
+	var nearest_beat_ms: float = Conductor.get_nearest_beat_ms()
 	if Conductor.is_same_beat(nearest_beat_ms, last_shot_beat_ms):
 		# tried firing twice on the same beat, ignore
 		return

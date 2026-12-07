@@ -1,6 +1,10 @@
 class_name MeleeBoss
 extends Enemy
 
+# Sound/VFX hooks: the boss is telegraphing an attack
+signal lunge_windup_started
+signal slam_windup_started
+
 # Movement 
 # I think he gotta be faster or same speed
 # as player to be an actual boss. 
@@ -107,6 +111,12 @@ func _update_ai(delta: float) -> void:
 func change_state(new_state: BossState, duration: float = 0.0) -> void:
 	current_state = new_state
 	state_timer = duration
+
+	match new_state:
+		BossState.LUNGE_WINDUP:
+			lunge_windup_started.emit()
+		BossState.SLAM_WINDUP:
+			slam_windup_started.emit()
 
 func _on_beat_occurred(_beat: int, _bar: int) -> void:
 	match current_state:
