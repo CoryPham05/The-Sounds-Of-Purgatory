@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cmhyif71cxeeo"]
+
+[ext_resource type="Script" uid="uid://bynmvho2cxjmf" path="res://scripts/ui/boss_health_bar.gd" id="1_bar"]
+[ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drain"]
+bg_color = Color(1, 0.85, 0.6, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.8, 0.15, 0.2, 1)
+
+[node name="BossHealthBar" type="Control" unique_id=127882131]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_bar")
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=855295101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Content" unique_id=766948436]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+text = "BOSS:"
+
+[node name="DrainBar" type="ProgressBar" parent="Content" unique_id=1528530944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_drain")
+show_percentage = false
+
+[node name="Bar" type="ProgressBar" parent="Content/DrainBar" unique_id=1020373127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false

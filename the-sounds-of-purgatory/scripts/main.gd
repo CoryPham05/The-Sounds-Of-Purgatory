@@ -2,7 +2,6 @@ extends Node2D
 
 # Sound/UI hooks
 signal wave_completed
-signal boss_incoming
 signal card_picked(card: CardData)
 
 @export var enemy_scenes: Array[PackedScene] = []
@@ -19,6 +18,8 @@ var time_remaining: float
 @onready var exp_bar: ProgressBar = $HUD/ExpBar
 @onready var exp_label: Label = $HUD/ExpBar/ExpLabel
 @onready var timer_label: Label = $HUD/TimerLabel
+@onready var boss_health_bar: BossHealthBar = $HUD/BossHealthBar
+@onready var boss_banner: BossBanner = $HUD/BossBanner
 
 @export var card_scene: PackedScene = preload("res://scenes/card.tscn")
 ## Cards added by hand in the Inspector. Every card in `card_folder` is added too.
@@ -45,6 +46,8 @@ func _ready() -> void:
 	time_remaining = wave_timer
 	wave_manager.wave_done.connect(wave_finish)
 	wave_manager.ui_time_change.connect(update_timer_ui)
+	wave_manager.boss_incoming.connect(boss_banner.play)
+	wave_manager.boss_spawned.connect(_on_boss_spawned)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
@@ -173,10 +176,20 @@ func update_timer_ui(total_seconds: int) -> void:
 	var seconds := total_seconds % 60
 	timer_label.text = "Survive: %02d:%02d" % [minutes, seconds]
 
+# boss bar takes the timer label's place for teh fight
+func _on_boss_spawned(boss: Enemy) -> void:
+	timer_label.visible = false
+	boss_health_bar.track(boss)
+	boss.enemy_death.connect(_on_boss_died)
+
+func _on_boss_died(_boss: Enemy) -> void:
+	timer_label.visible = true
+
 func dead() -> void:
 	#TODO Signal to wave manager to stop spawning things
 	#$SpawnTimer.stop()
 	timer_label.text = "YOU DIED"
+	timer_label.visible = true
 
 func wave_finish() -> void:
 	#TODO Clean this up. wave manager should handle the spawning of the boss.
@@ -184,14 +197,6 @@ func wave_finish() -> void:
 	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
 	wave_completed.emit()
-	
-	await get_tree().create_timer(1.5).timeout
-	timer_label.text = "BOSS INCOMING!"
-	boss_incoming.emit()
-	await get_tree().create_timer(2.0).timeout
-	#spawn_melee_boss()
-	await get_tree().create_timer(1.0).timeout
-	#timer_label.text = ""
 	
 func spawn_melee_boss() -> void:
 	if melee_boss_scene == null:
