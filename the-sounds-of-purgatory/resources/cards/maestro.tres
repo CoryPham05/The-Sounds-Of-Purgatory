@@ -8,7 +8,7 @@
 script = ExtResource("1_card")
 card_name = "Maestro"
 description = "+30% Damage
-+30% Fire Rate
++1 Projectile
 +0.5x Perfect Damage"
 category = 1
 icon = ExtResource("1_o1ter")
@@ -18,5 +18,5 @@ min_level = 6
 max_stacks = 1
 tags = Array[String](["attack", "perfect"])
 damage_bonus = 0.3
-fire_rate_bonus = 0.3
 perfect_timing_dmg_bonus = 0.5
+projectile_count_bonus = 1

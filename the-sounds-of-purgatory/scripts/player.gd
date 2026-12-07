@@ -15,6 +15,8 @@ signal dashed(grade: TimingJudge.TimingGrade)
 @export var dash_speed: float = 600.0
 @export var dash_duration: float = 0.3
 @export var dash_cooldown: float = 1.2
+# angle between multiple shots (degrees)
+@export var multishot_spread: float = 12.0
 
 @export var perfect_dash_color: Color = Color("f4e153b8")
 @export var perfect_dash_duration_multiplier: float = 1.0
@@ -49,9 +51,6 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
 var trail_fade_timer: float = 0.0
-# if we decide to keep one shot per beat, we might not need attack_cd anymoore.
-# would require reworking some existing upgrades
-var attack_cd: float = 0.0
 var last_shot_beat_ms: float = -INF # for one shot per beat
 
 var previous_debug_position: Vector2
@@ -81,10 +80,6 @@ func _physics_process(delta: float) -> void:
 	# Cooldown
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
-
-	# Attack Cooldown
-	if attack_cd > 0.0:
-		attack_cd -= delta
 
 	# Dash Duration
 	if is_dashing:
@@ -185,7 +180,7 @@ func _physics_process(delta: float) -> void:
 	$Sprite2D.flip_h = mouse_pos.x < global_position.x
 
 	# Attack
-	if Input.is_action_just_pressed("attack") and attack_cd <= 0.0:
+	if Input.is_action_just_pressed("attack"):
 		shoot()
 
 func shoot() -> void:
@@ -208,16 +203,20 @@ func shoot() -> void:
 		PlayerStats.perfect_window_ms,
 	)
 
-	attack_cd = PlayerStats.attack_rate
-	var bullet := projectile_scene.instantiate()
-	bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
-	bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
-	bullet.grade = timing_judgement
 	PlayerStats.record_timing(timing_judgement)
-	
-	bullet.remaining_pierce = PlayerStats.bullet_pierce
 
-	get_tree().current_scene.add_child(bullet)
+	# fan out bullets evenly
+	var bullet_count: int = PlayerStats.projectile_count
+	var first_angle: float = -multishot_spread * (bullet_count - 1) / 2.0
+	for i in bullet_count:
+		var bullet := projectile_scene.instantiate()
+		bullet.global_transform = $Sprite2D/Aim/Muzzle.global_transform
+		bullet.rotation += deg_to_rad(first_angle + multishot_spread * i)
+		bullet.damage = PlayerStats.get_shot_damage(timing_judgement)
+		bullet.grade = timing_judgement
+		bullet.remaining_pierce = PlayerStats.bullet_pierce
+		get_tree().current_scene.add_child(bullet)
+
 	shot_fired.emit(timing_judgement)
 
 func take_damage(damage: float) -> void:

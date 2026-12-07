@@ -7,9 +7,12 @@
 [resource]
 script = ExtResource("2_6daxd")
 card_name = "Bass Clef"
-description = "+10% Fire Rate"
+description = "+1 Projectile
+-20% Damage"
 category = 1
 icon = ExtResource("1_4p8sh")
 type = ExtResource("3_0abj7")
+max_stacks = 1
 tags = Array[String](["attack"])
-fire_rate_bonus = 0.1
+damage_bonus = -0.2
+projectile_count_bonus = 1

@@ -2,7 +2,6 @@ extends Node
 
 # Base preset values
 @export var base_player_speed: float = 250.0
-@export var base_attack_rate: float = 0.25
 @export var base_projectile_damage: float = 15.0
 @export var base_projectile_speed: float = 650.0
 
@@ -10,30 +9,31 @@ extends Node
 @export var good_damage_multiplier: float = 1.0
 @export var miss_damage_multiplier: float = 0.5
 @export var base_bullet_pierce: int = 1
+@export var base_projectile_count: int = 1
 @export var base_good_window: float = 100.0
 @export var base_perfect_window: float = 50.0
 
 # Accumulated card bonuses
 var damage_bonus: float = 0.0
-var fire_rate_bonus: float = 0.0
 var movement_speed_bonus: float = 0.0
 var perfect_timing_dmg_bonus: float = 0.0
 var projectile_speed_bonus: float = 0.0
 var dash_cooldown_reduction: float = 0.0
 var miss_timing_dmg_bonus: float = 0.0
 var bullet_pierce_bonus: int = 0
+var projectile_count_bonus: int = 0
 var good_window_multiplier: float = 1.0
 var perfect_window_multiplier: float = 1.0
 
 # Current computed values (updated whenever a card is applied)
 var player_speed: float = 250.0
-var attack_rate: float = 0.25
 var projectile_damage: float = 15.0
 var projectile_speed: float = 650.0
 var current_pt_mult: float = 1.5
 var current_miss_mult: float = 0.5
 var dash_cooldown_mult: float = 1.0
 var bullet_pierce: int = 1
+var projectile_count: int = 1
 var good_window_ms: float = 100.0
 var perfect_window_ms: float = 50.0
 
@@ -53,13 +53,13 @@ func _ready() -> void:
 ## Call when a new run starts (for example from a restart button).
 func reset_run() -> void:
 	damage_bonus = 0.0
-	fire_rate_bonus = 0.0
 	movement_speed_bonus = 0.0
 	perfect_timing_dmg_bonus = 0.0
 	projectile_speed_bonus = 0.0
 	dash_cooldown_reduction = 0.0
 	miss_timing_dmg_bonus = 0.0
 	bullet_pierce_bonus = 0
+	projectile_count_bonus = 0
 	owned_cards.clear()
 	reset_performance()
 	recalculate_stats()
@@ -70,7 +70,6 @@ func apply_card(upgrade: CardData) -> void:
 	owned_cards[upgrade] = get_stacks(upgrade) + 1
 
 	damage_bonus += upgrade.damage_bonus
-	fire_rate_bonus += upgrade.fire_rate_bonus
 	movement_speed_bonus += upgrade.movement_speed_bonus
 	perfect_timing_dmg_bonus += upgrade.perfect_timing_dmg_bonus
 	projectile_speed_bonus += upgrade.projectile_speed_bonus
@@ -80,6 +79,7 @@ func apply_card(upgrade: CardData) -> void:
 	perfect_window_multiplier += upgrade.perfect_window_multiplier
 	
 	bullet_pierce_bonus += upgrade.pierce_bonus
+	projectile_count_bonus += upgrade.projectile_count_bonus
 	
 
 	recalculate_stats()
@@ -89,7 +89,6 @@ func get_stacks(card: CardData) -> int:
 
 func recalculate_stats() -> void:
 	player_speed = base_player_speed * maxf(0.1, 1.0 + movement_speed_bonus)
-	attack_rate = base_attack_rate / maxf(0.1, 1.0 + fire_rate_bonus)
 	projectile_damage = base_projectile_damage * maxf(0.1, 1.0 + damage_bonus)
 	projectile_speed = base_projectile_speed * maxf(0.1, 1.0 + projectile_speed_bonus)
 	current_pt_mult = perfect_damage_multiplier + perfect_timing_dmg_bonus
@@ -104,6 +103,8 @@ func recalculate_stats() -> void:
 	# Never drop the dash cooldown below 25% of its base value
 	dash_cooldown_mult = maxf(0.25, 1.0 - dash_cooldown_reduction)
 	bullet_pierce = base_bullet_pierce + bullet_pierce_bonus
+	# never less than 1 bullet
+	projectile_count = maxi(1, base_projectile_count + projectile_count_bonus)
 	
 
 func get_shot_damage(timing_judgement: TimingJudge.TimingGrade) -> float:

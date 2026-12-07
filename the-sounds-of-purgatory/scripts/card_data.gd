@@ -43,7 +43,6 @@ enum Rarity {
 @export_group("Stat Bonuses")
 ## Fractions: 0.1 = +10%.
 @export var damage_bonus: float = 0.0
-@export var fire_rate_bonus: float = 0.0
 @export var movement_speed_bonus: float = 0.0
 @export var perfect_timing_dmg_bonus: float = 0.0
 
@@ -67,3 +66,5 @@ enum Rarity {
 @export var heal_on_pick: float = 0.0
 
 @export var pierce_bonus: int = 0
+## Bullets added to every shot. Can be negative; a shot always fires at least one.
+@export var projectile_count_bonus: int = 0

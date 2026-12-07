@@ -8,7 +8,7 @@
 script = ExtResource("1_card")
 card_name = "Fortissimo"
 description = "+50% Damage
--25% Fire Rate"
+-1 Projectile"
 category = 1
 icon = ExtResource("1_0mnnn")
 type = ExtResource("3_26ox5")
@@ -17,4 +17,4 @@ min_level = 5
 max_stacks = 1
 tags = Array[String](["attack", "risk"])
 damage_bonus = 0.5
-fire_rate_bonus = -0.25
+projectile_count_bonus = -1

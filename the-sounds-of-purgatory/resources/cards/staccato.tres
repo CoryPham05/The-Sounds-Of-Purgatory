@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_card")
 card_name = "Staccato"
-description = "+20% Fire Rate
+description = "+1 Projectile
 +10% Projectile Speed"
 category = 1
 icon = ExtResource("1_es3s4")
@@ -16,5 +16,5 @@ rarity = 2
 min_level = 3
 max_stacks = 2
 tags = Array[String](["attack"])
-fire_rate_bonus = 0.2
 projectile_speed_bonus = 0.1
+projectile_count_bonus = 1
