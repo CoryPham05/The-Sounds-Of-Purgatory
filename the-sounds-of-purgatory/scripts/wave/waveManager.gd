@@ -102,6 +102,11 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	boss.enemy_death.connect(_boss_died)
 	
 func _boss_died(enemy: Enemy):
+	# kill every other enemy to clear the field for the next set of waves.
+	# the boss is skipped because it is already dying.
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if other != enemy and not other.is_queued_for_deletion():
+			other.kill()
 	wave_done.emit()
 	
 func _spawn_enemy() -> void:
