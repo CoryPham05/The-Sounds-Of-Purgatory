@@ -151,9 +151,8 @@ func _spawn_enemy() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#Boss shouldn't have timer show
-	print(remaining_time_in_wave)
+	#print(remaining_time_in_wave)
 	if is_currently_boss or remaining_time_in_wave <= 0:
-
 		return
 	remaining_time_in_wave -= delta
 	
@@ -161,5 +160,5 @@ func _process(delta: float) -> void:
 	
 	if display_time != last_displayed_time:
 		last_displayed_time = display_time
-		print("Changing!", display_time)
+		#print("Changing!", display_time)
 		ui_time_change.emit(display_time)
