@@ -8,8 +8,8 @@
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://5b3eqopv6uch" path="res://scenes/enemies/summoner_enemy.tscn" id="4_tbgi4"]
 [ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/golem.tres" id="5_choun"]
-[ext_resource type="PackedScene" uid="uid://yfvelpd1mug8" path="res://scenes/enemies/bosses/melee_boss.tscn" id="5_gqmmt"]
 [ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dxasnnv5f24qo" path="res://scenes/enemies/bosses/ranged_boss.tscn" id="6_yc10j"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
 [ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
@@ -32,7 +32,7 @@ y_sort_enabled = true
 script = ExtResource("1_sugp2")
 enemy_scenes = Array[PackedScene]([ExtResource("2_sugp2"), ExtResource("3_jyhfs"), ExtResource("4_tbgi4")])
 wave_timer = 1.0
-melee_boss_scene = ExtResource("5_gqmmt")
+boss_scenes = Array[PackedScene]([ExtResource("6_yc10j")])
 card_pool = Array[ExtResource("3_tipki")]([ExtResource("4_85g3d"), ExtResource("5_choun"), ExtResource("6_ya4ey")])
 
 [node name="EnvironmentGenerator" type="Node2D" parent="." unique_id=1437000702]
