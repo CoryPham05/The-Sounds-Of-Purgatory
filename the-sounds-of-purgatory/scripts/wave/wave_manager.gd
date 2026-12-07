@@ -11,6 +11,7 @@ signal ui_time_change(total_seconds: int)
 @export var spawn_dist: float = 1100.0
 # seconds before boss spawns
 @export var boss_warning_time: float = 2.5
+@export var heart_half_scene: PackedScene
 
 @export var player: Player
 
@@ -126,6 +127,12 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	boss_spawned.emit(boss)
 	
 func _boss_died(enemy: Enemy):
+	# Drop a heart fragment at the boss's position.
+	if heart_half_scene != null:
+		var heart := heart_half_scene.instantiate()
+		get_tree().current_scene.add_child(heart)
+		heart.global_position = enemy.global_position
+	
 	# kill every other enemy to clear the field for the next set of waves.
 	# the boss is skipped because it is already dying.
 	for other in get_tree().get_nodes_in_group("enemies"):
