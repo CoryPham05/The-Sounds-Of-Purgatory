@@ -5,6 +5,7 @@ extends Enemy
 signal lunge_windup_started
 signal slam_windup_started
 
+
 # Movement 
 # I think he gotta be faster or same speed
 # as player to be an actual boss. 
@@ -24,6 +25,10 @@ signal slam_windup_started
 @export var hazard_scene: PackedScene
 @export var hazards_per_slam: int = 4
 @export var beats_between_slam: int = 4
+
+@export var normal_texture: Texture2D
+@export var hazard_texture: Texture2D
+@export var lunge_texture: Texture2D
 
 enum BossState {
 		APPROACH,
@@ -85,24 +90,29 @@ func _update_ai(delta: float) -> void:
 				next_attack_is_lunge = not next_attack_is_lunge
 		
 		BossState.LUNGE_WINDUP:
+			sprite.texture = lunge_texture
 			velocity = Vector2.ZERO
 		
 		BossState.LUNGE:
+			
 			velocity = lunge_direction * lunge_speed
 			
 			if state_timer <= 0.0:
 				change_state(BossState.LUNGE_RECOVERY, lunge_recovery)
 		
 		BossState.LUNGE_RECOVERY:
+			sprite.texture = normal_texture
 			velocity = Vector2.ZERO
 			
 			if state_timer <= 0.0:
 				change_state(BossState.APPROACH)
 			
 		BossState.SLAM_WINDUP:
+			sprite.texture = hazard_texture
 			velocity = Vector2.ZERO
 			
 		BossState.SLAM_RECOVERY:
+			sprite.texture = normal_texture
 			velocity = Vector2.ZERO
 			
 			if state_timer <= 0.0:
