@@ -50,6 +50,7 @@
 [ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="48_j2jfr"]
 [ext_resource type="Resource" uid="uid://b7a7wbyjkx2j2" path="res://resources/wave/wave0/wave0.tres" id="49_bjg73"]
 [ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1/wave1.tres" id="50_bu4jf"]
+[ext_resource type="PackedScene" uid="uid://byhxp0s2rjuxt" path="res://scenes/ui/win_screen.tscn" id="50_ids8r"]
 [ext_resource type="PackedScene" uid="uid://cmhyif71cxeeo" path="res://scenes/ui/boss_health_bar.tscn" id="51_bossbar"]
 [ext_resource type="PackedScene" uid="uid://3jpiet6ycob0" path="res://scenes/ui/boss_banner.tscn" id="52_bossbanner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="53_deathscreen"]
@@ -190,6 +191,8 @@ boss_incoming_sound = ExtResource("40_nvyfr")
 [node name="DeathScreen" parent="." unique_id=1713620830 instance=ExtResource("53_deathscreen")]
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
+
+[node name="WinScreen" parent="." unique_id=1229081653 instance=ExtResource("50_ids8r")]
 
 [node name="WaveManager" type="Node" parent="." unique_id=45354754 node_paths=PackedStringArray("player")]
 script = ExtResource("21_jscy8")

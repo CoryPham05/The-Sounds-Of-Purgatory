@@ -128,20 +128,24 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	
 func _boss_died(enemy: Enemy):
 	# Drop a heart fragment at the boss's position.
-	if heart_half_scene != null:
+	if (heart_half_scene != null) and is_instance_valid(enemy):
 		var heart := heart_half_scene.instantiate()
 		get_tree().current_scene.add_child(heart)
 		heart.global_position = enemy.global_position
 	
 	# kill every other enemy to clear the field for the next set of waves.
 	# the boss is skipped because it is already dying.
-	for other in get_tree().get_nodes_in_group("enemies"):
-		if other != enemy and not other.is_queued_for_deletion():
-			other.kill()
+	_clear_remaining_enemies.call_deferred(enemy)
 	next_subwave()
-	$SubwaveTimer.timeout.connect(next_subwave)
-	wave_done.emit()
-	
+
+	if not $SubwaveTimer.timeout.is_connected(next_subwave):
+		$SubwaveTimer.timeout.connect(next_subwave)
+
+func _clear_remaining_enemies(defeated_boss: Enemy) -> void:
+	for other in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(other) and other != defeated_boss and not other.is_queued_for_deletion():
+			other.kill()
+			
 func _spawn_enemy() -> void:
 	if not is_instance_valid(player):
 		return

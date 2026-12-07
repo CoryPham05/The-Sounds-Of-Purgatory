@@ -22,6 +22,7 @@ var time_remaining: float
 @onready var boss_banner: BossBanner = $HUD/BossBanner
 @onready var heart_label: Label = $HUD/HeartLabel
 @onready var death_screen: DeathScreen = $DeathScreen
+@onready var win_screen: WinScreen = $WinScreen
 
 @export var card_scene: PackedScene = preload("res://scenes/card.tscn")
 ## Cards added by hand in the Inspector. Every card in `card_folder` is added too.
@@ -63,7 +64,8 @@ func _ready() -> void:
 		health_change(player.hp, player.max_hp)
 		_on_player_exp_changed(player.current_exp, 
 		player.exp_to_next_level, player.level)
-	
+		
+	RunProgress.reset_progress()
 	RunProgress.heart_progress_changed.connect(_on_heart_progress_changed)
 	_on_heart_progress_changed(RunProgress.heart_halves)
 
@@ -228,3 +230,5 @@ func _on_heart_progress_changed(halves_collected: int) -> void:
 			heart_display += "♡ "
 
 	heart_label.text = "HEART: " + heart_display
+	if halves_collected >= RunProgress.MAX_HEART_HALVES and win_screen:
+		win_screen.open()

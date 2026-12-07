@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ef23jdn4q64c"]
 
 [ext_resource type="Script" uid="uid://be4b2febrj3vj" path="res://scripts/hearthalf.gd" id="1_ipwio"]
-[ext_resource type="Texture2D" uid="uid://dhonrbs784iye" path="res://icon.svg" id="2_ufdjp"]
+[ext_resource type="Texture2D" uid="uid://bxb08rdm0pa8q" path="res://assets/sprites/environment/heart_fragment.png" id="2_ipwio"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 45.0
@@ -11,7 +11,8 @@ collision_layer = 0
 script = ExtResource("1_ipwio")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=710916059]
-texture = ExtResource("2_ufdjp")
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_ipwio")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=265137365]
 shape = SubResource("CircleShape2D_xrivr")
