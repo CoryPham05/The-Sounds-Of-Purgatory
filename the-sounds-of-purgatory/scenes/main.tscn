@@ -13,13 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
 [ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
-[ext_resource type="Script" path="res://scripts/sfx/sfx_manager.gd" id="22_sfxmgr"]
-[ext_resource type="AudioStream" path="res://assets/sfx/ShootFail.wav" id="23_shotmiss"]
-[ext_resource type="AudioStream" path="res://assets/sfx/ShootGood.wav" id="24_shotgood"]
-[ext_resource type="AudioStream" path="res://assets/sfx/ShootPerfect.wav" id="25_shotperfect"]
-[ext_resource type="AudioStream" path="res://assets/sfx/EnemyHit.wav" id="26_enemyhit"]
-[ext_resource type="AudioStream" path="res://assets/sfx/EnemyDeath.wav" id="27_enemydeath"]
-[ext_resource type="AudioStream" path="res://assets/sfx/PlayerHit.wav" id="28_playerhit"]
 [ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="12_envmat"]
 [ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="13_gpn"]
 [ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="14_gsn"]
@@ -29,8 +22,16 @@
 [ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="18_rock"]
 [ext_resource type="Script" uid="uid://xt14gd0otguh" path="res://scripts/wave/waveManager.gd" id="21_jscy8"]
 [ext_resource type="PackedScene" uid="uid://8ovdt1wr0fcw" path="res://scenes/ui/pause_menu.tscn" id="21_yc10j"]
+[ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="22_sfxmgr"]
 [ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="22_y6deb"]
 [ext_resource type="Resource" uid="uid://b7a7wbyjkx2j2" path="res://resources/wave/wave0/wave0.tres" id="23_og1vs"]
+[ext_resource type="AudioStream" uid="uid://cghnsn0c14dp0" path="res://assets/sfx/ShootFail.wav" id="23_shotmiss"]
+[ext_resource type="AudioStream" uid="uid://iuf8u0ms36yb" path="res://assets/sfx/ShootGood.wav" id="24_shotgood"]
+[ext_resource type="AudioStream" uid="uid://c7antmv3gbbo3" path="res://assets/sfx/ShootPerfect.wav" id="25_shotperfect"]
+[ext_resource type="AudioStream" uid="uid://dctclvpcuo0yf" path="res://assets/sfx/EnemyHit.wav" id="26_enemyhit"]
+[ext_resource type="AudioStream" uid="uid://c0t02d705p2ik" path="res://assets/sfx/EnemyDeath.wav" id="27_enemydeath"]
+[ext_resource type="AudioStream" uid="uid://ct1d6ojsbitqu" path="res://assets/sfx/PlayerHit.wav" id="28_playerhit"]
+[ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1_boss/wave1_melee_boss.tres" id="31_qkpxi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -123,7 +124,7 @@ alignment = 1
 unique_name_in_owner = true
 script = ExtResource("11_ya4ey")
 
-[node name="SFXManager" type="Node" parent="."]
+[node name="SFXManager" type="Node" parent="." unique_id=135451685]
 unique_name_in_owner = true
 script = ExtResource("22_sfxmgr")
 shot_perfect_sound = ExtResource("25_shotperfect")
@@ -132,5 +133,16 @@ shot_miss_sound = ExtResource("23_shotmiss")
 enemy_hit_sound = ExtResource("26_enemyhit")
 enemy_death_sound = ExtResource("27_enemydeath")
 player_hurt_sound = ExtResource("28_playerhit")
+
+[node name="WaveManager" type="Node" parent="." unique_id=863865708 node_paths=PackedStringArray("player")]
+script = ExtResource("21_jscy8")
+wave_list = Array[ExtResource("22_y6deb")]([ExtResource("23_og1vs"), ExtResource("31_qkpxi")])
+player = NodePath("../Player")
+metadata/_custom_type_script = "uid://xt14gd0otguh"
+
+[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=2092690006]
+autostart = true
+
+[node name="SubwaveTimer" type="Timer" parent="WaveManager" unique_id=775236050]
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]

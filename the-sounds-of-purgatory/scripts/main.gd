@@ -39,6 +39,7 @@ func _ready() -> void:
 	
 	time_remaining = wave_timer
 	wave_manager.wave_done.connect(wave_finish)
+	wave_manager.ui_time_change.connect(update_timer_ui)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
@@ -51,12 +52,14 @@ func _ready() -> void:
 		player.exp_to_next_level, player.level)
 
 func _process(delta: float) -> void:
-	if time_remaining > 0.0 and is_instance_valid(player):
-		time_remaining = maxf(0.0, time_remaining - delta)
-		update_timer_ui()
-		
-		if time_remaining == 0.0:
-			wave_finish()
+	#Time functionality moved to waveManager
+	pass
+	#if time_remaining > 0.0 and is_instance_valid(player):
+	#	time_remaining = maxf(0.0, time_remaining - delta)
+	#update_timer_ui(3)
+	#	
+	#	if time_remaining == 0.0:
+	#		wave_finish()
 
 func timeout() -> void:
 	if enemy_scenes.is_empty() or not is_instance_valid(player):
@@ -158,8 +161,8 @@ func apply_card_upgrade(upgrade: CardData) -> void:
 
 	print("Selected upgrade: ", upgrade.card_name)
 
-func update_timer_ui() -> void:
-	var total_seconds := ceili(time_remaining)
+func update_timer_ui(total_seconds: int) -> void:
+	print("update timer with ", total_seconds)
 	var minutes := floori(total_seconds / 60.0)
 	var seconds := total_seconds % 60
 	timer_label.text = "Survive: %02d:%02d" % [minutes, seconds]
@@ -170,15 +173,15 @@ func dead() -> void:
 
 func wave_finish() -> void:
 	#$SpawnTimer.stop()
-	get_tree().call_group("enemies", "queue_free")
+	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
 	
 	await get_tree().create_timer(1.5).timeout
 	timer_label.text = "BOSS INCOMING!"
 	await get_tree().create_timer(2.0).timeout
-	spawn_melee_boss()
+	#spawn_melee_boss()
 	await get_tree().create_timer(1.0).timeout
-	timer_label.text = ""
+	#timer_label.text = ""
 	
 func spawn_melee_boss() -> void:
 	if melee_boss_scene == null:

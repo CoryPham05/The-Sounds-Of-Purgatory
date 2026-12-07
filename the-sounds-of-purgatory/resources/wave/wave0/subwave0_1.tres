@@ -8,8 +8,7 @@
 script = ExtResource("1_yjj3e")
 subwave_name = "subwave0_1"
 subwave_length = 30.0
-spawn_timer = 1.0
+spawn_timer = 4.0
 enemy_pool = Array[PackedScene]([ExtResource("1_yeuyl"), ExtResource("1_xsbw1")])
-enemy_weights = Array[float]([8.0, 2.0])
-is_boss_subwave = null
+enemy_weights = Array[float]([5.0, 5.0])
 metadata/_custom_type_script = "uid://di03bd2ivjfe5"

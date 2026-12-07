@@ -7,7 +7,7 @@
 script = ExtResource("2_udf1w")
 subwave_name = "subwave0_0_OnlyMelee"
 subwave_length = 30.0
-spawn_timer = 4.0
+spawn_timer = 3.0
 enemy_pool = Array[PackedScene]([ExtResource("1_p7cq5")])
-enemy_weights = Array[float]([0.0])
+enemy_weights = Array[float]([1.0])
 metadata/_custom_type_script = "uid://di03bd2ivjfe5"
