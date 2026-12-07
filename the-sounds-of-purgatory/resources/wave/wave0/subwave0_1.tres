@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_yjj3e")
 subwave_name = "subwave0_1"
-subwave_length = 30.0
+subwave_length = 1.0
 spawn_timer = 3.0
 enemy_pool = Array[PackedScene]([ExtResource("1_yeuyl"), ExtResource("1_xsbw1")])
 enemy_weights = Array[float]([7.0, 3.0])

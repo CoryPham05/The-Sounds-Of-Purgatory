@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://di03bd2ivjfe5" path="res://scripts/wave/subwave.gd" id="2_kpohx"]
 [ext_resource type="Resource" uid="uid://c2oxdq8gvaswk" path="res://resources/wave/wave0/subwave0_0.tres" id="3_kpohx"]
 [ext_resource type="Resource" uid="uid://btqdfqqn6vg6v" path="res://resources/wave/wave0/subwave0_1.tres" id="4_l4l8i"]
+[ext_resource type="Resource" uid="uid://cracbaa6811if" path="res://resources/wave/wave0/subwave0_2melee_boss.tres" id="5_b1kiq"]
 
 [resource]
 script = ExtResource("1_vn1au")
-subwaves = Array[ExtResource("2_kpohx")]([ExtResource("3_kpohx"), ExtResource("4_l4l8i")])
+subwaves = Array[ExtResource("2_kpohx")]([ExtResource("3_kpohx"), ExtResource("4_l4l8i"), ExtResource("5_b1kiq")])
 metadata/_custom_type_script = "uid://chx4fjv35p40t"

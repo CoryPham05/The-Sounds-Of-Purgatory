@@ -45,6 +45,7 @@ func _ready() -> void:
 	time_remaining = wave_timer
 	wave_manager.wave_done.connect(wave_finish)
 	wave_manager.ui_time_change.connect(update_timer_ui)
+	wave_manager.boss_spawned.connect(announce_boss)
 	_setup_card_deck()
 	
 	if is_instance_valid(player):
@@ -178,20 +179,15 @@ func dead() -> void:
 	#$SpawnTimer.stop()
 	timer_label.text = "YOU DIED"
 
-func wave_finish() -> void:
-	#TODO Clean this up. wave manager should handle the spawning of the boss.
-	#$SpawnTimer.stop()
-	#get_tree().call_group("enemies", "queue_free")
-	timer_label.text = "WAVE COMPLETE!"
-	wave_completed.emit()
-	
-	await get_tree().create_timer(1.5).timeout
+func announce_boss() -> void:
 	timer_label.text = "BOSS INCOMING!"
 	boss_incoming.emit()
 	await get_tree().create_timer(2.0).timeout
-	spawn_boss()
-	await get_tree().create_timer(1.0).timeout
-	#timer_label.text = ""
+	timer_label.text = ""
+
+func wave_finish() -> void:
+	timer_label.text = "WAVE COMPLETE!"
+	wave_completed.emit()
 	
 func spawn_boss() -> void:
 	if boss_scenes.is_empty():

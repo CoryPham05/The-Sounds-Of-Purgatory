@@ -1,6 +1,7 @@
 class_name WaveManager
 extends Node
 
+signal boss_spawned()
 signal wave_done
 signal ui_time_change(total_seconds: int)
 
@@ -37,6 +38,7 @@ func next_subwave() -> void:
 			print("wave_manager.gd: No more waves!")
 			return 
 		current_wave = wave_list[current_wave_index]
+		set_wave_timer()
 	current_subwave = current_wave.subwaves[current_subwave_index]	
 	
 	set_subwave_timers()
@@ -66,6 +68,10 @@ func set_wave_timer():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#TODO This works, but it makes the timer not accurate. 
+	#Doesn't matter for non-debug gameplay
+	player.cheat_skip_wave.connect(next_subwave)
+	
 	current_wave_index = 0
 	current_wave = wave_list[current_subwave_index]
 	
@@ -100,6 +106,7 @@ func _spawn_boss(boss_scene: PackedScene) -> void:
 	boss.global_position = player.global_position + Vector2(400,0)
 	add_child(boss)
 	boss.enemy_death.connect(_boss_died)
+	boss_spawned.emit()
 	
 func _boss_died(enemy: Enemy):
 	# kill every other enemy to clear the field for the next set of waves.
@@ -107,9 +114,13 @@ func _boss_died(enemy: Enemy):
 	for other in get_tree().get_nodes_in_group("enemies"):
 		if other != enemy and not other.is_queued_for_deletion():
 			other.kill()
+	next_subwave()
+	$SubwaveTimer.timeout.connect(next_subwave)
 	wave_done.emit()
 	
 func _spawn_enemy() -> void:
+	if not is_instance_valid(player):
+		return
 	var enemy_index = rng.rand_weighted(current_subwave.enemy_weights)
 	
 	# Copied from previous main
@@ -123,7 +134,9 @@ func _spawn_enemy() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#Boss shouldn't have timer show
+	print(remaining_time_in_wave)
 	if is_currently_boss or remaining_time_in_wave <= 0:
+
 		return
 	remaining_time_in_wave -= delta
 	

@@ -7,12 +7,9 @@
 [ext_resource type="Resource" uid="uid://dvec0310152nv" path="res://resources/cards/treble_clef.tres" id="4_85g3d"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://5b3eqopv6uch" path="res://scenes/enemies/summoner_enemy.tscn" id="4_tbgi4"]
-[ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/golem.tres" id="5_choun"]
-[ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
-[ext_resource type="PackedScene" uid="uid://dxasnnv5f24qo" path="res://scenes/enemies/bosses/ranged_boss.tscn" id="6_yc10j"]
 [ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/chord.tres" id="5_choun"]
-[ext_resource type="PackedScene" uid="uid://yfvelpd1mug8" path="res://scenes/enemies/bosses/melee_boss.tscn" id="5_gqmmt"]
 [ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/accent.tres" id="6_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dxasnnv5f24qo" path="res://scenes/enemies/bosses/ranged_boss.tscn" id="6_yc10j"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
 [ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
@@ -52,7 +49,7 @@
 [ext_resource type="AudioStream" uid="uid://egabmkc8avsw" path="res://assets/sfx/BossIncoming.wav" id="40_nvyfr"]
 [ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="48_j2jfr"]
 [ext_resource type="Resource" uid="uid://b7a7wbyjkx2j2" path="res://resources/wave/wave0/wave0.tres" id="49_bjg73"]
-[ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1_boss/wave1_melee_boss.tres" id="50_bu4jf"]
+[ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1/wave1.tres" id="50_bu4jf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
