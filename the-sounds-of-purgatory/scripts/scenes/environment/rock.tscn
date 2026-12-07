@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://q2q0rue65hki"]
-
-[ext_resource type="Texture2D" uid="uid://dtin43hbppp0w" path="res://assets/sprites/environment/rock.png" id="1_rock"]
-
-[node name="Rock" type="Sprite2D" unique_id=437417095]
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("1_rock")
-offset = Vector2(-35, -238)
