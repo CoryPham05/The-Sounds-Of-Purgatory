@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cup2g6q13l4kw"]
+
+[ext_resource type="Script" uid="uid://bj01rbyultmmb" path="res://scripts/Enemies/Bosses/melee_boss_hazard.gd" id="1_igyhs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 90.0
+
+[node name="MeleeBossHazard" type="Area2D" unique_id=1382065048]
+script = ExtResource("1_igyhs")
+warning_beats = null
+damage = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1204058174]
+shape = SubResource("CircleShape2D_xrivr")
