@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://8nekryejqwfv" path="res://scenes/enemies/melee_enemy.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://beto684rvbfob" path="res://scenes/enemies/ranged_enemy.tscn" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://d3gnnqlgvuwcf" path="res://scripts/card_data.gd" id="3_tipki"]
-[ext_resource type="Resource" uid="uid://dvec0310152nv" path="res://resources/cards/sharper_bullets.tres" id="4_85g3d"]
+[ext_resource type="Resource" uid="uid://dvec0310152nv" path="res://resources/cards/treble_clef.tres" id="4_85g3d"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://5b3eqopv6uch" path="res://scenes/enemies/summoner_enemy.tscn" id="4_tbgi4"]
-[ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/golem.tres" id="5_choun"]
+[ext_resource type="Resource" uid="uid://ct4jqeyxped5h" path="res://resources/cards/chord.tres" id="5_choun"]
 [ext_resource type="PackedScene" uid="uid://yfvelpd1mug8" path="res://scenes/enemies/bosses/melee_boss.tscn" id="5_gqmmt"]
-[ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/sniper.tres" id="6_ya4ey"]
+[ext_resource type="Resource" uid="uid://c7lw62msrne5h" path="res://resources/cards/accent.tres" id="6_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="9_choun"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="10_envgn"]
 [ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="11_ya4ey"]
@@ -47,6 +47,9 @@
 [ext_resource type="AudioStream" uid="uid://2idl66hcrbev" path="res://assets/sfx/WaveComplete.wav" id="39_vc5cj"]
 [ext_resource type="AudioStream" uid="uid://b4lxvartqddi0" path="res://assets/sfx/BossDeath.wav" id="40_j2jfr"]
 [ext_resource type="AudioStream" uid="uid://egabmkc8avsw" path="res://assets/sfx/BossIncoming.wav" id="40_nvyfr"]
+[ext_resource type="Script" uid="uid://chx4fjv35p40t" path="res://scripts/wave/wave.gd" id="48_j2jfr"]
+[ext_resource type="Resource" uid="uid://b7a7wbyjkx2j2" path="res://resources/wave/wave0/wave0.tres" id="49_bjg73"]
+[ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1_boss/wave1_melee_boss.tres" id="50_bu4jf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -167,15 +170,15 @@ button_sound = ExtResource("32_fuf3a")
 wave_complete_sound = ExtResource("39_vc5cj")
 boss_incoming_sound = ExtResource("40_nvyfr")
 
-[node name="WaveManager" type="Node" parent="." unique_id=863865708 node_paths=PackedStringArray("player")]
+[node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
+
+[node name="WaveManager" type="Node" parent="." unique_id=45354754 node_paths=PackedStringArray("player")]
 script = ExtResource("21_jscy8")
-wave_list = Array[ExtResource("22_y6deb")]([ExtResource("23_og1vs"), ExtResource("31_qkpxi")])
+wave_list = Array[ExtResource("48_j2jfr")]([ExtResource("49_bjg73"), ExtResource("50_bu4jf")])
 player = NodePath("../Player")
 metadata/_custom_type_script = "uid://xt14gd0otguh"
 
-[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=2092690006]
+[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=1388871898]
 autostart = true
 
-[node name="SubwaveTimer" type="Timer" parent="WaveManager" unique_id=775236050]
-
-[node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
+[node name="SubwaveTimer" type="Timer" parent="WaveManager" unique_id=495708639]

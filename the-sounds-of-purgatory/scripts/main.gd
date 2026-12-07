@@ -174,10 +174,12 @@ func update_timer_ui(total_seconds: int) -> void:
 	timer_label.text = "Survive: %02d:%02d" % [minutes, seconds]
 
 func dead() -> void:
-	$SpawnTimer.stop()
+	#TODO Signal to wave manager to stop spawning things
+	#$SpawnTimer.stop()
 	timer_label.text = "YOU DIED"
 
 func wave_finish() -> void:
+	#TODO Clean this up. wave manager should handle the spawning of the boss.
 	#$SpawnTimer.stop()
 	#get_tree().call_group("enemies", "queue_free")
 	timer_label.text = "WAVE COMPLETE!"
