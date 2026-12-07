@@ -7,10 +7,8 @@
 [resource]
 script = ExtResource("2_071iy")
 card_name = "Treble Clef"
-description = "+10% Damage
-+5% Fire Rate"
+description = "+10% Damage"
 icon = ExtResource("1_edjbr")
 type = ExtResource("3_edjbr")
 damage_bonus = 0.1
-fire_rate_bonus = 0.05
 metadata/_custom_type_script = "uid://d3gnnqlgvuwcf"
