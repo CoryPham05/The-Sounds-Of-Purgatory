@@ -52,6 +52,7 @@
 [ext_resource type="Resource" uid="uid://chpcr4rrtev1s" path="res://resources/wave/wave1/wave1.tres" id="50_bu4jf"]
 [ext_resource type="PackedScene" uid="uid://cmhyif71cxeeo" path="res://scenes/ui/boss_health_bar.tscn" id="51_bossbar"]
 [ext_resource type="PackedScene" uid="uid://3jpiet6ycob0" path="res://scenes/ui/boss_banner.tscn" id="52_bossbanner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="53_deathscreen"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
 bg_color = Color(1, 0.31616944, 0.32081592, 1)
@@ -175,6 +176,8 @@ card_select_sound = ExtResource("31_kmb1v")
 button_sound = ExtResource("32_fuf3a")
 wave_complete_sound = ExtResource("39_vc5cj")
 boss_incoming_sound = ExtResource("40_nvyfr")
+
+[node name="DeathScreen" parent="." unique_id=1713620830 instance=ExtResource("53_deathscreen")]
 
 [node name="PauseMenu" parent="." unique_id=1246463081 instance=ExtResource("21_yc10j")]
 
