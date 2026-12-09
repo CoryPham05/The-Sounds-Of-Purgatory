@@ -6,9 +6,9 @@
 
 ## Project Resources
 
-[Web-playable version of your game.](https://itch.io/)  
-[Trailer](https://youtube.com)  
-[Press Kit](https://dopresskit.com/)  
+[Web-playable version of your game.](https://panobato.itch.io/sounds-of-purgatory)  
+[Trailer]()  
+[Press Kit]()  
 [Proposal](https://docs.google.com/document/d/1x-kSHI8jYrBbZdG6c_gncq-SLyfM-VUn9Ea7PKKSD08/edit?usp=sharing)  
 
 ## Gameplay Explanation
