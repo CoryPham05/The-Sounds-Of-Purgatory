@@ -137,6 +137,10 @@ I drew the [rock](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/950
 
 I created the SFX manager (based on the same architecture as the VFX manager) and added the first few sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). Brian extended it with additional signals and the remaining sounds ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)). 
 
+#### Timing Indicator
+
+The first version of the timing indicator was created by Jed. I added the graded bursts as described above. 
+
 ---
 
 ### Claim 1: Versioning and Team Development - Mastered
