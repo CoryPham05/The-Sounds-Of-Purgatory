@@ -39,6 +39,7 @@ var card_deck: CardDeck
 # Level-ups waiting for a pick (gain_exp can level up several times at once)
 var pending_level_ups: int = 0
 var card_pick_unlock_ms: int = 0
+var is_opening_card_ui: bool = false
 
 @onready var level_up_screen: CanvasLayer = $LevelUpScreen
 @onready var card_container: Control = $LevelUpScreen/CardContainer
@@ -114,15 +115,21 @@ func _on_player_leveled_up(new_level: int) -> void:
 	print("Leveled up to %d!" % new_level)
 	pending_level_ups += 1
 	# If the card screen is already open, this level-up waits its turn
-	if not level_up_screen.visible:
+	if not level_up_screen.visible and not is_opening_card_ui:
 		open_card_selection()
 
 func open_card_selection() -> void:
+	if is_opening_card_ui:
+		return
+		
 	if not is_instance_valid(player):
 		pending_level_ups = 0
 		return
 
+	is_opening_card_ui = true
+	
 	for child in card_container.get_children():
+		card_container.remove_child(child)
 		child.queue_free()
 
 	var hp_ratio: float = player.hp / player.max_hp
@@ -135,6 +142,7 @@ func open_card_selection() -> void:
 		pending_level_ups = 0
 		level_up_screen.visible = false
 		get_tree().paused = false
+		is_opening_card_ui = false
 		return
 
 	for card_data in hand:
@@ -147,7 +155,8 @@ func open_card_selection() -> void:
 	get_tree().paused = true
 	
 	card_pick_unlock_ms = Time.get_ticks_msec() + roundi(card_pick_delay * 1000.0)
-
+	is_opening_card_ui = false
+	
 func _on_card_chosen(chosen_card: Card) -> void:
 	# ignore clicks pressed too fast (likely misclick)
 	if Time.get_ticks_msec() < card_pick_unlock_ms:

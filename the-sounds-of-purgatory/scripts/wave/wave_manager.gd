@@ -130,7 +130,7 @@ func _boss_died(enemy: Enemy):
 	# Drop a heart fragment at the boss's position.
 	if (heart_half_scene != null) and is_instance_valid(enemy):
 		var heart := heart_half_scene.instantiate()
-		get_tree().current_scene.add_child(heart)
+		get_tree().current_scene.call_deferred("add_child", heart)
 		heart.global_position = enemy.global_position
 	
 	# kill every other enemy to clear the field for the next set of waves.
