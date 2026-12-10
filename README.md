@@ -218,52 +218,44 @@ The timing indicator was originally written by Jed. The code changes and comment
 
 **GitHub Username:** jjc914
 
-**Relevant Game System(s):** 
+**Relevant Game System(s):** Timing feedback, boss telegraphing, boss health bar, card selection
 
 #### Claim
 
-What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific about what you are claiming to know and be able to do.
+I am claiming Mastered in Interaction Design for designing the feedback that gives the player effective and actionable feedback in a game where attention is already divided between moving, dodging, and timing. My core decision was to deliver information through more than one channel, and make critical information obvious at a glance. I made these decisions from playtest observation and feedback, considered alternatives, and evaluated the results. 
 
 #### Technical Approach
 
-Describe the problem you were trying to solve and how you went about solving it.
+In our game, attention is heavily divided between several core systems: the player must track the beat, their own and enemies' attacks, and game state information such as xp, health, and wave duration left. For example, after my first version of timing feedback, Ethan's playtest feedback stated that it was "difficult to keep an eye on the metronome while shooting, and while moving, AND while avoiding enemy projectiles" ([feedback](joshua_evidence/claim1_1.png)). One solution to this problem I used was to use redundant channels for timing. Instead of making the indicator larger or adding more, I put timing grader feedback in three seperate places. First, the indicator burts themselves encoded the grade in color and size ([`timing_indicator.gd` L32–76](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator.gd#L32-L76)). Shots burst outwards and dashes inwards, so the two actions are distinguishable. The player is usually near the center of the screen, so placing the indicator around the player keeps it easy to see. Second, I gave the projectiles themselves color ([`projectile.gd` L14–21](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/projectile.gd#L14-L21)). This way the player can see the damage of each bullet after they leave the player for as long as the shot travels. Third, I gave each grade its own sound ([`sfx_manager.gd` L114–121](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L114-L121)). Perfect, good, and missed shots each play different sounds, which provide audio feedback on top of the visual feedback.
 
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software design patterns did you make use of?
-- Why did you choose this approach? What other approaches did you consider?
-- How does your work fit into the other systems of the game?
+During another playtesting session, one playtester war surprised by the sudden appearance of the boss. In reality, the boss warning originally shared the timer label at the top of the screen, which players learn to mostly ignore during normal waves. I replaced it with a dedicated banner with scrolling hazard stripes, pulsing on the beat ([`boss_banner.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_banner.gd)). Additionally, I gave the player time to react by making the banner play for 2.5 seconds before the boss spawns, during which enemy spawns are paused so the player can reposition ([`wave_manager.gd` L107–115](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L107-L115)). The same playtesting session revealed that although the lack of health indication was fine during normal waves, having no damage health indication during the boss fight felt stressful and unresponsive. So, I added a boss health bar ([`boss_health_bar.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_health_bar.gd)) that replaces the wave timer during the fight, which provides feedback when you damage the boss.
 
-Include links to the relevant portions of the codebase as part of your explanation. Use links to specific lines of code, functions, scenes, and resources where appropriate.
+A playtesting session Ethan ran revealed that some players would accidentally click on upgrades while trying to attack to the rhythm ([feedback](joshua_evidence/claim3_0.png)). So, clicks are ignored for 1 second after the card selection screen opens ([`main.gd` L149–154](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/main.gd#L149-L154)) to prevent misclicks. 
+
+Ethan suggested using a timing indicator around the cursor to help focus attention on the rhythm indicator, but he worried it might confuse players. I agreed: with the cursor moving around to attack enemies, attaching moving graphics may just distract the player instead of helping them. So, I implemented the projectile and sound changes instead. 
+
+Additionally, instead of creating a banner for when the boss spawns, I originally considered just adding the 2.5 second warning, and reusing the same label for the warning text (since the boss used to spawn immediately when the wave timer ran out, and the warning text showed 1.5 seconds after the boss spawned). However, it was clear that not only was the lack of warning the issue, but also the placement of the warning. So, adding a warning directly in the middle of the screen with bright colors would make sure the player is prepared for the upcoming challenge. 
 
 #### Development and Iteration
 
-Describe the evolution of your work over the course of the project. The final implementation is only part of what we are interested in here. How did you arrive at it?
+My first version of the timing feedback added bursts to Jed's beat indicator ([`99c9dc3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/99c9dc3c26591687cf9ee110fb2a6e1457839904), [`7e7b871`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/7e7b871ec08a9dfbc4eef13ed2ed141752118365)). I then adjusted them to start from where the beat was consumed and fade in and out more smoothly ([`38a69c8`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/38a69c8320ed7dd297079c49d6c648363b688ad3)). Afterwards, Ethan's feedback showed that a single method of feedback wasn't enough, so I added grade colors to the projectiles themselves and graded shot sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)).
 
-Some things worth discussing:
+While observing a playtester, I saw them ignore the boss warning, get surprised by the boss, and die almost immediately. I implemented the banner, the spawn pause, and the boss health bar in response to thier comments ([`d346a81`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/d346a815dfa589c42b0743808282e69bad473dfa)). While testing the banner, I also discovered a first-wave edge case trying to put the boss wave first for ease of playtesting. I fixed it by deferring the warning until the scene was ready ([`wave_manager.gd` L93–97](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L93-L97)). 
 
-- Your initial approach to the problem.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from your teammates.
-- Refactoring and integration with other game systems.
-
-Make liberal use of links to commits, comparisons between commits, pull requests, issues, prototypes, and other artifacts of your development process. Explain what is of interest in each of the things you link to.
+Accidental card picks were observed in both external playtesters, and by myself personally in early playtests. I added the 1-second delay in [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd), then reused it on the death screen ([`1808a31`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1808a310c1425b6f9c7a2ec8f832187e74109ab5)). Cory later reused the same pattern on the win screen ([`win_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/win_screen.gd)).
 
 #### Testing and Evaluation
 
-How do you know your implementation works? Does it accomplish what you wanted it to from both a technical and a game design perspective?
+Later playtests showed that the timing feedback was effective at communicating the rhythm. At the Final Festival, players were able to effectively act on-beat, even though sound cues were limited due to the environment. Additionally, players no longer suddenly died to the boss on-spawn. Instead, some may have been surprised by the banner itself, but by the time the boss spawned, was mostly ready and positioned for the fight. Finally, after the implementation of the 1 second click delay, there has been no instances of accidental card pickups seen during playtesting. Also importantly, no players have been impacted by the 1 second of click rejection, which indicates that the duration was chosen well. 
 
-Include evidence of testing, debugging, and/or playtesting. Discuss any interesting edge cases, shortcomings of your implementation, or problems that remain unsolved.
+One thing that I would improve is the leveling up feedback. Many bullet heavens have enemies drop XP pellets that the player can collect to gain the XP. I think that this is to give the player a sense of how much XP they are picking up, and to add to the satisfaction that is associated with the genre. Our game does not use the same kind of feedback through XP pellets, so it's a little bit more difficult gauging how much XP you are gaining while killing enemies. Some sort of feedback beyond the XP bar that helps the player get a feeling of how much XP they're receiving would be helpful, such as if "souls" drop from dead enemies that travel to the player, which scales in color, size, or amount with XP. 
 
 #### Your Contribution
 
-Be clear about what work was yours, particularly when working on a system with other members of your team.
-
-Identify any significant use of existing code, engine functionality, third-party libraries, tutorials, or generative AI. What did you make use of and what did you have to figure out or implement yourself?
+I designed the systems of feedback. `hazard_stripes.gdshader` is generated with the assistance of AI. Art (i.e. the bullet recolors) was done by me. The first few sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)) including the bullet grade SFX were created by me using [Bfxr](https://www.bfxr.net/). 
 
 #### Supporting Evidence
 
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
+- [Ethan's playtest feedback](joshua_evidence/claim1_1.png) - The feedback from Ethan's playtest that motivated more grade feedback channels. 
+- [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd) - Projectile grades, shot sounds, and the misclick delay.
+- [`d346a81`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/d346a815dfa589c42b0743808282e69bad473dfa) - Boss warning banner, spawn pause, and boss health bar.
