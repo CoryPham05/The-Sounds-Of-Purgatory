@@ -54,11 +54,73 @@ Team Member 2
 
 ### Main Role: Technical Artist
 
+As the team's technical artist, I worked on systems that turned gameplay events into visual feedback. I also worked on the procedural environment that the player roams, using random generation to create an infinite world. My focus was on keeping the screen readable so the player can track the beat, their own attacks, and the enemies at once. 
+
+#### VFX Architecture
+
+VFX are decoupled from gameplay. Gameplay scripts only emit signals (e.g. an enemy's `enemy_death` and the player's `hurt`). The VFX manager listens for `SceneTree.node_added` and connects itself to the player and enemy's signals when they enter the scene ([`vfx_manager.gd` L19–39](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L19-L39)). This follows the observer pattern learned from class: enemy and player scripts contain no effect code, so it is easy to add enemy types without touching VFX.  
+
+Signals also pass along the data an effect needs. For example, on enemy death, a death particle effect plays at the enemy's body center ([`vfx_manager.gd` L42–45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L42-L45)). The manager uses the enemy's `center()` instead of its `global_position` because y-sorting moved each enemy's origin to its feet, so spawning at `global_position` would place effects on the ground ([`enemy.gd`, L59–61](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Enemies/enemy.gd#L59-L61)). The effect then frees itself on a timer ([`death_effect.gd` L6–10](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/death_effect.gd#L6-L10)). 
+
+Later, I also extended the VFX manager with screen shake and an enemy spawn-in effect ([`vfx_manager.gd` L48–96](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L48-L96), [`9c10d79`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/9c10d79f221504f587ff8ef07f7e628b2e620315)). Because the VFX manager is independent of gameplay systems, this only took connecting one more signal (the player's `hurt`) and adding the effect functions. The only change outside of the manager was implementing a shake offset in the camera so that shaking doesn't fight other camera effects ([`camera_control.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/camera_control.gd)). 
+
+#### Procedural Environment
+
+The environment is generated from noise and rendered with a custom shader ([`environment_generator.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment_generator.gd), [`environment.gdshader`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment.gdshader),
+[`62ecbec`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/62ecbec40a9cf0fb47fac6749636a3099cfda5dd)).
+
+The world is generated in chunks, and only those within `load_radius` (which is set to 1) chunks of the camera exist. Chunks are created and freed as the camera moves. Each chunk is generated as a 256x256 texel image, with each texel covering 8x8 world pixels. Perlin noise is used to decide where grass patches are: the shader thresholds it with a `smoothstep` edge and creates a dark rim around each patch to seperate the grass from the dirt. Variation in the grass is created by adding dark patches with a similar technique of thresholding with a fractal Perlin noise texture with 2 octaves. Variation in the dirt is created by using a second fractal Perlin noise texture with 3 octaves to brighten or darken the dirt. In addition, the last texel of each chunk is repeated in the neighboring chunk in order to maintain a perfect seam. 
+
+For each chunk, objects are scattered randomly. Both the CPU and the GPU keep copies of each chunk's noise image, so gameplay code can ask whether a position has grass or dirt. Using this, grass and dirt have separate object pools for scattering with weighted picks. Rejection sampling places objects with a minimum radius around each object, keeping spacing semi-consistent. This radius is enforced across chunk boundaries with the conservative method of enforcing a "dead zone" of half the maximum object radius each side. 
+
+The ground texture maintains consistency by, on chunk creation, uploading the offset noise texture depending on where in world space the chunk is being created. Variations in the grass and dirt are kept consistent by sampling the textures in world space. Each chunk's scattering is kept consistent by seeding it with the world seed and the chunk coordinates, so that any chunk generated at the same position will be the same. 
+
+#### Beat-Synced Visuals
+
+On every beat, the ground brightens and eases back down over a fraction of the beat length ([`environment_generator.gd` L307–318](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment_generator.gd#L307-L318), shader [L58](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment.gdshader#L58)). Only grass pulses, so it is clear that the effect is the world reacting to the rhythm. If the dirt were also flashing, it may have instead read as the screen flashing. The boss banner's warning text also flashes to the rhythm while visible ([`boss_banner.gd` L52–60](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_banner.gd#L52-L60)). This helps to subtly tie the rhythm element back into the visuals. 
+
 ### Sub-Role: Game Feel
+
+My game feel work was focused on helping the player receive the feedback they need through color, size, motion, and sound. Every attack, dash, hit, and threat gives immediate feedback. 
+
+#### Timing Feedback
+
+Jed's beat indicator shows beats approaching in a diamond ring ([`31d6461`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/31d6461f6f75dad8cec982995c4c6ea3f92e025e)). I added a burst on every shot and dash that shows how well it was timed ([`timing_indicator.gd` L32–76](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator.gd#L32-L76),
+[`99c9dc3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/99c9dc3c26591687cf9ee110fb2a6e1457839904),
+[`7e7b871`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/7e7b871ec08a9dfbc4eef13ed2ed141752118365)). The color encodes the grade: yellow for perfect, white for good, and red for miss. Size encodes it too: a perfect burst grows to 1.4x and a good one to 1.2x, while a miss only fades, so the grade is readable even without color. Shots burst outwards and dashes burst inwards, so the two actions' feedback is distinguishable.
+
+I also gave projectiles a different sprite for each grade ([`projectile.gd` L14–21](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/projectile.gd#L14-L21), [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)): yellow for perfect, the default light blue for good, and red for miss. This keeps the grade visible after the shot leaves the player, telling the player which damage multiplier the bullet carries (1.5x for perfect, 1.0x for good, and 0.5x miss by default, modified by some cards). Perfect, good, and missed shots also play different sounds to provide audio feedback ([`sfx_manager.gd` L114–121](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L114-L121), [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). 
+
+#### Boss Telegraphing
+
+While observing a playtester, I found that the player often ignored the text label at the top of the screen. During normal waves this is fine, since the wave timer isn't critical. However, the boss warning used the same label, and the boss spawned as soon as the last wave ended, while "BOSS INCOMING!" only replaced "WAVE COMPLETE!" 1.5 seconds later. The playtester was surprised by the boss, and almost immediately died without feeling warned. 
+
+I replaced the existing boss warning with an animated warning banner with scrolling hazard stripes that opens before the boss appears ([`boss_banner.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_banner.gd), [`hazard_stripes.gdshader`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scenes/ui/hazard_stripes.gdshader)). The banner now plays for 2.5 seconds before the boss spawns, and enemy spawns pause while it is up so that the player has time to reposition ([`wave_manager.gd` L107–115](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L107-L115)). 
+
+During the boss fight, playtesters also commented on the lack of feedback on the boss's health. Boss health is crucial strategic information, so I added a boss health bar that replaces the wave timer during the fight ([`boss_health_bar.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_health_bar.gd)). A back bar holds the previous value for 0.4 seconds before draining, so the player can see how much health each burst of damage dealt, and the bar shakes in proportion to the damage to give hits a sense of weight ([`d346a81`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/d346a815dfa589c42b0743808282e69bad473dfa)).
+
+#### Misclick Prevention
+
+The card selection screen opens mid-combat, while the player is clicking to attack on the beat. While dodging enemies, dashing, and attacking, it is very common for players to miss the moment they level up. If they were preparing the left click, they may accidentally select an upgrade they didn't mean to. In fact, this was observed many times in early playtesting sessions. So, I made it so that clicks are ignored for 1 second after the screen opens. I chose 1 second because it is very rare for players to intentionally click an upgrade so quickly, and 1 second is usually enough time for the person to realize that they need to select an upgrade ([`main.gd` L149–154](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/main.gd#L149-L154),
+[`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). I used the same delay on the death screen. 
 
 ### Contributions outside of roles.
 
+#### Player Attack Rework
+
+Previously, the player could hold down the attack button and fire on a cooldown, with damage scaling by timing. However, this felt like attacking was only loosely affected by timing. So, after discussing with the team, I reworked the attack to only allow one shot per beat on mouse down, with damage based on timing ([`99c9dc3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/99c9dc3c26591687cf9ee110fb2a6e1457839904)). Each shot is assigned its nearest beat, and subsequent shots on the same beat are ignored. This ties attacking directly to the rhythm. 
+
+With one shot per beat, the cards that modified fire cooldown no longer did anything. I took note of this for the time being, and later replaced it with multishot modifiers, which modified the number of bullets fired each attack ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). 
+
+#### Asset Creation
+
+I drew the [rock](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/environment/rock.png) and [tree](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/environment/tree.png) sprites ([`3cfeb6a`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3cfeb6af33c5098beddf7449acb309c1bcf923d2)), and recolored Cory's [projectile sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile.png) into yellow [perfect](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile_perfect.png) and red [miss](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile_miss.png) variants for timing feedback. I also generated and tuned six sound effects using [Bfxr](https://www.bfxr.net/): the perfect, good, and missed shot sounds (`ShootPerfect.wav`, `ShootGood.wav`, `ShootFail.wav`), enemy hit and death (`EnemyHit.wav`, `EnemyDeath.wav`), and player hit (`PlayerHit.wav`) ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). Bfxr grants full rights to sounds made with it, for any purpose.
+
 ### Joint contributions.
+
+#### SFX System
+
+I created the SFX manager (based on the same architecture as the VFX manager) and added the first few sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). Brian extended it with additional signals and the remaining sounds ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)). 
 
 ### Claim 1: Versioning and Team Development - Developed
 
