@@ -10,6 +10,7 @@ Dodge the unfortunate souls who wish to keep you here, choose your upgrades and 
 ## Project Resources
 
 [Web-playable version of your game.](https://panobato.itch.io/sounds-of-purgatory)
+
 [Proposal](https://docs.google.com/document/d/1x-kSHI8jYrBbZdG6c_gncq-SLyfM-VUn9Ea7PKKSD08/edit?usp=sharing)
 
 ## Gameplay Explanation
