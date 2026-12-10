@@ -18,6 +18,26 @@ Dodge the unfortunate souls who wish to keep you here, choose your upgrades and 
 
 **In this section, explain how the game should be played. Treat this as a manual within a game. Explaining the button mappings and the most optimal gameplay strategy is encouraged.**
 
+After opening the game, it is recommended to play the tutorial. This game is played using a mouse and keyboard. 
+
+![Main menu](gameplay/screen_main.png)
+
+Use the mouse to offset the camera in a direction to get extra vision. 
+
+![Mouse controls](gameplay/screen_mouse.gif)
+
+Use WASD to move the player.
+
+![WASD controls](gameplay/screen_wasd.gif)
+
+Use the left mouse button to shoot. 
+
+![WASD controls](gameplay/screen_shoot.gif)
+
+Use the space bar to dash. 
+
+![WASD controls](gameplay/screen_dash.gif)
+
 **Add it here if you did work that should be factored into your grade but does not fit easily into the prescribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.**
 
 # External Code, Ideas, and Structure

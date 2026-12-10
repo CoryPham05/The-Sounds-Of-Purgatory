@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://bmdkm6v6k35xq" path="res://scripts/ui/tutorial.gd" id="1_gcvyo"]
 [ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="2_nrihu"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="3_egd42"]
+[ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="4_dsn"]
 [ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="4_envgn"]
 [ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="4_gpn"]
 [ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="4_gsn"]
-[ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="4_dsn"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="4_rock"]
 [ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="4_so"]
 [ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="4_tree"]
-[ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="4_rock"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="5_suxr8"]
 [ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="6_31m7i"]
 [ext_resource type="AudioStream" uid="uid://c7antmv3gbbo3" path="res://assets/sfx/ShootPerfect.wav" id="7_gyul5"]
@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://b8gqeobmt7byn" path="res://assets/sfx/DashPerfect.wav" id="10_ho8b1"]
 [ext_resource type="AudioStream" uid="uid://dfkemcgwd8dq7" path="res://assets/sfx/DashGood.wav" id="11_7ot34"]
 [ext_resource type="AudioStream" uid="uid://dvqp7g4bbclly" path="res://assets/sfx/DashMiss.wav" id="12_kdcf7"]
+[ext_resource type="Script" uid="uid://doq6x6a04pe6h" path="res://scripts/vfx/vfx_manager.gd" id="12_mgvd2"]
 [ext_resource type="AudioStream" uid="uid://ct1d6ojsbitqu" path="res://assets/sfx/PlayerHit.wav" id="13_mgvd2"]
 [ext_resource type="AudioStream" uid="uid://dgbcrfpk6s5i7" path="res://assets/sfx/PlayerDeath.wav" id="14_5g2ui"]
 [ext_resource type="AudioStream" uid="uid://da756cbne30jm" path="res://assets/sfx/LevelUp.wav" id="15_gax56"]
@@ -41,7 +42,7 @@
 y_sort_enabled = true
 script = ExtResource("1_gcvyo")
 
-[node name="EnvironmentGenerator" type="Node2D" parent="."]
+[node name="EnvironmentGenerator" type="Node2D" parent="." unique_id=1800660418]
 z_index = -100
 y_sort_enabled = true
 script = ExtResource("4_envgn")
@@ -119,6 +120,10 @@ grow_horizontal = 0
 theme_override_fonts/font = ExtResource("5_suxr8")
 theme_override_font_sizes/font_size = 18
 text = "Skip Tutorial >>"
+
+[node name="VFXManager" type="Node" parent="." unique_id=502422823]
+unique_name_in_owner = true
+script = ExtResource("12_mgvd2")
 
 [node name="SFXManager" type="Node" parent="." unique_id=502249795]
 unique_name_in_owner = true
