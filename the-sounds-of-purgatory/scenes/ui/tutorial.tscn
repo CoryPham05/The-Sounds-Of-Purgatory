@@ -3,7 +3,13 @@
 [ext_resource type="Script" uid="uid://bmdkm6v6k35xq" path="res://scripts/ui/tutorial.gd" id="1_gcvyo"]
 [ext_resource type="Material" uid="uid://calj12wbs0ltf" path="res://resources/environment/environment_material.tres" id="2_nrihu"]
 [ext_resource type="PackedScene" uid="uid://bae3ifpk45k2v" path="res://scenes/Player/player.tscn" id="3_egd42"]
-[ext_resource type="Script" uid="uid://b4q6hs8feuw8q" path="res://scripts/Music & Rhythm/timing_indicator.gd" id="4_71hdd"]
+[ext_resource type="Script" uid="uid://dkfq5r6buupy7" path="res://scripts/Environment/environment_generator.gd" id="4_envgn"]
+[ext_resource type="Texture2D" uid="uid://bej4x7yd4rgts" path="res://resources/environment/grass_patch_noise.tres" id="4_gpn"]
+[ext_resource type="Texture2D" uid="uid://dpbbg1trpxxeo" path="res://resources/environment/grass_shade_noise.tres" id="4_gsn"]
+[ext_resource type="Texture2D" uid="uid://byhg1xiglg1qm" path="res://resources/environment/dirt_shade_noise.tres" id="4_dsn"]
+[ext_resource type="Script" uid="uid://bsermvxq5u3lo" path="res://scripts/Environment/scatter_object.gd" id="4_so"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/tree.tres" id="4_tree"]
+[ext_resource type="Resource" path="res://resources/environment/scatter/rock.tres" id="4_rock"]
 [ext_resource type="FontFile" uid="uid://d03evocrq0xr" path="res://assets/fonts/Comfortaa-VariableFont_wght.ttf" id="5_suxr8"]
 [ext_resource type="Script" uid="uid://btwrhkqwm8pq0" path="res://scripts/sfx/sfx_manager.gd" id="6_31m7i"]
 [ext_resource type="AudioStream" uid="uid://c7antmv3gbbo3" path="res://assets/sfx/ShootPerfect.wav" id="7_gyul5"]
@@ -32,24 +38,21 @@
 [ext_resource type="AudioStream" uid="uid://egabmkc8avsw" path="res://assets/sfx/BossIncoming.wav" id="30_xi6dp"]
 
 [node name="Tutorial" type="Node2D" unique_id=2096434663]
+y_sort_enabled = true
 script = ExtResource("1_gcvyo")
 
-[node name="Ground" type="ColorRect" parent="." unique_id=768337368]
-material = ExtResource("2_nrihu")
-offset_left = -1500.0
-offset_top = -1500.0
-offset_right = 1500.0
-offset_bottom = 1500.0
+[node name="EnvironmentGenerator" type="Node2D" parent="."]
+z_index = -100
+y_sort_enabled = true
+script = ExtResource("4_envgn")
+ground_material = ExtResource("2_nrihu")
+grass_patch_noise = ExtResource("4_gpn")
+grass_shade_noise = ExtResource("4_gsn")
+dirt_shade_noise = ExtResource("4_dsn")
+grass_objects = Array[ExtResource("4_so")]([ExtResource("4_tree")])
+dirt_objects = Array[ExtResource("4_so")]([ExtResource("4_rock")])
 
 [node name="Player" parent="." unique_id=1792594008 instance=ExtResource("3_egd42")]
-
-[node name="TimingIndicator2" type="Line2D" parent="Player" unique_id=216525356]
-position = Vector2(0, -50)
-points = PackedVector2Array(-100, 0, 0, 100, 100, 0, 0, -100)
-closed = true
-width = 3.0
-default_color = Color(1, 1, 1, 0.23137255)
-script = ExtResource("4_71hdd")
 
 [node name="TutorialHUD" type="CanvasLayer" parent="." unique_id=1018297453]
 layer = 5

@@ -60,6 +60,8 @@ func reset_run() -> void:
 	miss_timing_dmg_bonus = 0.0
 	bullet_pierce_bonus = 0
 	projectile_count_bonus = 0
+	good_window_multiplier = 1.0
+	perfect_window_multiplier = 1.0
 	owned_cards.clear()
 	reset_performance()
 	recalculate_stats()
@@ -95,8 +97,8 @@ func recalculate_stats() -> void:
 	current_miss_mult = minf(miss_damage_multiplier + miss_timing_dmg_bonus, good_damage_multiplier)
 	
 	# Cap maximum windows
-	good_window_ms = max(base_good_window * good_window_multiplier, 200.0)
-	perfect_window_ms = max(base_perfect_window * perfect_window_multiplier, 100.0)
+	good_window_ms = minf(base_good_window * good_window_multiplier, 200.0)
+	perfect_window_ms = minf(base_perfect_window * perfect_window_multiplier, 100.0)
 	
 	
 	
