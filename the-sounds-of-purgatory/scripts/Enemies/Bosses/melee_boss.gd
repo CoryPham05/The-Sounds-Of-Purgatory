@@ -9,14 +9,16 @@ signal slam_windup_started
 # Movement 
 # I think he gotta be faster or same speed
 # as player to be an actual boss. 
-@export var move_speed: float = 300.0
-@export var preferred_distance: float = 250.0 
-@export var strafe_speed: float = 300.0
+@export var move_speed: float = 650.0
+@export var quick_speed: float = 750.0
+@export var preferred_distance: float = 500.0 
+@export var quick_distance: float = 800.0 
+@export var strafe_speed: float = 850.0
 
 # Lunge Attak
 @export var lunge_speed: float = 1200.0
 @export var lunge_duration: float = 0.3
-@export var lunge_recovery: float = 1.2
+@export var lunge_recovery: float = 0.9
 
 # Ground slam / Area
 # The hazard_scene can be replaced by a 
@@ -68,10 +70,13 @@ func _update_ai(delta: float) -> void:
 	
 	match current_state:
 		BossState.APPROACH:
-			velocity = to_player * move_speed  
+			if distance <= quick_distance:
+				velocity = to_player * move_speed
+			else:
+				velocity = to_player * quick_speed
 			
 			if distance <= preferred_distance: 
-				change_state(BossState.STRAFE, randf_range(1.0, 1.0))
+				change_state(BossState.STRAFE, randf_range(0.5, 0.5))
 		
 		BossState.STRAFE: 
 			var tangent := Vector2(-to_player.y, to_player.x) * orbit_direction
