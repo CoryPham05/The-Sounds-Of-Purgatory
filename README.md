@@ -61,9 +61,11 @@ As the team's technical artist, I worked on systems that turned gameplay events 
 
 #### VFX Architecture
 
-VFX are decoupled from gameplay. Gameplay scripts only emit signals (e.g. an enemy's `enemy_death` and the player's `hurt`). The VFX manager listens for `SceneTree.node_added` and connects itself to the player and enemy's signals when they enter the scene ([`vfx_manager.gd` L19–39](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L19-L39)). This follows the observer pattern learned from class: enemy and player scripts contain no effect code, so it is easy to add enemy types without touching VFX.  
+VFX are decoupled from gameplay. Gameplay scripts only emit signals (e.g. an enemy's `enemy_death` and the player's `hurt`). The VFX manager listens for `SceneTree.node_added` and connects itself to the player and enemy's signals when they enter the scene ([`vfx_manager.gd` L19–39](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L19-L39)). This follows the observer pattern learned from class: enemy and player scripts contain no effect code, so it is easy to add enemy types without touching VFX. 
 
-Signals also pass along the data an effect needs. For example, on enemy death, a death particle effect plays at the enemy's body center ([`vfx_manager.gd` L42–45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L42-L45)). The manager uses the enemy's `center()` instead of its `global_position` because y-sorting moved each enemy's origin to its feet, so spawning at `global_position` would place effects on the ground ([`enemy.gd`, L59–61](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Enemies/enemy.gd#L59-L61)). The effect then frees itself on a timer ([`death_effect.gd` L6–10](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/death_effect.gd#L6-L10)). 
+Signals also pass along the data an effect needs. For example, on enemy death, a death particle effect plays at the enemy's body center ([`vfx_manager.gd` L42–45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L42-L45)). The manager uses the enemy's `center()` instead of its `global_position` because y-sorting moved each enemy's origin to its feet, so spawning at `global_position` would place effects on the ground ([`enemy.gd`, L59–61](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Enemies/enemy.gd#L59-L61)). The effect then frees itself on a timer ([`death_effect.gd` L6–10](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/death_effect.gd#L6-L10)).
+
+![Enemy death effect](joshua_evidence/role_0.gif)
 
 Later, I also extended the VFX manager with screen shake and an enemy spawn-in effect ([`vfx_manager.gd` L48–96](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/vfx/vfx_manager.gd#L48-L96), [`9c10d79`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/9c10d79f221504f587ff8ef07f7e628b2e620315)). Because the VFX manager is independent of gameplay systems, this only took connecting one more signal (the player's `hurt`) and adding the effect functions. The only change outside of the manager was implementing a shake offset in the camera so that shaking doesn't fight other camera effects ([`camera_control.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/camera_control.gd)). 
 
@@ -77,6 +79,8 @@ The world is generated in chunks, and only those within `load_radius` (which is 
 For each chunk, objects are scattered randomly. Both the CPU and the GPU keep copies of each chunk's noise image, so gameplay code can ask whether a position has grass or dirt. Using this, grass and dirt have separate object pools for scattering with weighted picks. Rejection sampling places objects with a minimum radius around each object, keeping spacing semi-consistent. This radius is enforced across chunk boundaries with the conservative method of enforcing a "dead zone" of half the maximum object radius each side. 
 
 The ground texture maintains consistency by, on chunk creation, uploading the offset noise texture depending on where in world space the chunk is being created. Variations in the grass and dirt are kept consistent by sampling the textures in world space. Each chunk's scattering is kept consistent by seeding it with the world seed and the chunk coordinates, so that any chunk generated at the same position will be the same. 
+
+![Environment](joshua_evidence/role_1.png)
 
 #### Beat-Synced Visuals
 
@@ -103,6 +107,8 @@ While observing a playtester, I found that the player often ignored the text lab
 I replaced the existing boss warning with an animated warning banner with scrolling hazard stripes that opens before the boss appears ([`boss_banner.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_banner.gd), [`hazard_stripes.gdshader`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scenes/ui/hazard_stripes.gdshader)). The banner now plays for 2.5 seconds before the boss spawns, and enemy spawns pause while it is up so that the player has time to reposition ([`wave_manager.gd` L107–115](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L107-L115)). 
 
 During the boss fight, playtesters also commented on the lack of feedback on the boss's health. Boss health is crucial strategic information, so I added a boss health bar that replaces the wave timer during the fight ([`boss_health_bar.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_health_bar.gd)). A back bar holds the previous value for 0.4 seconds before draining, so the player can see how much health each burst of damage dealt, and the bar shakes in proportion to the damage to give hits a sense of weight ([`d346a81`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/d346a815dfa589c42b0743808282e69bad473dfa)).
+
+![Environment](joshua_evidence/role_2.gif)
 
 #### Misclick Prevention
 
@@ -212,7 +218,7 @@ The timing indicator was originally written by Jed. The code changes and comment
 
 **GitHub Username:** jjc914
 
-**Relevant Game System(s):**
+**Relevant Game System(s):** 
 
 #### Claim
 
