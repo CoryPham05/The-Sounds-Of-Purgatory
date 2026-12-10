@@ -175,51 +175,36 @@ I wrote the commits and the PRs. I used AI to help resolve difficult conflicts w
 
 #### Claim
 
-What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific about what you are claiming to know and be able to do.
+I am claiming Developed in Code Standards and Review for keeping my code clean and cleaning up shared code before extending it. I kept code with the GDScript style guide and kept responsibilities seperate, so that my changes and later changes would be easy to make and review. 
 
 #### Technical Approach
 
-Describe the problem you were trying to solve and how you went about solving it.
+Before adding timing bursts, I cleaned up `timing_indicator.gd` and `timing_indicator_beat.gd` by removing Godot template comments, leftover `pass` statements, and a stray `;` ([`0d11290`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/0d11290e5db931be7ab72ba34d3e521f492dbcf1)). I added static types and return types, and renamed the unused `delta` parameter to `_delta`, following the style guide's convention for unused parameters. I also rewrote the approach speed to use a `approach_speed` parameter, enabling tuning of the parameter and making the code more readable. 
 
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software design patterns did you make use of?
-- Why did you choose this approach? What other approaches did you consider?
-- How does your work fit into the other systems of the game?
+I also tried to enforce the GDScript style guide on the code in the code base. For example, I renamed `waveManager.gd` to `wave_manager.gd` to match the snake_case file names used everywhere else in the project and in the style guide ([`a7e5333`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/a7e5333143a014deaf21d210b1fe29848254c32a)).
 
-Include links to the relevant portions of the codebase as part of your explanation. Use links to specific lines of code, functions, scenes, and resources where appropriate.
 
 #### Development and Iteration
 
-Describe the evolution of your work over the course of the project. The final implementation is only part of what we are interested in here. How did you arrive at it?
+Most of these changes came from problems I hit while working on a related system: I cleaned up `timing_indicator.gd` and `timing_indicator_beat.gd` because I was developing the beat indicator feedback. 
 
-Some things worth discussing:
-
-- Your initial approach to the problem.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from your teammates.
-- Refactoring and integration with other game systems.
-
-Make liberal use of links to commits, comparisons between commits, pull requests, issues, prototypes, and other artifacts of your development process. Explain what is of interest in each of the things you link to.
+During the process of development, I also identified dead code created by my own change. When I reworked shooting to one shot per beat, I flagged how the change made `attack_cd` and the fire-rate upgrades ineffective in a code comment ([`99c9dc3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/99c9dc3c26591687cf9ee110fb2a6e1457839904)) and in my changelog to the team. When I replaced those upgrades with multishot, I removed the dead cooldown logic ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)).
 
 #### Testing and Evaluation
 
-How do you know your implementation works? Does it accomplish what you wanted it to from both a technical and a game design perspective?
+Before each refactor, I would make sure I understand the expected behavior by playtesting the system and reading the code. Then, I would make sure that each refactor kept the same existing behavior. For example, after my `timing_indicator.gd` changes, I made sure the timing indicator still worked as it did before.
 
-Include evidence of testing, debugging, and/or playtesting. Discuss any interesting edge cases, shortcomings of your implementation, or problems that remain unsolved.
+While I tried to keep my code clean and up-to-standard, it still has its limitations. We did not have a formal review pipeline for each pull request, and most pull requests were merged by its own author. I was also somewhat inconsistent with my own commit messages: I used `feat:` and `refactor:` prefixes, but some commits, such as [`38a69c8`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/38a69c8320ed7dd297079c49d6c648363b688ad3) ("minor changes"), describe behavior changes too vaguely, and commits sometimes include more changes than described in its message. Better and more frequent commit messages would make my changes easier to review by others.
 
 #### Your Contribution
 
-Be clear about what work was yours, particularly when working on a system with other members of your team.
-
-Identify any significant use of existing code, engine functionality, third-party libraries, tutorials, or generative AI. What did you make use of and what did you have to figure out or implement yourself?
+The timing indicator was originally written by Jed. The code changes and comments are my own. 
 
 #### Supporting Evidence
 
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
+- [`0d11290`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/0d11290e5db931be7ab72ba34d3e521f492dbcf1) - The commit where I cleaned up `timing_indicator.gd` and `timing_indicator_beat.gd`.
+- [`a7e5333`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/a7e5333143a014deaf21d210b1fe29848254c32a) - The commit where I renamed `waveManager.gd` to `wave_manager.gd`.
+- [`99c9dc3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/99c9dc3c26591687cf9ee110fb2a6e1457839904) - The commit where I flag the dead `attack_cd`.
 
 ---
 
