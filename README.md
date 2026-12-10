@@ -79,6 +79,8 @@ The ground texture maintains consistency by, on chunk creation, uploading the of
 
 On every beat, the ground brightens and eases back down over a fraction of the beat length ([`environment_generator.gd` L307–318](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment_generator.gd#L307-L318), shader [L58](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Environment/environment.gdshader#L58)). Only grass pulses, so it is clear that the effect is the world reacting to the rhythm. If the dirt were also flashing, it may have instead read as the screen flashing. The boss banner's warning text also flashes to the rhythm while visible ([`boss_banner.gd` L52–60](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/ui/boss_banner.gd#L52-L60)). This helps to subtly tie the rhythm element back into the visuals. 
 
+---
+
 ### Sub-Role: Game Feel
 
 My game feel work was focused on helping the player receive the feedback they need through color, size, motion, and sound. Every attack, dash, hit, and threat gives immediate feedback. 
@@ -104,6 +106,8 @@ During the boss fight, playtesters also commented on the lack of feedback on the
 The card selection screen opens mid-combat, while the player is clicking to attack on the beat. While dodging enemies, dashing, and attacking, it is very common for players to miss the moment they level up. If they were preparing the left click, they may accidentally select an upgrade they didn't mean to. In fact, this was observed many times in early playtesting sessions. So, I made it so that clicks are ignored for 1 second after the screen opens. I chose 1 second because it is very rare for players to intentionally click an upgrade so quickly, and 1 second is usually enough time for the person to realize that they need to select an upgrade ([`main.gd` L149–154](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/main.gd#L149-L154),
 [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). I used the same delay on the death screen. 
 
+---
+
 ### Contributions outside of roles.
 
 #### Player Attack Rework
@@ -116,11 +120,15 @@ With one shot per beat, the cards that modified fire cooldown no longer did anyt
 
 I drew the [rock](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/environment/rock.png) and [tree](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/environment/tree.png) sprites ([`3cfeb6a`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3cfeb6af33c5098beddf7449acb309c1bcf923d2)), and recolored Cory's [projectile sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile.png) into yellow [perfect](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile_perfect.png) and red [miss](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/MC%20and%20Projectiles/projectile_miss.png) variants for timing feedback. I also generated and tuned six sound effects using [Bfxr](https://www.bfxr.net/): the perfect, good, and missed shot sounds (`ShootPerfect.wav`, `ShootGood.wav`, `ShootFail.wav`), enemy hit and death (`EnemyHit.wav`, `EnemyDeath.wav`), and player hit (`PlayerHit.wav`) ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). Bfxr grants full rights to sounds made with it, for any purpose.
 
+---
+
 ### Joint contributions.
 
 #### SFX System
 
 I created the SFX manager (based on the same architecture as the VFX manager) and added the first few sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). Brian extended it with additional signals and the remaining sounds ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)). 
+
+---
 
 ### Claim 1: Versioning and Team Development - Developed
 
