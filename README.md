@@ -130,64 +130,44 @@ I created the SFX manager (based on the same architecture as the VFX manager) an
 
 ---
 
-### Claim 1: Versioning and Team Development - Developed
+### Claim 1: Versioning and Team Development - Mastered
 
 **GitHub Username:** jjc914
-**Relevant Game System(s):**
+
+**Relevant Game System(s):** Team development workflow
 
 #### Claim
 
-What competency are you claiming? Briefly describe the work you did on the game that demonstrates this competency. Be specific about what you are claiming to know and be able to do.
+I am claiming Mastered in Versioning and Team Development for keeping my work integrated safely with a six-person team. I worked on one feature branch per major change, rebased onto `main` before opening a pull request so that conflicts can be resolved and tested on my branch before merging onto `main`. The team communicated on Discord to provide changelogs for each pull request.
 
 #### Technical Approach
 
-Describe the problem you were trying to solve and how you went about solving it.
-
-- What were the gameplay and technical considerations?
-- What techniques, algorithms, data structures, or software design patterns did you make use of?
-- Why did you choose this approach? What other approaches did you consider?
-- How does your work fit into the other systems of the game?
-
-Include links to the relevant portions of the codebase as part of your explanation. Use links to specific lines of code, functions, scenes, and resources where appropriate.
+In order to keep the `main` branch clean, I used one branch per feature, named for the feature ([`Enemy-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/9), [`Beat-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/10), [`Environment`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/12), [`VFX-details`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/16), [`screen-shake`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/19), [`multishot`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/20), [`Enemy-Fixes`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/23), [`Death-Screen`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/26)), [`Tutorial-Fixes`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/28), merged through pull requests, with commit prefixes describing the nature each change. The only exception to this rule are documentation-only README changes, since they are low-risk. I rebased my feature branches onto the latest `main` and resolved any conflicts locally, where I could open the project in Godot and check that scenes still ran correctly. This let me easily merge back into `main` without any merge conflicts, since they were all already resolved on my branch. For each larger pull request, I also posted a changelog on our team Discord so teammates knew what had changed.
 
 #### Development and Iteration
 
-Describe the evolution of your work over the course of the project. The final implementation is only part of what we are interested in here. How did you arrive at it?
-
-Some things worth discussing:
-
-- Your initial approach to the problem.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from your teammates.
-- Refactoring and integration with other game systems.
-
-Make liberal use of links to commits, comparisons between commits, pull requests, issues, prototypes, and other artifacts of your development process. Explain what is of interest in each of the things you link to.
+Throughout the course of the project, this strategy of using feature branches and rebasing before merging was effective, but it wasn't perfect. There were times where my pull requests would have a design conflict with other work. In such cases, I would open the pull request and send the changelog in our team Discord. Then, I would wait for a teammate to try it before merging. For example, my [`Beat-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/10) branch reworked shooting to one shot per beat, which affected other teammates' upgrade work. So, I sent a changelog to the group chat and asked for feedback: [Beat-VFX changelog](joshua_evidence/claim1_0.png). Ethan tested it and gave feedback on timing windows, difficulty, and readability: [PR feedback and confirmation](joshua_evidence/claim1_1.png). With the team aware of the change, I merged the pull request ([`f0f8cef`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f0f8ceff50c73900f5958a10e2003e6b686a027f)), and later replaced the fire-rate upgrades with multishot ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). Before merging, I also had to resolve a code conflict by merging `main` into the branch ([`1192388`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/119238806a701b10b12c8ccabf9d93f96f26ba88)).
 
 #### Testing and Evaluation
 
-How do you know your implementation works? Does it accomplish what you wanted it to from both a technical and a game design perspective?
-
-Include evidence of testing, debugging, and/or playtesting. Discuss any interesting edge cases, shortcomings of your implementation, or problems that remain unsolved.
+I merged a total of 9 pull requests, 8 of which merged cleanly. The conflict case is discussed above. None of my merges required a follow-up fix to `main`, so I think that it was a pretty effective solution. However, there are some ways to improve on it. Our pull requests rarely required review before merging. Changelogs coordinated who was working on what, but there was no mechanism in place to ensure that the changes worked and is compatible with main. A rule of one reviewer per pull request (enforcable with GitHub) could have improved our repository management. 
 
 #### Your Contribution
 
-Be clear about what work was yours, particularly when working on a system with other members of your team.
-
-Identify any significant use of existing code, engine functionality, third-party libraries, tutorials, or generative AI. What did you make use of and what did you have to figure out or implement yourself?
+I wrote the commits and the PRs. I used AI to help resolve difficult conflicts when rebasing my feature branch to the current `main`. 
 
 #### Supporting Evidence
 
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
+- [`Enemy-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/9), [`Beat-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/10), [`Environment`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/12), [`VFX-details`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/16), [`screen-shake`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/19), [`multishot`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/20), [`Enemy-Fixes`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/23), [`Death-Screen`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/26) - Pull requests I made to merge feature branches.
+- [Beat-VFX changelog](joshua_evidence/claim1_0.png) - An example of a changelog I sent after making a pull request that conflicted with other work.
+- [PR feedback and confirmation](joshua_evidence/claim1_1.png) - The feedback I got after making the above pull request.
 
 ---
 
 ### Claim 2: Code Standards and Review - Developed
 
-**GitHub Username:**
+**GitHub Username:** jjc914
+
 **Relevant Game System(s):**
 
 #### Claim
@@ -242,7 +222,8 @@ Identify any significant use of existing code, engine functionality, third-party
 
 ### Claim 3: Interaction Design - Mastered
 
-**GitHub Username:**
+**GitHub Username:** jjc914
+
 **Relevant Game System(s):**
 
 #### Claim
