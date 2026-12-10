@@ -30,13 +30,19 @@ Use WASD to move the player.
 
 ![WASD controls](gameplay/screen_wasd.gif)
 
-Use the left mouse button to shoot. 
+Use the left mouse button to shoot. The damage the shot does is multiplied by its grade: perfect (1.5x), good (1.0x), and miss (0.5x). 
 
-![WASD controls](gameplay/screen_shoot.gif)
+![Shoot controls](gameplay/screen_shoot.gif)
 
-Use the space bar to dash. 
+Use the space bar to dash. The dash distance increases with grade, and cooldown decreases with grade. 
 
-![WASD controls](gameplay/screen_dash.gif)
+![Dash controls](gameplay/screen_dash.gif)
+
+Defeat enemies to earn XP, which unlocks cards that upgrade your player. 
+
+![Attacking enemy](gameplay/screen_enemy.gif)
+
+After the tutorial, enter the main game by left clicking anywhere or on the button. A timer will start to count down the wave duration. During that time, kill enemies to gain XP and unlock cards. Aim to get as many upgrades as possible before the boss encounter so that you can deal the most amount of damage fast. 
 
 **Add it here if you did work that should be factored into your grade but does not fit easily into the prescribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.**
 
