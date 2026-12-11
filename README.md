@@ -525,11 +525,11 @@ My main role was being the AI & Behavior Designer, I was responsible for designi
 Work that I did:
 
 * Melee Enemy AI: Implementation of the melee enemy's movement, strafing, and lunging behavior. ([`72741e8`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/72741e8fb1cf49d7040161baf80ac251ff6bc3b1))
-* Ranged Enemy AI: Implementation of the ranged enemy's movement, preferred distance, and projectiles being fired synchronizing with the music. 
-* Summoner Enemy AI: Implementation of the summoner enemy's movement, preferred distance, ability to spawn minions, and manage the number of minions.
-* Melee Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `LUNGE_WINDUP`, `LUNGE`, `LUNGE_RECOVERY`, `SLAM_WINDUP`, `SLAM_RECOVERY`).
-* Ranged Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `TELEGRAPH`, `RAPID_FIRE`, `RECOVERY`).
-* Music Synchronization: Connecting the enemy attacks to the game's beat system so that certain actions done by the enemies occur on beat with the music.
+* Ranged Enemy AI: Implementation of the ranged enemy's movement, preferred distance, and projectiles being fired [synchronizing with the music](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/ranged_enemy.gd#L46-L66). 
+* Summoner Enemy AI: Implementation of the summoner enemy's states (`APPROACH`, `PREPARE_SUMMON`, `SUMMON`, `RECOVER`) and movement, preferred distance, ability to spawn minions, and manage the number of minions. (Example of the enemy's state logic[summoner.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/summoner_enemy.gd#L56-L80))
+* Melee Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `LUNGE_WINDUP`, `LUNGE`, `LUNGE_RECOVERY`, `SLAM_WINDUP`, `SLAM_RECOVERY`). ([melee_boss.gd_L71-124](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss.gd#L71-L124) and [melee_boss_hazard](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss_hazard.gd))
+* Ranged Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `TELEGRAPH`, `RAPID_FIRE`, `RECOVERY`). ([ranged_boss.gd_L67-96](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L67-L96))
+* Music Synchronization: Connecting the enemy attacks to the game's beat system so that certain actions done by the enemies occur on beat with the music. (An example is MB's [ground slam](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss_hazard.gd#L26-L33))
 
 I also worked on organizing the enemy scripts by separating the shared functionality from enemy specific behavior. For example, the common enemy functionality was kept in `enemy.gd`, but individual enemy types handled their own AI in separate scripts. The reason for multiple different types of enemies came from group ideas, we wanted multiple types of enemies to behave differently from each other to create opportunities for the player to react differently to each threat. 
 
@@ -566,7 +566,12 @@ Some notable bugs I found:
 
 Other Minor Bugs that were eventually ***SQUASHED*** / Feedback for overall game
 * Bugs discovered from testing the movements and attacks of melee boss. Proof can be found [here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png).
-* 
+* The MB lunge colliding with the player before "disappearing"
+* RB deciding it was a good idea to just move to the player to give a hug instead of being the big bad scary menance that is supposed to shoot a bajillion projectiles.
+* "The game is a good pace slowly introducing the ranged guys and then later the summoner" - Roommate
+* "I liked how the bosses moved sporadically" - Coworker #1
+* "Why is it so scary?" - My Other Roommate
+* "You need better music" - Coworker #2 (None of us are music majors for this reason 😭)
 
 A quick test of MB initially (accidentally set speed to 2400 instead of 240)
 <img width="1223" height="688" alt="b7uvmp" src="https://github.com/user-attachments/assets/ade6ae9c-615f-4ff0-a776-a519cc3e13e3" />
