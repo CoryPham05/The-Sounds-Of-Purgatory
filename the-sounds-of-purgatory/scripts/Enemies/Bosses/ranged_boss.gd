@@ -12,6 +12,9 @@ extends Enemy
 @export var projectile_spawn_distance: float = 35.0
 @export var rapid_fire_projectile_speed: float = 900.0
 @export var rapid_fire_projectile_damage: float = 2.0
+@export var fan_radial_starting_speed: float = 150.0
+@export var fan_radial_acceleration: float = 250.0
+@export var fan_radial_max_speed: float = 1200.0
 
 # Attack settings
 @export var fan_projectile_count: int = 5
@@ -130,7 +133,7 @@ func fire_fan_attack() -> void:
 	for i in range(count):
 		var angle := deg_to_rad(-fan_spread_degrees / 2.0 + fan_spread_degrees * float(i) / float(maxi(count - 1, 1)))
 		var direction := base_direction.rotated(angle)
-		shoot(direction)
+		shoot(direction, -1.0, -1.0, true)
 		
 func fire_radial_attack() -> void:
 	var count := maxi(radial_projectile_count, 1)
@@ -138,7 +141,7 @@ func fire_radial_attack() -> void:
 	for i in range(count):
 		var angle := TAU * float(i) / float(count)
 		var direction := Vector2.RIGHT.rotated(angle)
-		shoot(direction)
+		shoot(direction, -1.0, -1.0, true)
 		
 
 func begin_rapid_fire() -> void:
@@ -175,7 +178,7 @@ func begin_recovery() -> void:
 	beats_remaining = recovery_beats
 	change_state(BossState.RECOVERY)
 
-func shoot(direction: Vector2, projectile_speed: float = -1.0, projectile_damage: float = -1.0) -> void:
+func shoot(direction: Vector2, projectile_speed: float = -1.0, projectile_damage: float = -1.0, accelerate: bool = false) -> void:
 	if projectile_scene == null:
 		return
 
@@ -190,3 +193,6 @@ func shoot(direction: Vector2, projectile_speed: float = -1.0, projectile_damage
 
 	if projectile_damage >= 0.0:
 		projectile.damage = projectile_damage
+		
+	if accelerate:
+		projectile.enable_acceleration(fan_radial_starting_speed, fan_radial_acceleration, fan_radial_max_speed)
