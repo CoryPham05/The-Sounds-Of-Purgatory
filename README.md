@@ -13,7 +13,7 @@ TSoP Slide Deck (Fall 2026)
 
 ## Gameplay Explanation
 
-**In this section, explain how the game should be played. Treat this as a manual within a game. Explaining the button mappings and the most optimal gameplay strategy is encouraged.**
+<!-- **In this section, explain how the game should be played. Treat this as a manual within a game. Explaining the button mappings and the most optimal gameplay strategy is encouraged.** -->
 
 After opening the game, it is recommended to play the tutorial. This game is played using a mouse and keyboard. 
 
@@ -41,11 +41,11 @@ Defeat enemies to earn XP, which unlocks cards that upgrade your player.
 
 After the tutorial, enter the main game by left clicking anywhere or on the button. A timer will start to count down the wave duration. During that time, kill enemies to gain XP and unlock cards. Aim to get as many upgrades as possible before the boss encounter so that you can deal the most amount of damage fast. 
 
-**Add it here if you did work that should be factored into your grade but does not fit easily into the prescribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.**
+<!-- **Add it here if you did work that should be factored into your grade but does not fit easily into the prescribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.** -->
 
 # External Code, Ideas, and Structure
 
-If your project contains code that 1) your team did not write, and 2) does not fit cleanly into a role, please document it in this section. Please include the author of the code, where to find the code, and note which scripts, folders, or other files comprise the external contribution. Additionally, include the license for the external code that permits you to use it. You do not need to include the license for code provided by the instruction team.
+<!-- If your project contains code that 1) your team did not write, and 2) does not fit cleanly into a role, please document it in this section. Please include the author of the code, where to find the code, and note which scripts, folders, or other files comprise the external contribution. Additionally, include the license for the external code that permits you to use it. You do not need to include the license for code provided by the instruction team. -->
 
 If you used tutorials or other intellectual guidance to create aspects of your project, include reference to that information as well.
 
@@ -74,7 +74,7 @@ I had ChatGPT help me solve major bugs and point out potential problem spots and
 
 # Team Member Contributions
 
-This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
+<!-- This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
 
 The general structure is 
 ```
@@ -98,6 +98,7 @@ Team Member 2
   ...
 ...
 ```
+-->
 
 ## Member: Joshua C. (GitHub: jjc914, Email: jjchasnov@ucdavis.edu)
 
