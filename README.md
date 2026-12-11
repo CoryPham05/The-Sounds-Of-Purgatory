@@ -1140,7 +1140,7 @@ The festival made us realize that the melee boss was kind of trivial since the m
 
 The heart collection bug was something that was puzzling during the festival since it was so infrequent, and occurred every time a player levels up twice from defeating a boss. For this, I just made it so that when the player's collision box was inside another heart after it already picked one up at the same spot, the collection won't double count, as seen in [`hearthalf.gd` L18-20](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/hearthalf.gd)
 
- #### Only Onee Card Picked For Multiple Level Ups at Once Bug Fixing
+ #### Only One Card Picked For Multiple Level Ups at Once Bug Fixing
 
  There was also another bug in which after leveling up more than once from a single boss kill, the player only gets to choose once card, which made the game feel unfair since the player doesn't have time to manage their exact exp amounts needed to avoid the bug completely. To fix this I added a global variable to the main script [`main.gd` L42](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd) called is_opening_card_ui. This makes sure that the ui only closes after all the cards have been selected from the multiple level ups instead of exiting and reentering, which causes certain timing issues since you're adding/freeing the card queue and pausing/unpausing the game tree at very close frames to one another.
 
