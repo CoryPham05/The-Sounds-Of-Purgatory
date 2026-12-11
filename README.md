@@ -287,3 +287,205 @@ I designed the systems of feedback. `hazard_stripes.gdshader` is generated with 
 - [Ethan's playtest feedback](joshua_evidence/claim1_1.png) - The feedback from Ethan's playtest that motivated more grade feedback channels. 
 - [`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd) - Projectile grades, shot sounds, and the misclick delay.
 - [`d346a81`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/d346a815dfa589c42b0743808282e69bad473dfa) - Boss warning banner, spawn pause, and boss health bar.
+
+---
+
+## Member: Brian Phan (GitHub: brianphan2005, Email: brphan@ucdavis.edu)
+
+### Main Role: Procedural Content Generation
+
+In my main role, I built the procedural card generator that creates each three-card selection every time you level up ([`card_deck.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd)) Instead of shuffing the deck or randomly selecting from a fixed list, each selection is generated based on a combination of the player's level, the cards they already have, their HP, and how accurate the player has been hitting the beat.
+
+For each selection, the generator:
+
+- Filters out cards above the player's level, cards at their stack limit, and cards whose required cards aren't owned ([L86–94](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L86-L94))
+
+- Rolls a rarity for each slot from base odds of 70/22/7/1. Being more accurate and high level increases the rarity of rare and legendary cards. ([L96–104](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L96-L104))
+
+- Picks a card of that rarity through weighted odds where card sthat share tags are more likely, "safer" cards are favored for struggling players and vice versa, and a card that passed over last hand is half as likely to show up in the next. ([L126–150](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L126-L150))
+
+- Guarantees a defense card when the player is below 40% HP.
+
+Each card is a CardData resource with rarity, weight, min level, stack limit, tags, and stat bonuses ([`card_data.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_data.gd)). 
+
+Every card file in resources/cards/ joins the pool automatically ([L42–51](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L42-L51)), so adding a card needs no code. Setting run_seed on the Main node replays the same exact card draws for testing and debugging ([`main.gd` L35](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L35)).
+
+I also designed 12 of the upgrade cards: Heavy Notes, Light Feet, Projection, Quick Recovery, Thick Skin, Second Wind, Soft Miss, Encore, Overture, Staccato, Fortissimo and Maestro ([`f13c6ac`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f13c6ac3f11adcf4f146ba3920836257f7becdec)).
+
+The generator was added in [`b26978b`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/b26978b8a243231fb011e63b12fffa139dac674e) and merged through [PR #11](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11).
+
+---
+
+### Sub-Role: Audio
+
+In my audio sub-role, I made sure to include audio for every important action so that players can follow the battle by ear along with sight. I extended the team's already existing SFX manager from 6 to 24 sounds and added the signals that let enemies, the boss, and the main scene trigger sounds without any audio code.
+
+#### Sound Coverage
+
+Joshua created the SFX manager and the first six sounds ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)) and I added the remaining 18 ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)) using Bfxr, the same tool Joshua used so they match in style and tone. They are grouped in the Inspector so each one is easy to find and swap ([`sfx_manager.gd` L19–51](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L19-L51)):
+
+- Player: dashes graded Perfect, Good, and Miss, death, and level up
+- Enemies: melee enemy wind up, ranged enemy shot, summoner's summon
+- Boss: spawn, lunge wind up, slam warning, hazard explosions, death
+- UI and stingers: card hover, card select, menu buttons, wave complete, boss incoming
+
+#### Playback Rules
+
+- Pausing: UI sounds keep playing while the game is paused, gameplay sounds pause and resume with the game ([`sfx_manager.gd` L158–175](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L158-L175))
+- Voice limit: at most 5 copies of the same sound plays at once to prevent distortion
+- Variation: each sound gets a small random pitch change to prevent redundancy along with the card select sound rising in pitch with the cards rarity
+- Volume bus: all sound effects go through an SFX bus, ready for a volume setting
+
+---
+
+### Contributions Outside of Roles
+
+#### Fixing parse errors on fresh clones
+
+Opening the project without Godot's .godot cache, as on a fresh clone, produced parse errors in five scripts. Three lines were the cause of this since they used := to infer a type from the Conductor autoload, which Godot couldn't resolve before its cache exists. The other two scripts failed because they depend on player.gd. Writing the types explicitly fixed it ([`player.gd` L196](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/player.gd#L196), [`timing_indicator_beat.gd` L17](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator_beat.gd#L17), [`environment_generator.gd` L314](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/Environment/environment_generator.gd#L314)).
+
+---
+
+### Joint Contributions
+
+#### SFX System
+
+Joshua created the SFX manager (based on the VFX manager) and the first six sounds. I extended it with the new signals, playback rules, and the remaining 18 sounds.
+
+#### Level Up Cards
+
+The card screen (card.gd) and the original CardData was initially built by Cory before my generator. Joshua converted the fire-rate cards to multishot ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). Jed added two extra cards ([`e1073e9`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/e1073e9d9c1fa110b9994bd872876366407ceabe)). Cory added the sprites to the card art along with four extra cards ([`97d9989`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/97d9989ac2bdf7121a1504d4534ff603a0b255c8)).
+
+---
+
+### Claim 1: System Interrelations - Developed
+
+**GitHub Username:** brianphan2005
+
+**Relevant Game System(s):** Card generation, timing, leveling, pausing, sound effects
+
+#### Claim
+
+I am claiming Developed in System Interrelations for connecting the procedural card generator and the sound effects to the team's timing, leveling, pause and card-screen systems, and for designing those connections so later changes to the other systems didn't break mine.
+
+#### Technical Approach
+
+The card generator builds each hand from inputs owned by other systems:
+
+- Timing: every shot and dash records its grade in PlayerStats ([`player_stats.gd` L127–134](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/player_stats.gd#L127-L134)). Better accuracy raised the odds of rare and legendary cards ([`card_deck.gd` L96–104](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L96-L104)). The counts resets after each selection ([`main.gd` L138](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L138)), so it only reflects the most recent round
+
+- Health: below 40% HP, the hand always includes a defensive card ([`generate_hand()` L53–84](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L53-L84)).
+
+- Pausing: UI sounds keep playing while the game is paused and gameplay sounds pause with the game ([`sfx_manager.gd` L158–175](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L158-L175)).
+
+#### Development and Iteration
+
+Two later changes to other systems show the consequences were handled. When Joshua changed shooting to one shot per beat, the fire-rate cards stopped doing anything, and he converted them to multishot ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). Because the generator reads cards as data, that change and teammates adding six new cards needed no changes to card_deck.gd.
+
+#### Your contribution
+
+I designed and built the card generator and the connections above, and extended Joshua's SFX manager. I designed the logic for the card generator by myself and then used the assistance of Claude to guide me through errors. I made the design decisions, integrated it with the team's systems and tested it in Godot.
+
+---
+
+### Claim 2: Versioning and Team Development - Developed
+
+**GitHub Username:** brianphan2005
+
+**Relevant Game System(s):** Team development workflow
+
+#### Claim
+
+I am claiming Developed in Versioning and Team Development for delivering both of my features, the card system and the sound effects, through feature branches and pull requests, and for integrating my work with teammates' existing systems instead of replacing them.
+
+#### Technical Approach
+
+I opened a pull request for each feature. The card generator went through the `card-system` branch and [PR #11](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11) ([`f13c6ac`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f13c6ac3f11adcf4f146ba3920836257f7becdec) for the cards, [`b26978b`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/b26978b8a243231fb011e63b12fffa139dac674e) for the generator). The sound effects went through their own branch and [PR #17](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/17) ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)). The `card-system` branch was shared: Jed added his rhythm-upgrade cards on top of my commits ([`e1073e9`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/e1073e9d9c1fa110b9994bd872876366407ceabe)), so his cards and my generator arrived in `main` together without either of us overwriting the other. PR #17's description is split into "SFXManager changes" and "Bug Fix" sections, so the parse-error fix can be seen separately from the feature work.
+
+The sound effects work built directly on Joshua's SFX manager ([`1abcf87`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1abcf87b774bc1b000882ca35d6ee1189d7071fd)). I kept his export slots and functions and extended them ([`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)), so the 6 sounds he had already assigned in `main.tscn` stayed connected.
+
+#### Development and Iteration
+
+I had first written a separate audio system. When Joshua's SFX manager reached `main`, I dropped mine rather than merge both, since two managers would have played every sound twice. Applying changes while the Godot editor was open caused the editor to overwrite `project.godot` and drop a new autoload, so I learned to close Godot before applying changes that touch project settings. The `card-system` branch was also once merged straight into `main` and had to be reverted ([`8c2939c`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8c2939c437d15e2c58ca288c142cfb336722e46f)) before it went in properly through PR #11, which showed why merging through a pull request matters. Before committing the sound effects, I kept two things out of the commit: Godot's `.godot` cache (already in `.gitignore`) and an old copy of the whole project that had been unzipped inside my working folder by mistake, which would have added about 60 MB of duplicate files and old scripts.
+
+#### Testing and Evaluation
+
+Neither pull request was reviewed: Jed merged both, with no review comments or approvals. My own process also had gaps. PR #11's description is a single line, so a reviewer couldn't see what changed without reading the diff. Neither pull request had a testing checklist. The sound effects branch is named `origin/sfx_manager`, which is easy to confuse with Git's remote-tracking names, and `3b165df`'s commit message is a full paragraph instead of a short summary. Next time I would write a full description with a testing checklist, keep commit subjects short, and ask a teammate to review before merging.
+
+#### Your Contribution
+
+I made the commits and branches and opened both pull requests; Jed merged them.
+
+#### Supporting Evidence
+
+- [PR #11](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11) - The card system, shared with Jed's rhythm upgrades.
+- [PR #17](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/17) / [`3b165df`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/3b165df3ebe302565a3711aee8dc6870028e89eb)
+
+---
+
+### Claim 2: Design Context - Developed
+
+**GitHub Username:** brianphan2005
+
+**Relevant Game System(s):** Card generation
+
+#### Claim
+
+I am claiming Developed in Design Context for placing the card generator in the context of its genres (survivors-likes and roguelite card drafts, and rhythm action games) and adapting their conventions to a rhythm game, where skill is measured by timing rather than survival alone.
+
+#### Technical Approach
+
+- **A choice between a few upgrades on each level-up** is the core loop of survivors-likes such as *Vampire Survivors*. I originally planned a shop between waves, closer to *Balatro*, but moved to level-up cards because short, frequent choices match the genre and the team's existing card screen.
+- **Rarity tiers with changing odds** are common in roguelite drafts: *Balatro*'s higher item tiers become more likely over a run, and *Slay the Spire* raises the chance of a rare card each time one isn't offered. Our odds rise with level ([`card_deck.gd` L96–104](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L96-L104)).
+- **Synergy and prerequisites:** *Hades* builds runs around god-specific boons and Duo boons that require two gods. Our tag-based synergy weighting ([L126–150](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L126-L150)) and the `requires` field in `CardData` support the same kind of build identity.
+- **The adaptation for rhythm:** in those games, a luck stat or run progress drives rarity. In rhythm action games like *Crypt of the NecroDancer*, staying on the beat is the rewarded skill (its coin multiplier grows while you keep the rhythm and resets when you miss). I combined the two: timing accuracy feeds the rarity odds, so hitting the beat earns better upgrades, not just more damage.
+
+#### Development and Iteration
+
+The human-centered context shaped two decisions. Survivors-likes are played across a wide range of skill, and a rhythm requirement adds a second skill some players struggle with, so struggling players see more "safety" cards and get a guaranteed defensive card at low HP instead of facing weaker enemies. For the same reason, I limited the final pool to stat-boost cards: players already track movement, enemies and the beat, and cards with new mechanics would add more to keep track of.
+
+#### Your Contribution
+
+The genre comparison and the decisions to move from a shop to level-up cards and to keep the pool to stat boosts were mine.
+
+#### Supporting Evidence
+
+- [`card_deck.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd) - The generator.
+- [`resources/cards/`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/tree/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/resources/cards) - The card data, with rarity and tags.
+
+---
+
+### Claim 4: Interaction Loops - Developed
+
+**GitHub Username:** brianphan2005
+
+**Relevant Game System(s):** Level-up card loop, core combat loop
+
+#### Claim
+
+I am claiming Developed in Interaction Loops for designing the level-up card loop inside the game's core loop, with one reinforcing and one balancing feedback loop, and for keeping the core loop readable when the card screen interrupts it.
+
+#### Technical Approach
+
+The core loop is: shoot on the beat → kill enemies → gain XP → level up → choose a card → get stronger → shoot again. The card generator adds two feedback loops to it:
+
+- **Reinforcing loop:** every shot and dash records its timing grade ([`player_stats.gd` L127–134](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/player_stats.gd#L127-L134)), and better accuracy raises the odds of Rare and Legendary cards ([`card_deck.gd` L96–104](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L96-L104)). Playing on the beat makes the player stronger, which makes the next level come faster.
+- **Balancing loop:** struggling players see more "safety" cards, and below 40% HP a defensive card is guaranteed ([`generate_hand()` L53–84](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L53-L84), [`_card_weight()` L126–150](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L126-L150)). This helps players recover instead of falling further behind.
+- **Interruption:** the card screen pauses the combat loop. Level-ups that arrive together queue up ([`main.gd` L116](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L116)), and UI sounds keep playing during the pause while gameplay sounds wait ([`sfx_manager.gd` L158–175](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/sfx/sfx_manager.gd#L158-L175)), so the player gets feedback for the choice and combat resumes where it left off.
+
+#### Development and Iteration
+
+My first design was a shop between waves. I moved the choice onto level-ups so it happens inside the combat loop, at a steady rhythm, instead of in a separate phase. A reinforcing loop can snowball, so I kept its effect modest: Rare-or-better odds go from about 8% at level 1 with average timing to about 16% at level 10 with mostly Perfects. Accuracy also resets after each hand ([`main.gd` L138](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L138)), so the loop responds to recent play and one good stretch doesn't carry a whole run.
+
+#### Testing and Evaluation
+
+The reinforcing loop may be too subtle to notice: nothing tells the player that their accuracy improved their cards. Showing the player's accuracy on the card screen would make the loop visible.
+
+#### Your Contribution
+
+I designed the loop structure and the feedback rules. I designed the logic by myself and I used the assistance of Claude to guide me through errors. The core combat loop, XP and leveling were built by teammates.
+
+#### Supporting Evidence
+
+- [PR #11](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11) / [`b26978b`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/b26978b8a243231fb011e63b12fffa139dac674e) - The level-up card loop.
+- [`card_deck.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd) - The reinforcing and balancing rules.
