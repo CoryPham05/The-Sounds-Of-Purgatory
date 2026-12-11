@@ -1067,6 +1067,7 @@ Added Sprites to most of the cards and changed card statistics and PlayerStats i
 [`Commit History 2`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/7ce8372eb91717704bb9bcdfff53a2adb1f458cd)
 [`Commit History 3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1e18c7067209c9787722f5d33fe416cc7d133734)
 [`Commit History 4`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fda773ea7d391edb9603f5629564ee512f3a988d)
+[`Evaluation`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/cory_evidence/supportingEvidence1.png)
 
 
 
