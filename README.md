@@ -109,133 +109,6 @@ Team Member 2
 ```
 -->
 
-## Member: Jed Navarro (GitHub: [CaptainSpaceboy](https://github.com/CaptainSpaceboy), Email: jvnavarro@ucdavis.edu)
-
-### Main Role: Systems & Tools Engineer
-
-I developed a few of the core gameplay systems, namely: 
-
-#### Music System
-
-For the Music system, I used FMod as an audio middleware. The [conductor.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd) script, an Autoload, is the only script that is aware of FMod's existence. Other scripts can start / stop the music via [public functions](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L14-L19), connect to the [beat_occurred signal](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L39-L45) for easy creation of rhythm mechanics, and access song position data via [public functions](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L21-L28).
-
-While this feature wasn't used in the finished product, I also used FMod parameters to make an adaptive music system. Adding or removing instruments can be done in real time by changing the parameters for the eventEmitter within the conductor node.
-
-<img width="357" height="230" alt="image" src="https://github.com/user-attachments/assets/2490245e-4e95-4c0f-8262-cbf83a6891ee" />
-
-
-#### Rhythm system
-
-I developed the back-end and skeleton of the front-end of the rhythm system. 
-
-For the back-end, the timing judgements of any player action (currently both dashing and shooting) could be calculated via the RefCounted [timing_judge.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_judge.gd) script. Furthermore, due to the use of the beat_occurred signal in the audio system, enemies could also easily be tuned to the rhythm system. For example, the melee enemy, after entering the windup state, only [dashes once they hear the next beat](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Enemies/melee_enemy.gd#L120-L123).
-
-For the front end, I added a basic diamond closing in on the player to give a visual representation of the proper timing. The actual pulsing feedback on action was done by Joshua. See:
-- ([`31d6461`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/31d6461f6f75dad8cec982995c4c6ea3f92e025e)). See Joshua's [Timing Feedback](#timing-feedback) for the additional sections
-- [timing_indicator_beat.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator_beat.gd#L1-L34). Note: Additional polishing and bug fixes done by Joshua, see [Timing Feedback](#timing-feedback) and [this comment](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator_beat.gd#L36)
-
-#### The wave system
-
-I developed a wave system using resources, allowing for easy customization of distribution of enemy types, spawn rates, and boss spawns in each wave. 
-- [WaveManager](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd). Note: [Some bugfixes](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L93-L96) done by Joshua
-- [Wave Resource](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave.gd)
-- [Subwave Resource](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/subwave.gd)
-
-Now, instead of hard-coding waves in main, another developer can add a wave type simply by making the corresponding resources. For example, [Wave 1-1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave1/subwave1_1.tres) spawns ranged and summoner enemies each 3.5 seconds, with an 70% chance of the enemy being ranged and a 30% chance of the enemy being a summoner.
-
-### Sub-Role: Music
-
-I created the actual music using [Reaper](https://www.reaper.fm), using an assortment of free virtual instrument plugins and [SKY Keys](https://www.skystudiosplugins.com) instruments.
-
-<img width="1412" height="581" alt="image" src="https://github.com/user-attachments/assets/076eaa38-3320-4fbf-a3b3-ee8c9ab0264d" />
-
-Then, as stated previously, I used FMod as a middleware so Godot could easily track the beat, tempo, and timeline position of the music
-
-<img width="1676" height="1225" alt="image" src="https://github.com/user-attachments/assets/dbd02de5-8ea9-4a7f-b111-bc666656b50f" />
-
-### Contributions outside of roles:
-
-Outside of my role, I drew the sprites for the melee enemy and boss, as well as added functionality for rhythm and pierce upgrades and drew sprites for them
-**Enemies:**
-- Melee Enemy: [Normal Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeEnemy/melee.png), [Windup Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeEnemy/meleeWindup.png)
-- Boss: [Normal Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss.png), [Circle Attack Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss_circle_attack.png), [Lunge Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss_lunge.png)
-
-**Rhythm Upgrades:**
-
-- Metronome: [Icon](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/card_icons/metronome.png)
-- Sharp: [Icon](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/card_icons/sharp_accidental.png)
-
-- Coding changes for these upgrades can be seen in PlayerStats.gd of commit [e1073e9](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/e1073e9d9c1fa110b9994bd872876366407ceabe#diff-1fa111a1337da823f11c6aef3dd99d78bdabb653fd8a675b6b56841570689dee). Or, the addition and corresponding updating logic of the highlighted variables [here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/player_stats.gd#L35-L38) 
-
-### Joint Contributions:
-
-Besides the aforementioned updates Joshua performed on my code (thanks!), I also helped review and merge several branches, including the [card-system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11), Brian's [sfx-manager upgrades](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/17), and [Ethan's boss branch](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/22). I did not contribute anything in these branches, I simply verified the merges and reimplemented the main scene whenever merges broke it (quite often).
-
-### Competency Claim 1: System Interrelations - Mastered
-
-**GitHub Username: CaptainSpaceboy**   
-**Relevant Game Systems: [WaveManager](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd), [Conductor](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd)**  
-
-#### Claim
-
-Implemented rhythm and wave systems in a way that made iterating and adding new dependent systems simple and untangled. Used signal-up call-down for system communication
-
-#### Technical Approach
-
-- Gameplay Considerations: The rhythm system must be very responsive. Too many delays, not having a single source of truth, or other offsets can make the game unplayable. In addition, waves need to be varied in some way to make gameplay intersting
-- Technical Considerations: I knew the rhythm system had to be easy to understand and subscribe to for other contributors, as while I used FMod to help make the system, I knew FMod is a non-standard Godot addon. Thus, making sure other scripts did not need to know of FMod's existence was a priority
-- I used the Singleton design pattern for both the Conductor system (autoload) and the WaveManager system (not an autoload, but still technically a Singleton)
-- I chose a Singleton design pattern for the Conductor because rhythm games necessitate having a single, untangled source of truth for timing. The conductor is the only script that calls [FMod's gettimeline position](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ed8862d4a478e06fdf9e18dfb15054c98feca4c7/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L21-L22) and emits [signals whenever beats occur](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ed8862d4a478e06fdf9e18dfb15054c98feca4c7/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L39-L45), giving other scripts easy access to rhythm elements. In addition, since many elements, like player, background, and enemies need to have rhythm elements, a Singleton helps make this source of truth be easily accessible to all nodes. For the WaveManager, I chose a Singleton since I thought there would only ever be one thing that manages the type of wave. Having it not be an autoload allows for easy changing of export variables and resources. Having it be a node also allowed for main to call on it when needed, like 
-- The rhythm system is the heart of the game, allowing for rhythm-based gameplay to be reflected in both the players and enemies. The resource based wave system allows for developers to easily balance the waves or add new ones without interacting with code at all.
-
-- Resource Examples: [Wave 1-1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave1/subwave1_1.tres) (Only Ranged and Summoners), [Wave 0-2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave0/subwave0_2melee_boss.tres) (Melee and Ranged enemies, with a Melee boss)
-
-#### Development and Iteration
-
-The rhythm system was fairly easy to implement at first, since I already had the basic outline from a previous project (exercise 3). However, several things had to be changed.
-First, a big thing was adding visual feedback. Even after making bullet damage scale off of timing and syncing the music, it was still unclear whether or not shooting was tied to the music at all.
-- Problems you encountered and how you went about solving them.
-- Changes to your implementation and the reasoning behind them.
-- Approaches that did not work out.
-- Changes made as a result of playtesting or feedback from
-  your teammates.
-- Refactoring and integration with other game systems.
-
-Make liberal use of links to commits, comparisons between
-commits, pull requests, issues, prototypes, and other artifacts
-of your development process. Explain what is of interest in
-each of the things you link to.
-
-#### Testing and Evaluation
-
-How do you know your implementation works? Does it accomplish
-what you wanted it to from both a technical and a game design
-perspective?
-
-Include evidence of testing, debugging, and/or playtesting.
-Discuss any interesting edge cases, shortcomings of your
-implementation, or problems that remain unsolved.
-
-### Your Contribution
-
-Be clear about what work was yours, particularly when working
-on a system with other members of your team.
-
-Identify any significant use of existing code, engine
-functionality, third-party libraries, tutorials, or generative
-AI. What did you make use of and what did you have to figure
-out or implement yourself?
-
-#### Supporting Evidence
-
-Include any additional evidence that would be useful in
-assessing your claim that has not already been linked above.
-
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-- [Link] - Description of what this demonstrates.
-
-
 ## Member: Joshua C. (GitHub: jjc914, Email: jjchasnov@ucdavis.edu)
 
 ### Main Role: Technical Artist
@@ -1117,4 +990,100 @@ I implemented the tutorial UI scaling, narrative text, `ConfigFile`, and `P` pau
 - [`tutorial.gd` L122-L161](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd#L122-L161) - Narrative step descriptions, highlighted `"Enter Purgatory >>"` button.
 - [`title_screen.gd` L19-L45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd#L19-L45) - First time tutorial and `"Replay Tutorial"` toggle.
 
----
+## Member: Jed Navarro (GitHub: [CaptainSpaceboy](https://github.com/CaptainSpaceboy), Email: jvnavarro@ucdavis.edu)
+
+### Main Role: Systems & Tools Engineer
+
+I developed a few of the core gameplay systems, namely: 
+
+#### Music System
+
+For the Music system, I used FMod as an audio middleware. The [conductor.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd) script, an Autoload, is the only script that is aware of FMod's existence. Other scripts can start / stop the music via [public functions](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L14-L19), connect to the [beat_occurred signal](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L39-L45) for easy creation of rhythm mechanics, and access song position data via [public functions](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L21-L28).
+
+While this feature wasn't used in the finished product, I also used FMod parameters to make an adaptive music system. Adding or removing instruments can be done in real time by changing the parameters for the eventEmitter within the conductor node.
+
+<img width="357" height="230" alt="image" src="https://github.com/user-attachments/assets/2490245e-4e95-4c0f-8262-cbf83a6891ee" />
+
+
+#### Rhythm system
+
+I developed the back-end and skeleton of the front-end of the rhythm system. 
+
+For the back-end, the timing judgements of any player action (currently both dashing and shooting) could be calculated via the RefCounted [timing_judge.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_judge.gd) script. Furthermore, due to the use of the beat_occurred signal in the audio system, enemies could also easily be tuned to the rhythm system. For example, the melee enemy, after entering the windup state, only [dashes once they hear the next beat](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Enemies/melee_enemy.gd#L120-L123).
+
+For the front end, I added a basic diamond closing in on the player to give a visual representation of the proper timing. The actual pulsing feedback on action was done by Joshua. See:
+- ([`31d6461`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/31d6461f6f75dad8cec982995c4c6ea3f92e025e)). See Joshua's [Timing Feedback](#timing-feedback) for the additional sections
+- [timing_indicator_beat.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator_beat.gd#L1-L34). Note: Additional polishing and bug fixes done by Joshua, see [Timing Feedback](#timing-feedback) and [this comment](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/timing_indicator_beat.gd#L36)
+
+#### The wave system
+
+I developed a wave system using resources, allowing for easy customization of distribution of enemy types, spawn rates, and boss spawns in each wave. 
+- [WaveManager](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd). Note: [Some bugfixes](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd#L93-L96) done by Joshua
+- [Wave Resource](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave.gd)
+- [Subwave Resource](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/subwave.gd)
+
+Now, instead of hard-coding waves in main, another developer can add a wave type simply by making the corresponding resources. For example, [Wave 1-1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave1/subwave1_1.tres) spawns ranged and summoner enemies each 3.5 seconds, with an 70% chance of the enemy being ranged and a 30% chance of the enemy being a summoner.
+
+### Sub-Role: Music
+
+I created the actual music using [Reaper](https://www.reaper.fm), using an assortment of free virtual instrument plugins and [SKY Keys](https://www.skystudiosplugins.com) instruments.
+
+<img width="1412" height="581" alt="image" src="https://github.com/user-attachments/assets/076eaa38-3320-4fbf-a3b3-ee8c9ab0264d" />
+
+Then, as stated previously, I used FMod as a middleware so Godot could easily track the beat, tempo, and timeline position of the music
+
+<img width="1676" height="1225" alt="image" src="https://github.com/user-attachments/assets/dbd02de5-8ea9-4a7f-b111-bc666656b50f" />
+
+### Contributions outside of roles:
+
+Outside of my role, I drew the sprites for the melee enemy and boss, as well as added functionality for rhythm and pierce upgrades and drew sprites for them
+**Enemies:**
+- Melee Enemy: [Normal Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeEnemy/melee.png), [Windup Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeEnemy/meleeWindup.png)
+- Boss: [Normal Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss.png), [Circle Attack Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss_circle_attack.png), [Lunge Sprite](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/assets/sprites/meleeBoss/melee_boss_lunge.png)
+
+**Rhythm Upgrades:**
+
+- Metronome: [Icon](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/card_icons/metronome.png)
+- Sharp: [Icon](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/card_icons/sharp_accidental.png)
+
+- Coding changes for these upgrades can be seen in PlayerStats.gd of commit [e1073e9](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/e1073e9d9c1fa110b9994bd872876366407ceabe#diff-1fa111a1337da823f11c6aef3dd99d78bdabb653fd8a675b6b56841570689dee). Or, the addition and corresponding updating logic of the highlighted variables [here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/player_stats.gd#L35-L38) 
+
+### Joint Contributions:
+
+Besides the aforementioned updates Joshua performed on my code (thanks!), I also helped review and merge several branches, including the [card-system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11), Brian's [sfx-manager upgrades](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/17), and [Ethan's boss branch](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/22). I did not contribute anything in these branches, I simply verified the merges and reimplemented the main scene whenever merges broke it (quite often).
+
+### Competency Claim 1: System Interrelations - Mastered
+
+**GitHub Username: CaptainSpaceboy**   
+**Relevant Game Systems: [WaveManager](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/wave/wave_manager.gd), [Conductor](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/95067112fa1465ae9bbde414e6f77fcf369bfc52/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd)**  
+
+#### Claim
+
+Implemented rhythm and wave systems in a way that made iterating and adding new dependent systems simple and untangled. Used signal-up call-down for system communication
+
+#### Technical Approach
+
+- Gameplay Considerations: The rhythm system must be very responsive. Too many delays, not having a single source of truth, or other offsets can make the game unplayable. In addition, waves need to be varied in some way to make gameplay intersting
+- Technical Considerations: I knew the rhythm system had to be easy to understand and subscribe to for other contributors, as while I used FMod to help make the system, I knew FMod is a non-standard Godot addon. Thus, making sure other scripts did not need to know of FMod's existence was a priority
+- I used the Singleton design pattern for both the Conductor system (autoload) and the WaveManager system (not an autoload, but still technically a Singleton)
+- I chose a Singleton design pattern for the Conductor because rhythm games necessitate having a single, untangled source of truth for timing. The conductor is the only script that calls [FMod's gettimeline position](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ed8862d4a478e06fdf9e18dfb15054c98feca4c7/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L21-L22) and emits [signals whenever beats occur](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ed8862d4a478e06fdf9e18dfb15054c98feca4c7/the-sounds-of-purgatory/scripts/Music%20%26%20Rhythm/conductor.gd#L39-L45), giving other scripts easy access to rhythm elements. In addition, since many elements, like player, background, and enemies need to have rhythm elements, a Singleton helps make this source of truth be easily accessible to all nodes. For the WaveManager, I chose a Singleton since I thought there would only ever be one thing that manages the type of wave. Having it not be an autoload allows for easy changing of export variables and resources. Having it be a node also allowed for main to call on it when needed, like 
+- The rhythm system is the heart of the game, allowing for rhythm-based gameplay to be reflected in both the players and enemies. The resource based wave system allows for developers to easily balance the waves or add new ones without interacting with code at all.
+
+- Resource Examples: [Wave 1-1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave1/subwave1_1.tres) (Only Ranged and Summoners), [Wave 0-2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/resources/wave/wave0/subwave0_2melee_boss.tres) (Melee and Ranged enemies, with a Melee boss)
+
+#### Development and Iteration
+
+The rhythm system was fairly easy to implement at first, since I already had the basic outline from a previous project (exercise 3). However, several things had to be changed.
+A big thing was adding visual feedback. Even after making bullet damage scale off of timing and syncing the music, [it was still unclear whether or not shooting was tied to the music at all.](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/Jed's-Readme-Update/Comptency_Claims_Picture_Evidence/jed_evidence/Screenshot%202026-12-11%20144049.png). So, I added a diamond so the player could see if they were on beat, with other feedback being added after
+
+For the wave manager, we didn't have one at first, instead [hard coding the enemy and boss spawns in main.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/638ad3c949edaa0e380597756c4d087dd98b5f86#diff-6d08baf818fac38c66655d79935a1979836286824f6c6e5c16466995cbdcd77fR119-R121). While this did work, we did not want all of us to keep editing main. So, I developed the wave manager [in this branch](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/18) so only resources need to be changed, with no code changing needed.
+
+#### Testing and Evaluation
+
+I know that the rhythm elements work since all of the intended effects occurred within testing and playing (i.e, the web version), like the player's damage going up on beat and the melee enemies dashing on beat.
+
+However, during a playtest (the festival) one bug came up with the wave manager and main where the game instantly completed instead of going to the next wave. This was fixed by Cory in [this commit](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)
+
+### Your Contribution
+
+The code for the wave manager and conductor was developed by me, besides the FMod integration and a few bug fixes
