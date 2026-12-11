@@ -573,7 +573,7 @@ Other Minor Bugs that were eventually ***SQUASHED*** / Feedback for overall game
 * "Why is it so scary?" - My Other Roommate
 * "You need better music" - Coworker #2 (None of us are music majors for this reason 😭)
 
-A quick test of MB initially (accidentally set speed to 2400 instead of 240)
+A quick test of MB initially (accidentally set `strafe_speed` to 2400.0 instead of 240.0)
 <img width="1223" height="688" alt="b7uvmp" src="https://github.com/user-attachments/assets/ade6ae9c-615f-4ff0-a776-a519cc3e13e3" />
 
 
