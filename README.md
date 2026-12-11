@@ -754,13 +754,13 @@ Organizing files as needed and making sure that `enemy.gd` was working so other 
 
 ---
 
-### Claim 4: Debugging and Testing - Developed
+### Claim 4: Debugging and Testing - Mastered
 
 **GitHub Username: Etnwong**   
 **Relevant Game System(s): Debugging, Playtesting, Feedbacks from Others, Balances on Enemies/Bosses/Player** 
 
 #### Claim 
-I am claiming Developed for Debugging and Testing for finding bugs and changes that needed to be made to enemy logic. Playtesters were able to provide feedback on the game state in a google form that I shared whenever I asked people to playtest the game. I used that feedback to make tweaks to the difficulty of the game as a whole. 
+I am claiming mastered for Debugging and Testing for finding bugs and changes that needed to be made to enemy logic. Playtesters were able to provide feedback on the game state in a google form that I shared whenever I asked people to playtest the game. I used that feedback to make tweaks to the difficulty of the game as a whole. 
 
 #### Implementation/Technical Approach
 I came in to this project knowing that debugging and playtesting was going to be a close call towards the due date because we needed to polish everything to an acceptable standard. I also knew that debugging would be a huge block for me at least because I was still learning. Look above at `Sub Role: Gameplay Testing` for more specifics
@@ -791,7 +791,7 @@ When playtesting, I wanted to try and understand the problem instead of going in
 Another example was the [summoner "spawning" the player](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png). This was a bug that took a long time for me to fix, and I only understood after Jed found out and explained it to me. 
 
 #### Results/Evaluations
-There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
+There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Debugging is something that a lot of programmers will deal with, and having more brains allows for a solution to either be sovled faster, or for a unique work-around. Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
 
 As long as you have people to play the game and see if it works, then you have a very basic playtest occuring. But the more people you have and more creative playtesters are, you will inevitable find bugs. Another difficult part of playtesting is finding the cutoff of where the game's difficult is actually hard, or it is a skill issue by the players. We've had mixed options on the game; some people think that it is too easy and needs more enemies and more enemy projectiles. Others say that the game is too hard, and the speed of the enemies need to be lowered, however, a lot of people that we've talked to say that the game is in a good state between starting easy and the bosses being more difficult (and more fun!) The result of debugging and playtesting is a game in the sense of enemy AI is where the enemy and boss systems work consistently and closer to the intended designs where it is a balance point between difficulty and understandability. 
 
@@ -1087,3 +1087,121 @@ However, during a playtest (the festival) one bug came up with the wave manager 
 ### Your Contribution
 
 The code for the wave manager and conductor was developed by me, besides the FMod integration and a few bug fixes
+
+---
+
+## Member: Cory Pham (GitHub: CoryPham05, Email: copha@ucdavis.edu)
+
+### Main Role: User Interface and Input
+
+As someone managing the User Interface and Input, my goal was to make sure the bullet heaven core mechanic was as clear and concise as possible, testing a variety of options before settling on the best one. I also helped ensure that there was adequate visual feedback when the player successfully progresses through the core gameplay loop, ensuring that the user receives input on what they did right and what they did wrong.
+
+#### Health Bar and Exp Bar
+
+My contributions for this is found in [`main.gd` L94-102](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd). It's a simple snippet where depending on the the current health of the player and their max health, the length of the progress bar node that the Health Bar is assigned to changes. A label is also added there as a clear indicator of how much health the player has and how much max health they have similar to how Pokemon designs their health bars. These values also avoid going below zero using clampf() for consistency. The Experience Bar is also something that I worked on which follows a similar pattern to the health bar with the addition that it keeps track of the level the player is on. Higher levels ead to more experience pointsn needed to level up and these values can be found in [`player.gd` L41-46](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/player.gd) where the exp growth factor increases exponentially by a factor 1.25 in the variable "exp_growth_factor" each time you level up. The EXP gain also has a problem in which you can level up multilple times for a single kill, such as killing bosses, so there needs to be keep track of these multiple level jumps. These can be found in[`player.gd` L242-254](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/player.gd) in which the exp gain keeps track if the exp that rolls over can cause a double or triple level up; this also works for purely single level ups as well. I transferred the new levels to the signal level_up in which the on_player_level_up() function in [`main.gd` L114-119](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd) which also triggers a card selection which I'll get into shortly. Overall, these edge cases helped make the game feel a lot more responsive and fair because now you can get subsequent rewards for bigger level up jumps.
+
+#### Enemy Flashes and Damage Indicators
+
+Part of giving the user visual inputs for their own actions is ensuring that the damage they deal is obviously apparent for them to notice. One way to improve is by making the enemies flash white whenever they are hit. This can be found in [`enemy.gd` L118-126](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/enemy.gd) where the flash_hit() function is called whenever the enemy takes damage. The tweening allows for independent enemies to have their own flash beginning and end times with the same duration of one second happening on each flash. It also has the ability to reset the flash animation despite being in a flash animation already given that the enemy gets attacked more than once within a one second period, by "killing" the tween. This would be fine enough if the user has a constant damage throughout the entire game, but since our system is an upgrades based rougelite card choosing system, there needs to be another indicator to show quantitative damage values to demonstrate progression to the player. I implemented this in [`enemy.gd` L108-115](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/enemy.gd) in which creates a popup scene, where you pass in the amount of damage being produced as well as the enemy's position to create another tween in [`damage_displayed.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/damage_displayed.gd) to instantly show the damage which fades out after roughly half a second. Now, the user has the ability to see their card upgrades impact their damage in real time.
+
+#### Win Screen
+
+The final addition to my UI development was adding a win screen. For this, I mostly copied off of Joshua's Death Screen node and script, and the code can be found here in [`win_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/win_screen.gd). The only difference is just a change in messages being displayed, congratulating the player on collecting the two hearts necessary to beat the game, with those sprites also appearing in the Canvas Layer. Replay and Exit Buttons were also kept just for consistency.
+
+### Sub Role: Narrative Design
+
+Despite Narrative Design being my sub-role, I would say this actually took a lot more effort to make than my main role because the design choices and progression system I implemented stems off of the narrative. Here, I implemented the base format for the card progression based system that the player will use to survive later waves. 
+
+#### Card System
+
+The card data aspect in [`card_data.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/card_data.gd) was originally made by me which serves as the format in what sort of upgrades the cards can impact, whether it's movement speed, perfect timing damage bonus, base damage increase, projectile speed, etc. Later on, more upgrades were added, such as number of projectiles, miss damage leniency, timing leniency, and HP increases that helped diversify the gameplay styles you can make, whether it be an offensive or defensive style. The actually card aspect is found in [`card.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/card.gd) which serves as the blueprint in which the sprites and descriptions of each individual card can be visually applied for the player to differentiate. This is helpful because the whole internal workings of the card doesn't matter that much to the player visually, we just need them to see the relevant descriptions, such as rarity, icon, and a basic description of what the card does. This script provides that format for select features of the card_data to be shown to the player every time the player levels up and gets to choose an upgrade. I made the base card template [`base_card_template.png`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/card_templates/base_card_template.png) as well as most of the card icons for various upgrades in [`card_icons`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/tree/main/the-sounds-of-purgatory/assets/sprites/card_icons) except for sharp_accidental.png and metronome.png.
+
+#### Centralized Player Stats Hub
+
+To show why I chose the card system aspect to be displayed in this way, it helps to highlight what our earliest prototype of the game looked like. A lot of the statistics we specific towards certain areas. For example, player health, and player movement speed was only held within the player.gd script. Projectile speed and damage was likewise only help in the projectile.gd script. This meant that each time a card upgrade was chosen, you have to refer to a function in the player to apply those upgrades as well as referring to a function in the projectile to apply those upgrades. It would be annoying to modify two scripts every time a new card stat was introduced such as increased number of projectiles. So, I had everything be in one single global autoload in [`player_stats.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/player_stats.gd). The first four stats and their bonuses application in recalculate_stats() and get_shot_damage() was written by me. Other memebers of the group used this template to add their own stats such as bullet pierce and dash cooldown. In this script, everytime a card is chosen from the card pool, which is seen in [`main.gd` L160-190](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd), the textures load up for the three cards. After the card is picked by the player, the apply_card_upgrade() function adds the stats to the global PlayerStats class to cleanly apply whatever bonuses the card grants. The way it does that is in player_stats.gd, the recalculate_stats() function adds values to all the "bonuses" variables which serves as an accumulator for all the upgrades a player currently has. a bonus of 0.2 on projectile speed, means the bullet is 20% faster, and this same logic can be applied to damage and movement speed. Perfect timing damage bonus is also similar in that regard, but instead of adding a percentage, it adds a + 0.5x multipler for example, which would increase the damage bonus from 1.5x to 2x when a perfect timing is hit. Ultimately, the card system was a way for me to organize the player stats in a way where adding upgrades could be made simpler, and the system itself allowed for each run to be different each time because different upgrade and playstyle options are possible.
+
+### Other Work
+
+The other stuff I worked on was mainly debugging, balancing, and sprite related.
+
+#### Ranged, Minion, Heart and Summoner Enemy Sprites
+
+These can be found here: [`Minion`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/minionEnemy/minion.png)
+[`Ranged Boss`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/rangedBoss/ranged_boss.png)
+[`Ranged Enemy`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/rangedEnemy/range.png)
+[`Summoner`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/summonerEnemy/summoner.png)
+[`Heart Fragment`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/assets/sprites/environment/heart_fragment.png)
+
+#### Melee Boss Balancing
+
+The festival made us realize that the melee boss was kind of trivial since the movements did not need to be too complex to beat it. All you needed to do was walk in a single direction and repeatedly fire. So, I made it so that the boss feels more erratic, quick and snappy in [`melee_boss.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss.gd). The new additions that were added onto Ethan's base melee boss script was the quick_speed and quick_distance variables. Where when an enemy goes outside the quick_distance's range of 800, it moves faster as a result. This makes it so that it becomes way more difficult to just dash away from the boss, since the boss can always maintain a certain distance from you. Secondly, the windup time for the lunge was changed from 1 second to half a second. This change dramatically improved the boss's gameplay since it is quick enough to lunge and get extremely close to the player, which in turn allowed it to use its other attacks such as hazards more frequently. 
+
+#### Double Heart Collection Bug Fixing
+
+The heart collection bug was something that was puzzling during the festival since it was so infrequent, and occurred every time a player levels up twice from defeating a boss. For this, I just made it so that when the player's collision box was inside another heart after it already picked one up at the same spot, the collection won't double count, as seen in [`hearthalf.gd` L18-20](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/hearthalf.gd)
+
+ #### Only Onee Card Picked For Multiple Level Ups at Once Bug Fixing
+
+ There was also another bug in which after leveling up more than once from a single boss kill, the player only gets to choose once card, which made the game feel unfair since the player doesn't have time to manage their exact exp amounts needed to avoid the bug completely. To fix this I added a global variable to the main script [`main.gd` L42](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd) called is_opening_card_ui. This makes sure that the ui only closes after all the cards have been selected from the multiple level ups instead of exiting and reentering, which causes certain timing issues since you're adding/freeing the card queue and pausing/unpausing the game tree at very close frames to one another.
+
+---
+
+### Claim 1: Versioning and Team Development - Mastered 
+
+**GitHub Username:** CoryPham05
+
+**Relevant Game System(s):** merges, stashes, pull requests, status checks
+
+#### Claim
+I am claiming Mastered in Versioning and Team Development for being able to successfully integrate changes in my own branches and ensuring latest changes are up to date with main, as well as stashing important data if merges go wrong so that I can pull that data back up again if need be. When merging to main, I also ensure that it works on my local device before pushing so that main won't break when I add my changes.
+
+#### Technical Approach
+During the early days of the project, pushing to main directly was not that consequential, because the code we worked with was small in size and fixes can be found easily because there are less places to look. However, as the project grew, we needed to make several branches to ensure that nothing breaks in main, since tiny changes to scripts in one area of the project can cascade into errors across the whole project, so we needed to find a way to isolate parts before having them constitute the whole. In my case, I focused primarily on the card-system branch as it was my form of narrative design and how to balance the card upgrades so that the progression felt natural. 
+
+#### Development and Iteration
+Before any work, I wanted to ensure I always got the status of the main branch to ensure that the code on my local machine was up-to-date. After everything is verified, I worked on my card-system branch, which included modifying certain values for certain cards to balance buffs, increasing the cards that fall into certain rarities (such as uncommon) and increasing their buffs accordingly to allow for more flexibility for different playstyles. (Uncommon cards at the time were primarily used for defensive health-driven playstyles). Sometimes, the main branch gets updated whenever I'm working on something, so to ensure nothing breaks before I pull the latest version, I stash whatever changes I made before pulling from main again before popping those changes out in my local machine, fixing any conflicts along the way.
+
+#### Testing and Evaluation 
+Testing involved doing a run-through of my changes by playing the game in Godot. Any sprite formatting errors or visibility issues or weird buffs was noticeable and modified accordingly in the local machine. During merging, I noticed a lot of issues came from renaming files or putting the same scripts in other folders or subfolders. To deal with this, I just commited what I thought was non-conflict first sucha s sprite additions before dealing with conflictive pieces of code. 
+
+#### Your Contribution 
+
+Added Sprites to most of the cards and changed card statistics and PlayerStats integration for unified stat application and merged without conflict to main. AI was only used when asking how to check branch status.
+
+#### Supporting Evidence
+
+[`Commit History 1`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/97d9989ac2bdf7121a1504d4534ff603a0b255c8)
+[`Commit History 2`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/7ce8372eb91717704bb9bcdfff53a2adb1f458cd)
+[`Commit History 3`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1e18c7067209c9787722f5d33fe416cc7d133734)
+[`Commit History 4`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fda773ea7d391edb9603f5629564ee512f3a988d)
+[`Evaluation`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/cory_evidence/supportingEvidence1.png)
+
+### Claim 2: Debugging and Testing - Developed
+
+**GitHub Username:** CoryPham05
+
+**Relevant Game System(s):** 
+
+#### Claim
+I am claiming Developed in Debugging and Testing for being able to locate bugs in why things go unexpectedly depending on certain conditions. This involved finding the bug, how to replicate the bug, and how to make the conditions possible for the bug to happen disappear.
+
+#### Technical Approach
+The first part was finding potential cases for bugs. Usually this involved edge case testing to see if the code is consistent throughout. So before the festival, I went to play a full round of the game to see what came up. One of the most apparent was the collecting two hearts after one boss kill bug which only happened after levelling up twice for some apparent reason. Normally, one boss usually results in one heart fragment, and collecting two hearts automatically triggered the win screen, meaning the range boss gets completely skipped. This was especially bad for the festival, since the whole run could take up to 4 minutes, and having the win screen displayed early was tedious if people wanted to get through the full game.
+
+#### Development and Iteration
+First, I replicated the conditions for the bug. Although it wasn't guaranteed, I needed to put myself in a position where levelling up twice from a single kill was possible. This put me in a situation where I would be Level 5. with 3 or 4 EXP remaining to spare before I leveled up, meaning after I killed the melee boss, which was roughly 100 exp, I could force a double level up to give myself a chance to get the bug. Once the bug occurs, the next step involves finding the reason why. In this case, there was a lot of times when freeing and unfreeing at different frames could cause issues since these instructions probably weren't atomic, and could be prone to race conditions, which meant it can cause weird behavior such as only picking one card after leveling up twice because the cards get freed before the player is able to choose. So having a global variable, which serves as an enforcer that lets the player pick all their cards worked well [`places with global variable` L122, L129, L145](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd). The double hearts collection was also fixed by just making any duplicate hearts un-pickupable by disabling their collisions once one has been collected from a boss. 
+
+#### Testing and Evaluation 
+Although it was not guaranteed, repeated iterations of testing the conditions for where the bug was previously possible worked well. Ethan and I confirmed that the changes to the code helped mitigate the bugs in at least some sense.
+
+#### Your Contribution 
+Fixed double heart collection bug and one card picked despite multiple level ups bug. Ethan did the hearthalf script for when a boss drops the heart upon death, I just fixed the bugs resulting from that.
+
+#### Supporting Evidence
+[`Commit`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)
+
+
+
+
+
+
