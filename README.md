@@ -918,5 +918,33 @@ I wrote and changed `player.gd`, `title_screen.gd`, `pause_menu.gd`, and `tutori
 - [`title_screen.gd` L5-L45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd#L5-L45) - Typed helper functions (`completed_tutorial() -> bool`) and `@export_file` scene paths.
 - [`pause_menu.gd` L3-L31](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd#L3-L31) - Clean `@export_file` scene and `snake_case` naming.
 
+### Claim 4: Evaluation and Iteration - Developed
+
+**GitHub Username:** 2Luxuria
+
+**Relevant Game System(s):** Interactive tutorial (`tutorial.tscn` / `tutorial.gd`), Title Screen onboarding flow (`title_screen.gd`), and web pause input (`pause_menu.gd`, `project.godot`).
+
+#### Claim
+I am claiming Developed in Evaluation and Iteration for observing playtest and teammate feedback on the tutorial and web, identifying interaction issues, and revising the onboarding and controls in response.
+
+#### Technical Approach
+During our December 7th playtesting session and team testing on the itch.io web, several interaction issues stood out:
+1. **Tutorial End Button & Story Context:** Teammates noted that the button to finish the tutorial was too small (`Make tutorial end button bigger`), and players needed clearer context on the musician's story while learning the mechanics ([`tutorial.gd` L122-L150](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd#L122-L150)).
+2. **First Gameplay:** Replaying the tutorial every boot slowed down returning players, so I added `user://save_data.cfg` to skip straight to `main.tscn` after having already played ([`title_screen.gd` L19-L22](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd#L19-L22), [`L34-L45`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd#L34-L45)).
+3. **Web Fullscreen Conflict:** Itch.io, `Esc` exited browser fullscreen at the same time as pausing, so added `P` as a secondary `pause` keybind ([`project.godot` L80-L85](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/project.godot#L80-L85), [`pause_menu.gd` L15-L18](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd#L15-L18)).
+
+#### Development and Iteration
+In response to these observations, I increased `SkipButton` size and highlighted `"Enter Purgatory >>"` on `Step.COMPLETE` ([`tutorial.gd` L144-L150](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd#L144-L150)), made the Purgatory narrative across all 4 tutorial steps instead of a separate text, and added `P` to pause cleanly in fullscreen web mode.
+
+#### Testing and Evaluation
+I tested both a fresh save (`user://save_data.cfg` deleted) and returning runs to verify the tutorial progression, bigger completion button, and `P` pause behavior.
+
+#### Your Contribution
+I implemented the tutorial UI scaling, narrative text, `ConfigFile`, and `P` pause input.
+
+#### Supporting Evidence
+- [`PR #32: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32) - Final tutorial narrative, completion button updates, save, and `P` keybind.
+- [`tutorial.gd` L122-L161](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd#L122-L161) - Narrative step descriptions, highlighted `"Enter Purgatory >>"` button.
+- [`title_screen.gd` L19-L45](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd#L19-L45) - First time tutorial and `"Replay Tutorial"` toggle.
 
 ---
