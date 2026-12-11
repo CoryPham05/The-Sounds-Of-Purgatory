@@ -568,17 +568,17 @@ Other Minor Bugs that were eventually ***SQUASHED*** / Feedback for overall game
 * 
 
 A quick test of MB initially (accidentally set speed to 2400 instead of 240)
-<img width="360" height="224" alt="b7uvmp" src="https://github.com/user-attachments/assets/ade6ae9c-615f-4ff0-a776-a519cc3e13e3" />
+<img width="1223" height="688" alt="b7uvmp" src="https://github.com/user-attachments/assets/ade6ae9c-615f-4ff0-a776-a519cc3e13e3" />
 
 
 A funny way to defeat it (Just stand still)
-<img width="360" height="222" alt="b7uvsd" src="https://github.com/user-attachments/assets/7d720dea-3ee7-4b37-93ea-9b1aec842a8b" />
+<img width="1223" height="688" alt="b7uvsd" src="https://github.com/user-attachments/assets/7d720dea-3ee7-4b37-93ea-9b1aec842a8b" />
 
 
 #### Thanks to everyone who playtested and any of the team members who found fixes to the bugs (Jed MVP).
 
 ### Contributions outside of roles
-ALthough my main role was AI & behavior design, I also wanted to implement a dash mechanic to help the player get out of tight situations. The dash mechanic I had was to give the player a way to maneuver out of enemyt attacks and to reposition if they needed to (especially for the bosses I had in mind). I had set up the initial dash functionality, which included the movement behavior, the cooldown, and initially, a blue trail.
+Although my main role was AI & behavior design, I also wanted to implement a dash mechanic to help the player get out of tight situations. The dash mechanic I had was to give the player a way to maneuver out of enemyt attacks and to reposition if they needed to (especially for the bosses I had in mind). I had set up the initial dash functionality, which included the movement behavior, the cooldown, and initially, a blue trail.
 
 The dash mechanic was built further upon by Jed, eventually featuring the perfect/good/bad beat system and the duration of the dash was changed based on the beat system. The color trail also was changed to help convey to the player that it was "perfect" and for consistency reasons. 
 
@@ -589,8 +589,11 @@ Aiden had created a basic enemy that moved in a vector towards the player in com
 
 Cory added sprites to the enemies over several commits:
 Melee enemy sprite in [31d6461](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/31d6461f6f75dad8cec982995c4c6ea3f92e025e).
+
 Summoner, Minion, and Ranged enemy sprites and balancing of minions in [571833c](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/571833cddf762e7a97ea43ba4a13a04972f2d31d).
+
 Melee Boss sprite in [bf4e6e2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/bf4e6e2ea162eff3f471088a164b061c21ff3748).
+
 Ranged Boss sprite in [0dc0883](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/0dc0883cc178fff60351634c8284b5bbad58a2d8).
 
 Josh helped with conveying the urgency and clarity of bosses:
@@ -747,11 +750,10 @@ Another example was the [summoner "spawning" the player](https://github.com/Cory
 #### Results/Evaluations
 There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
 
-
-The result of debugging and playtesting is a game in the sense of enemy AI is where the enemy and boss systems work consistently and closer to the intended designs where it is a balance point between difficulty and understandability. 
+As long as you have people to play the game and see if it works, then you have a very basic playtest occuring. But the more people you have and more creative playtesters are, you will inevitable find bugs. Another difficult part of playtesting is finding the cutoff of where the game's difficult is actually hard, or it is a skill issue by the players. We've had mixed options on the game; some people think that it is too easy and needs more enemies and more enemy projectiles. Others say that the game is too hard, and the speed of the enemies need to be lowered, however, a lot of people that we've talked to say that the game is in a good state between starting easy and the bosses being more difficult (and more fun!) The result of debugging and playtesting is a game in the sense of enemy AI is where the enemy and boss systems work consistently and closer to the intended designs where it is a balance point between difficulty and understandability. 
 
 #### Your Contributions
-See `Supporting Evidence` below. I also got feedback from 
+See [`Supporting Evidence`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory#supporting-evidence-8) below. 
 
 
 #### Supporting Evidence
