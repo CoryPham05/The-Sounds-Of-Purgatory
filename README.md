@@ -49,6 +49,29 @@ If your project contains code that 1) your team did not write, and 2) does not f
 
 If you used tutorials or other intellectual guidance to create aspects of your project, include reference to that information as well.
 
+
+## Ethan W.
+
+#### Websites visited:
+([Godot Gettings Started Tutorials](https://docs.godotengine.org/en/stable/getting_started/introduction/index.html)) under class syllabus in github
+([Godot Engine Documentation](https://docs.godotengine.org/en/stable/index.html)) under class syllabus in github
+
+#### Tutorials watched: 
+([Make a Survivors-Like in Godot 4.5 (Full Course)](https://youtube.com/playlist?list=PLVzjdZVCXNTzgIWLj0kCoeJS-TsMwXrt3&si=m4dDJqkgo5uGLpw1)) by @GodotDevCheckpoint on Youtube
+* Just watched this to get an idea
+
+([Enemy AI Series 1: The State Machine](https://www.youtube.com/watch?v=RzUkBT7QwrU)) by @garbaj on Youtube
+* Told me how to use enums and create the states
+
+([How to Playtest Your Game the Right Way](https://www.youtube.com/watch?v=bk5tAZ-J1yg)) by @GameMakerEngine on Youtube
+* I knew generally how to playtest since I am a playtester for several other small games, but I wanted to see how others would gather information and relay that to the team. 
+
+
+#### Generative AI
+I had ChatGPT help me solve major bugs and point out potential problem spots and a lot of spelling mistakes (I often missed a letter and was crashing out over why things weren't working). Also had it explain some parts where I was confused on, and I can explain most of the code I've done now. I have manually typed and tested everything however and I claimed responsibility for anything that happend to break. 
+
+
+
 # Team Member Contributions
 
 This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
@@ -488,3 +511,258 @@ I designed the loop structure and the feedback rules. I designed the logic by my
 
 - [PR #11](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/11) / [`b26978b`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/b26978b8a243231fb011e63b12fffa139dac674e) - The level-up card loop.
 - [`card_deck.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd) - The reinforcing and balancing rules.
+
+---
+
+## Member: Ethan W. (Github: Etnwong, Email: etnwong@ucdavis.edu)
+
+Before going in, please refer to the ([abbreviations](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Abbreviations.png)) if you do encounter one of these. 
+
+### Main Role: AI & Behavior Designer
+My main role was being the AI & Behavior Designer, I was responsible for designing, implementing, and modifying the enemies and bosses of the game. Or to put it in simpler terms, making sure the antagonists are interactive and "intelligent" at deciding what action to take when it comes to an interaction with the player. 
+
+Work that I did:
+
+* Melee Enemy AI: Implementation of the melee enemy's movement, strafing, and lunging behavior. ([`72741e8`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/72741e8fb1cf49d7040161baf80ac251ff6bc3b1))
+* Ranged Enemy AI: Implementation of the ranged enemy's movement, preferred distance, and projectiles being fired synchronizing with the music. ([]())
+* Summoner Enemy AI: Implementation of the summoner enemy's movement, preferred distance, ability to spawn minions, and manage the number of minions
+* Melee Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `LUNGE_WINDUP`, `LUNGE`, `LUNGE_RECOVERY`, `SLAM_WINDUP`, `SLAM_RECOVERY`)
+* Ranged Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `TELEGRAPH`, `RAPID_FIRE`, `RECOVERY`)
+* Music Synchronization: Connecting the enemy attacks to the game's beat system so that certain actions done by the enemies occur on beat with the music.
+
+I also worked on organizing the enemy scripts by separating the shared functionality from enemy specific behavior. For example, the common enemy functionality was kept in `enemy.gd`, but individual enemy types handled their own AI in separate scripts. The reason for multiple different types of enemies came from group ideas, we wanted multiple types of enemies to behave differently from each other to create opportunities for the player to react differently to each threat. 
+
+### Sub Role: Gameplay Testing
+My subrole was being the primary gameplay tester. I tested the different enemy behaviors, boss encounters, music beat systems, and overall gameplay mechanics to *try* and identify problems and determine if that feature behaves as intended. However, one playtester is not ideal, , so I had several people test out my game and provide feedback using a google form (Found [here](https://forms.gle/2aF2RYcFVUPH4LUJ7)). Additionally, I provided feedback on how the game felt in different stages, offered ideas for balancing, and noted any bugs that I may have found . 
+
+Work that I did: 
+
+* Checking whether enemies moved and attacked properly
+* Verifying that ranged enemies spawned and fired their projectiles properly
+* Verifying that enemies dissappear after a boss is defeated
+* Testing whether summoner enemies spawn the minion enemy at the correct positions.
+* Testing the boss attack patterns and state transitions
+* Checking whether projectiles traveled in intended directions
+* Gathering and evaluating feedback from others on boss difficulty (Too easy or too hard to avoid)
+* Providing my own feedback and thoughts on what is going on
+* Testing wave progression and boss-death behavior (although the double heart bug slipped past me and was only discovered during the festival)
+* Keep track of a google form for providing feeback. The form can be found ([here](https://forms.gle/iFEC7zg27N3zNRGf8)).
+
+Other problems I often encountered was projectile issues (like spread calculations and sometimes just shooting the other way???) and boss states not correctly changing.  More specific bugs I encountered are listed below. 
+
+Some notable bugs I found: 
+* Player teleporting to a summoner enemy
+  - Fixed by Jed
+  - This was because the minion was being created in the center where the player was, and then teleporting to where the summoner wanted it to be. But accidentally brings the player since they have collision, making it appear that the player "teleported".
+  - Picture proof can be found ([here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png)) (Continuation of ([this image](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png)).
+* Only the ranged enemy not despawning
+  - Fixed by Jed
+  - This was because it wasn't in the enemies group...
+  - Picture proof can be found ([here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20R%20Not%20Despawning.png)).
+* Melee enemies and minion enemies "cling" to the player
+  - We decided to keep this bug in the game because it gave the illusion that the souls were trying to grab onto you
+  - It was funny
+
+Other Minor Bugs that were eventually ***SQUASHED*** / Feedback for overall game
+* Bugs discovered from testing the movements and attacks of melee boss. Proof can be found ([here](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png).
+* 
+
+A quick test of MB initially (accidentally set speed to 2400 instead of 240)
+<img width="360" height="224" alt="b7uvmp" src="https://github.com/user-attachments/assets/ade6ae9c-615f-4ff0-a776-a519cc3e13e3" />
+
+
+A funny way to defeat it (Just stand still)
+<img width="360" height="222" alt="b7uvsd" src="https://github.com/user-attachments/assets/7d720dea-3ee7-4b37-93ea-9b1aec842a8b" />
+
+
+#### Thanks to everyone who playtested and any of the team members who found fixes to the bugs (Jed MVP).
+
+### Contributions outside of roles
+ALthough my main role was AI & behavior design, I also wanted to implement a dash mechanic to help the player get out of tight situations. The dash mechanic I had was to give the player a way to maneuver out of enemyt attacks and to reposition if they needed to (especially for the bosses I had in mind). I had set up the initial dash functionality, which included the movement behavior, the cooldown, and initially, a blue trail.
+
+The dash mechanic was built further upon by Jed, eventually featuring the perfect/good/bad beat system and the duration of the dash was changed based on the beat system. The color trail also was changed to help convey to the player that it was "perfect" and for consistency reasons. 
+
+### Joint Contributions
+
+#### Enemies/Bosses
+Aiden had created a basic enemy that moved in a vector towards the player in commit ([1d35dcc](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1d35dcc322bd169ff09c5ad752b4cad1d354580c)). I used this as a starting point for all of the other enemy types.
+
+Cory added sprites to the enemies over several commits:
+Melee enemy sprite in ([31d6461](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/31d6461f6f75dad8cec982995c4c6ea3f92e025e)).
+Summoner, Minion, and Ranged enemy sprites and balancing of minions in ([571833c](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/571833cddf762e7a97ea43ba4a13a04972f2d31d)).
+Melee Boss sprite in ([bf4e6e2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/bf4e6e2ea162eff3f471088a164b061c21ff3748)).
+Ranged Boss sprite in ([0dc0883](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/0dc0883cc178fff60351634c8284b5bbad58a2d8)).
+
+Josh helped with conveying the urgency and clarity of bosses:
+([Boss Telegraphing](https://github.com/CoryPham05/The-Sounds-Of-Purgatory#boss-telegraphing))
+
+Sorry if I missed any of the teammates who did anything to the enemies/bosses. Let me know and I will credit you appropriately.
+
+---
+
+### Claim 1: Interaction Design - Mastered
+#### Implementation / Technical Approach
+I implemented several mechanics which are intended to make combat somewhat more understandable and responsive through enemy's movements, timing, visual feedback, and behavior. One of the most important parts of the game was the relationship between the enemies and the music. The M's lunge, R's shoot, and S's summon all synchronize with the beat system. 
+
+I also implemented the different states of the bosses and their attacks:
+* Melee Boss - Uses `APPROACH`, `STRAFE`, `LUNGE_WINDUP`, `LUNGE`, `LUNGE_RECOVERY`, `SLAM_WINDUP`, and `SLAM_RECOVERY`. Code can be found in ([`melee_boss.gd`_L71-124](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/aae9c41ef7c37f78835170adb5f974b9c6e76646/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss.gd#L71-L124))
+* Ranged Boss - Uses `APPROACH`, `STRAFE`, `TELEGRAPH`, `RAPID_FIRE`, and `RECOVERY`. Code can be found in ([`ranged_boss.gd`_L67-96](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/aae9c41ef7c37f78835170adb5f974b9c6e76646/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L67-L96))
+  - The `TELEGRAPH` can be split into fan attacks and radial attacks. Code can be found in ([`ranged_boss.gd`_L126-144](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/aae9c41ef7c37f78835170adb5f974b9c6e76646/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L126-L144))
+
+The RB's rapid fire attack was adjusted so that it ([continuously aims towards the player's current position](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/aae9c41ef7c37f78835170adb5f974b9c6e76646/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L147-L174)) instead of initially just firing in a line. I also added separate inspector values for the each of the RB's attacks for ([projectile speed and damage](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/aae9c41ef7c37f78835170adb5f974b9c6e76646/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L13-L17)), allowing for a change in projectile speed and lower damage for the rapid fire and an acceleration mechanic for the fan and radial attacks. 
+
+Other interaction and feedback features include:
+* Initial player ([dash mechanics](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/72741e8fb1cf49d7040161baf80ac251ff6bc3b1/the-sounds-of-purgatory/scripts/player.gd)) with a cooldown and dash trail.
+* Initial ([enemy attack feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/72741e8fb1cf49d7040161baf80ac251ff6bc3b1#diff-a318840b7cbe05388f804c336015d9855499515072b28b31020b971b0dcd4699R136-R146)) through sprite flashing. (When the enemy is about to dash, not when the enemy is hit. ([That](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/546a240265b0b24db184f58155457501be0a7d3c#diff-a318840b7cbe05388f804c336015d9855499515072b28b31020b971b0dcd4699R45)) is done by Cory)
+
+#### Reasoning/Iterations
+I made these decisions because I wanted to provide the player with an opportunity to move faster than the enemies in a certain way instead of their normal movement speed being faster.I walso wanted the player to be able to react to the environment and be aware of what they are doing or what is *going* to happen. The music synchronization gives the player a rhythm that they can learn, and once understood, allows for the player to predict enemy actions instead of guessing what is going to happen. The bosses also follow the music beat mechanic, and it is important that the bosses attacks/actions intentionally *look* difficult, but can be predicatable/learned because I don't want players to suddenly die or have no time to react appropriately (part of game balancing). 
+
+I wanted the bosses to be especially punishing for not utilizing the dash mechanics and following the music element, but several playtesters have verbally disagreed with the idea, initially discouraging me. However, I managed to bring some part of this idea in. I had initially made the ranged boss' rapid fire shoot in a straight line, but it was too easy to dodge because you could just... move a little bit over. But if the RB tracked where the player was, it would force the player to either move continuously, or be punished for minimizing the movement. This was changed so each projectile aims towards the player's current position. Additionally, each projectile was fairly slow, so it also ended up being really easy to dodge.
+
+#### Testing/Evaluations
+
+It was obvious that if each projectile did 10dmg and the player only had 100hp, the player would almost certainly die if they got hit in a rapid succession. So I nerfed the dmg from `10` to `2`, but the projectile speed felt like it should be faster if it dealt less damage, and that is what I also changed in commit ([40e5dba](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/40e5dba28fa1d4b34ddef498c090a2939e7e8ab6#diff-2ced3213ed89b667b8160c261af7e6ad990ddfc4d3ecb30df14fd958c0928c94R21-R22)). This was a change such that it wouldn't affect the projectile of R, but RB's rapid fire would be different. 
+
+After several more rounds of playtesting, one playtester told  me that the projectiles of RB could ([speed up](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/023b159a080fe9c4b95b4e63b3c7aeda9286732b)) because the player could just move back until they could safely weave between the projectiles. I liked the idea since it made retreating away from RB a bit more punishing and forced the player to find a good distance to go between the projectiles, but stay somewhat close to RB. 
+
+The decisions to change the bosses and their specifics in attacks help convey the challenge that the player has to face and hopefully be aware of the patterns that start to form during combat and make decisions appropriately. 
+
+#### Your Contribution 
+I added the support for enemies to be able to be tweaked slightly for a brand new enemy with the addition of `enemies.gd` after Aiden's initial iteration. Each of the bosses also made for a change in the normalized waves and gave the players something to look forwards to. It allowed for others to build on and provide more "juice" and feedback for the player, such as changes in sprites for attacking, warnings, and ultimately, the card upgrade system for leveling up after defeating enemies. 
+
+---
+
+### Claim 2: Versioning and Team Development - Mastered 
+#### Implementation / Technical Approach
+This is of course, a team project, so development involved working with fellow group members to have different features implemented. Discord was our primary form of communication where we did voice chats and text messages. Our secondary form of communication was in person after the lectures/discussions to go over what needs to be done or thoughts that were jarring to say the least. Implementing different features and small changes would easily get lost, so I  provided changelogs that had a description of what I had added/changed. As for team development, it was crucial to communicate anything including ideas, thoughts, and feedback. Check the supporting evidence below for proof.
+
+#### Reasoning/Development/Iteration (??? I am not sure what to put here)
+
+There were several instances where if communication was not effectively established, then groupmates would have been working on the same things (or have something override/conflict). This required being able to let the team know clearly what you were working on and checking if the merged projects from separate branches were ([safe to work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png)). 
+
+Since the features of the enemy and beat mechanics relied on each other, it was scary to merge branches onto main, and often required making sure that it was safe and you had a copy of the previous version just in case somthing went wrong. It was especially terrifying if you worked on main, and was crucial to let others know not to pull a version where something was broken. 
+
+#### Results/Evaluation
+Overall, the team did a good job with communication ~~~right?~~~ and making sure that integration went smoothly (for the most part), putting comments wherever needed and letting others know what features/functions they were working on. 
+
+#### Your Contributions
+Noting specific changelogs for whatever I did and communication between groupmates to make sure that we won't override the other or suggest waiting until someone finishes with something. 
+
+#### Supporting Evidence 
+<!-- God damn that's a lot of stuff... Hey why are you here??? -->
+([Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts.png))
+([Initial Thoughts Response](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response.png))
+([Initial Thoughts Response RESPONSE](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response%20Response.png))
+([Changelog #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%231.png))
+([Changelog #2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%232.png))
+([Changelog #3](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%233.png))
+([Changelog #4](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%234.png))
+([Add Juice!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/JUICE.png))
+([Jed Solves R Not Despawning](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20R%20Not%20Despawning.png))
+([Jed Solves More Bugs!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png))
+([Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png))
+([Heart Notification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Team%20Development.png))
+([Example of todo list](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Todo.png))
+([Wave Progression Idea Facilitation](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Wave%20Idea%20Facilitations.png))
+([Safe to Work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png))
+
+---
+
+### Claim 3: Code Standards and Review - Developed
+#### Implementation/Technical Approach
+I organized the enemy system such that the shared functionality could be handled by a parent class while inidivdual enemy types could implement their own behavior if/when needed.
+
+The main example of this is `enemy.gd`, which provided the shared functionalities like:
+* Health and Damage Handling
+* Enemy Death 
+* Damage Popups
+* Hit Flashing
+* Player references
+* Contact Damage
+* Physics Processing
+* Beat Signal Connections
+
+Do note that I am not saying I implemented all of these, I'm just noting that the `enemy.gd` has to handle this type of information to pass onto other types. Specific enemy scripts would extend this parent class, and then implement their own AI. 
+
+When looking at `enemy.gd` initially, it had the movements and attack in it. But knowing that there would later be more enemy types later prompted me to move M specific functions out into their own script so one script was not managing *ALL* of the enemies. Commit: ([baa2b5f](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/baa2b5f3ceb5d0a4ed3f0d2682919ab43fe267b6)). I also used separate scripts for MB and RB so that their attack state machines and projectile patterns would not be needed to be put in a massive enemy script and cause a headache for me.
+
+Other examples of code organization:
+* Making a folder in `scripts` named `Enemies` which includes the `Bosses` folder
+  - The enemy file contains base class `enemy.gd`, `melee_enemy.gd`, `ranged_enemy.gd`, `summoner_enemy.gd`, `minion_enemy.gd`, and `enemy_projectile.gd`
+* Making a folder in `scenes` named `enemies` which also includes the `bosses` folder
+
+
+#### Reasoning/Iterations(?)
+I organized the code initially because I wanted to avoid putting every enemy behavior into one script (that's really bad if you do). If all the enemy behavior was inside of enemy.gd, the script would become exponentially difficult to maintain because there would be multiple enemy types that a single script had to manage.
+
+Using inheritance allows the shared ([enemy functionality](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/enemy.gd)) to remain in one place, while individual enemy scripts handle their own specific behavior. For example, RB and MB both need health, damage handling, and death behaviors, but they have different attack logics. Separating them into their own scripts and clearly labeling them made it easy to modify one enemy type without unintentionally changing the other.
+
+The same idea could be applied to other scripts/scenes which could be important to find if a group member needed to change something. 
+
+
+#### Evaluation/Results
+The enemy system is divided into shared functionality, and specialized behaviors, which makes script-keeping (is that a word) easier to understand and also allows for individual enemy types to be modified without requireing every enemy to use the same AI. 
+
+
+#### Your Contributions
+Organizing files as needed and making sure that `enemy.gd` was working so other files can safely rely on it as a parent class. 
+
+#### Supporting Evidence
+([Dash Clarification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Dash%20Clarification.png))
+([Opportunity for more indications of the perfect/good/bad system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%233%20(Accidental%20Discovery).png))
+([Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png))
+
+---
+
+### Claim 4: Debugging and Testing - Developed
+#### Implementation/Technical Approach
+I came in to this project knowing that debugging and playtesting was going to be a close call towards the due date because we needed to polish everything to an acceptable standard. I also knew that debugging would be a huge block for me at least because I was still learning. Look above at `Sub Role: Gameplay Testing` for more specifics
+
+All throughout development, I encountered and investigated problems including enemy AI jank, projectile behaviors not acting as intended, balancing of boss attacks, and scene intergrations. 
+
+Some examples include:
+* Summoner "spawning" player.
+  - The player would teleport where a summoner tried to spawn minions
+* Projectiles not behaving as intended
+  - Had projectile scenes not matching the expected PackedScene type
+  - Had projectiles going the wrong direction at some point
+* Game Bypass
+  - Professor McCoy found a major bug in our game.
+  - I had quickly implemented a heart collection mechanic to provide an ending to our game, however for some reason, leveling up twice after defeating a boss would reward the player with "both" parts of the heart instead of only half of it. This allowed them to end the game prematurely.
+    - I believe Cory fixed this in ([8aa3bed](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)). 
+* Bosses
+  - RB at some point in my development would stay stuck in it's `APPROACH` stage
+  - Had to balance the speed and attacks of the bosses
+  - Had to figure out RB's projectile angle spread. Too small and the projectiles were basically unavoidable, too big, and the player could consider the threat negligible.
+* Unfamiliarity
+  - Having never coded in Godot before required me to learn how to code in gdscript.
+  - Still trying to get used to github. This is the first quarter where I've had to consistently use it.
+
+#### Testing/Reasonings
+When playtesting, I wanted to try and understand the problem instead of going in blind. For example, testing the movement speed of MB gave me an understanding that it had to be faster than the player, otherwise they could just keep moving away. Changing the speed to be faster than the player allowed for the boss to keep up initially. Later, this was changed to be faster the further way the boss was from the player by Cory in ([8aa3bed](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)). 
+
+Another example was the ([summoner "spawning" the player](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png). This was a bug that took a long time for me to fix, and I only understood after Jed found out and explained it to me. 
+
+#### Results/Evaluations
+There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
+
+
+The result of debugging and playtesting is a game in the sense of enemy AI is where the enemy and boss systems work consistently and closer to the intended designs where it is a balance point between difficulty and understandability. 
+
+#### Your Contributions
+See `Supporting Evidence` below. I also got feedback from 
+
+
+#### Supporting Evidence
+([Feedback for Josh #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%231.png))
+([Feedback for Josh #2 / Discovery of possible Player Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%232.png))
+([Roommate Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Roommate%20as%20Playtester.png))
+([Bugs that I eventually got through](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png))
+([Google Form Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Initial%20Thoughts.png))
+([Google Form Replayability Rating](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20replayability.png))
+([Google Form Bugs Found](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Bugs%20Found.png))
+([Google Form Potential Balancing Changes](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Balancing%20Changes.png))
+([Google Form Potential Additions to the Game](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Potential%20Additions.png))
+
+---
