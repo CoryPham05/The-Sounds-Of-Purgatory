@@ -768,3 +768,31 @@ See [`Supporting Evidence`](https://github.com/CoryPham05/The-Sounds-Of-Purgator
 * [Google Form Potential Additions to the Game](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Potential%20Additions.png)
 
 ---
+
+## Member: Aiden Xie (GitHub: [2Luxuria / 2luxuria86], Email: jxie@ucdavis.edu)
+
+### Main Role: Movement & Physics
+
+As the team's Movement and Physics programmer, I implemented the foundational basic player movements, collision boundaries, and dash physics in `player.gd` and `tutorial.gd`. My goal was to make sure the character felt responsive during the bullet-hell / bullet heaven combat while combining the movement mechanics with the game's beat matching system.
+
+#### Core Movement & Collision 
+
+I implemented the character controller on Godot's `CharacterBody2D` using directional input vectors (`move_left`, `move_right`, `move_up`, `move_down`) originally multiplied by `PlayerStats.player_speed` (`scripts/player.gd`). Using `move_and_slide()` alongside physics layers (`Player` on Layer 1, `Enemies` on Layer 2, `PlayerProjectiles` on Layer 3) made sure of smooth sliding against obstacles and enemy hitboxes without being caught, however it got changed to another mechanic that made more sense.
+
+### Sub-Role: Player Onboarding & Tutorial Design
+
+As outlined in our initial plan, bullet-hell / heaven survival games with rhythm and deck building mechanics can overwhelm new players if it is their first time experiencing wave style combat. I designed and built an interactive narrative tutorial (`scenes/ui/tutorial.tscn`, `scripts/ui/tutorial.gd`) and title screen flow (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`) to onboard players cleanly.
+
+#### Narrative 4 Step Tutorial Onboarding
+
+Rather than presenting a wall of text to teach the player, I structured the tutorial as a progressive, interactive prologue connected with the *The Sounds of Purgatory*'s story (the fallen musician awakening in Purgatory and bargaining with an unknown entity for rebirth):
+1. **Prologue — Awakening in Purgatory (Movement):** Requires the player to move `500 px` with `WASD` to learn movement controls.
+2. **I. Tune your Instrument (On-Beat Shooting):** Requires making `5` on-beat shots (`PERFECT` or `GOOD`), teaching the on beat and one shot mechanics.
+3. **II. Dash with Tempo (Rhythm Dash):** Requires making `3` on-beat dashes with `WASD + Space`, demonstrating longer dashes and cooldown refunds on `PERFECT` timing.
+4. **III. Banish the Lost Soul (Combat Test):** Spawns a `MeleeEnemy` instance (`collision_damage` and `lunge_speed` zeroed to avoid tutorial death) so the player can practice aiming and defeating an enemy on the beat before entering `main.tscn`.
+
+#### First Time Tutorial & Skip Feature
+
+To give the player more control, I implemented state tracking using Godot's `ConfigFile` (`user://save_data.cfg`). Clicking **Play** on the Title Screen automatically launches the narrative tutorial on a player's first session. Once the player finishes Step 4 or clicks **Skip Tutorial >>**, `tutorial_done = true` is saved to disk and IndexedDB web, making subsequent **Play** clicks directly into `main.tscn` while changing the Title Screen's secondary button to **Replay Tutorial**.
+
+---
