@@ -2,9 +2,8 @@
 
 ## Summary
 
-You are a fallen musician who just died from a sudden accident. Your soul is stuck in purgatory consumed with regret due to not being able to fulfill your own potential and is now awaiting judgment. An unknown entity offers you a chance to guarantee a ticket into eternal paradise (or rebirth) through a gauntlet of wave surviving trials. 
-
-Dodge the unfortunate souls who wish to keep you here, choose your upgrades and cards wisely to strategically improve your deck and find fragments of your heart. Successfully reconstructing your heart will grant you another chance to become a successful musician in life; fail and your soul is trapped in a state of agony and despair (how some people describe hell with your wills and souls being trapped).
+TSoP Slide Deck (Fall 2026)
+<img width="1223" height="688" alt="Screenshot 2026-12-07 142206" src="https://github.com/user-attachments/assets/0db9a2a4-ae01-4ba4-a684-94c3677db249" />
 
 
 ## Project Resources
