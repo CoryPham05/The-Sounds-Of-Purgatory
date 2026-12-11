@@ -605,6 +605,13 @@ Sorry if I missed any of the teammates who did anything to the enemies/bosses. L
 ---
 
 ### Claim 1: Interaction Design - Mastered
+
+**GitHub Username: Etnwong**   
+**Relevant Game System(s): Enemy & Boss movements/logic, Dash Mechanics, Playtest** 
+
+#### Claim 
+I am claiming Mastered in Interaction Design for the interactions between the enemies and bosses. The variations in enemy types allowed for the player to change their interactions between the different enemy types they encountered which includes how they move, the element of suprise, and cards they wanted to choose to balance their playstyle. 
+
 #### Implementation / Technical Approach
 I implemented several mechanics which are intended to make combat somewhat more understandable and responsive through enemy's movements, timing, visual feedback, and behavior. One of the most important parts of the game was the relationship between the enemies and the music. The M's lunge, R's shoot, and S's summon all synchronize with the beat system. 
 
@@ -638,6 +645,13 @@ I added the support for enemies to be able to be tweaked slightly for a brand ne
 ---
 
 ### Claim 2: Versioning and Team Development - Mastered 
+
+**GitHub Username: Etnwong**   
+**Relevant Game System(s): Team Communication, Versioning/Changelogs ** 
+
+#### Claim 
+I am claiming Mastery in Versioning and Team Development for clearly conveying information to the team. Providing clear `Changelogs` allowed for versioning and tracking between what I have done. Additionally, I had gotten help from the others on the team to either debug, or test my PR. 
+
 #### Implementation / Technical Approach
 This is of course, a team project, so development involved working with fellow group members to have different features implemented. Discord was our primary form of communication where we did voice chats and text messages. Our secondary form of communication was in person after the lectures/discussions to go over what needs to be done or thoughts that were jarring to say the least. Implementing different features and small changes would easily get lost, so I  provided changelogs that had a description of what I had added/changed. As for team development, it was crucial to communicate anything including ideas, thoughts, and feedback. Check the supporting evidence below for proof.
 
@@ -674,6 +688,13 @@ Noting specific changelogs for whatever I did and communication between groupmat
 ---
 
 ### Claim 3: Code Standards and Review - Developed
+
+**GitHub Username: Etnwong**   
+**Relevant Game System(s): Organization, Copying of Basic Functionalites** 
+
+#### Claim 
+I am claiming Developed for Code Standards and Review for organizing some of the codes into files so it was easier to find which scripts corresponded to which mechanic/element of the game. I kept the scripts under scripts folders and scenes in the scenes folders, with each folder having sub-folders named enemies/Enemies and sub-sub-folders named bosses/Bosses making it easy to track where the mechanics of the AI were. 
+
 #### Implementation/Technical Approach
 I organized the enemy system such that the shared functionality could be handled by a parent class while inidivdual enemy types could implement their own behavior if/when needed.
 
@@ -720,6 +741,13 @@ Organizing files as needed and making sure that `enemy.gd` was working so other 
 ---
 
 ### Claim 4: Debugging and Testing - Developed
+
+**GitHub Username: Etnwong**   
+**Relevant Game System(s): Debugging, Playtesting, Feedbacks from Others, Balances on Enemies/Bosses/Player** 
+
+#### Claim 
+I am claiming Developed for Debugging and Testing for finding bugs and changes that needed to be made to enemy logic. Playtesters were able to provide feedback on the game state in a google form that I shared whenever I asked people to playtest the game. I used that feedback to make tweaks to the difficulty of the game as a whole. 
+
 #### Implementation/Technical Approach
 I came in to this project knowing that debugging and playtesting was going to be a close call towards the due date because we needed to polish everything to an acceptable standard. I also knew that debugging would be a huge block for me at least because I was still learning. Look above at `Sub Role: Gameplay Testing` for more specifics
 
