@@ -206,7 +206,7 @@ In order to keep the `main` branch clean, I used one branch per feature, named f
 
 #### Development and Iteration
 
-Throughout the course of the project, this strategy of using feature branches and rebasing before merging was effective, but it wasn't perfect. There were times where my pull requests would have a design conflict with other work. In such cases, I would open the pull request and send the changelog in our team Discord. Then, I would wait for a teammate to try it before merging. For example, my [`Beat-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/10) branch reworked shooting to one shot per beat, which affected other teammates' upgrade work. So, I sent a changelog to the group chat and asked for feedback: [Beat-VFX changelog](joshua_evidence/claim1_0.png). Ethan tested it and gave feedback on timing windows, difficulty, and readability: [PR feedback and confirmation](joshua_evidence/claim1_1.png). With the team aware of the change, I merged the pull request ([`f0f8cef`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f0f8ceff50c73900f5958a10e2003e6b686a027f)), and later replaced the fire-rate upgrades with multishot ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). Before merging, I also had to resolve a code conflict by merging `main` into the branch ([`1192388`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/119238806a701b10b12c8ccabf9d93f96f26ba88)).
+Throughout the course of the project, this strategy of using feature branches and rebasing before merging was effective, but it wasn't perfect. There were times where my pull requests would have a design conflict with other work. In such cases, I would open the pull request and send the changelog in our team Discord. Then, I would wait for a teammate to try it before merging. For example, my [`Beat-VFX`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/10) branch reworked shooting to one shot per beat, which affected other teammates' upgrade work. So, I sent a changelog to the group chat and asked for feedback: [Beat-VFX changelog](Comptency_Claims_Picture_Evidence/joshua_evidence/claim1_0.png). Ethan tested it and gave feedback on timing windows, difficulty, and readability: [PR feedback and confirmation](Comptency_Claims_Picture_Evidence/joshua_evidence/claim1_1.png). With the team aware of the change, I merged the pull request ([`f0f8cef`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f0f8ceff50c73900f5958a10e2003e6b686a027f)), and later replaced the fire-rate upgrades with multishot ([`fe0c3de`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fe0c3de2a52a8d110a1620470eefe39f7d2f15e0)). Before merging, I also had to resolve a code conflict by merging `main` into the branch ([`1192388`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/119238806a701b10b12c8ccabf9d93f96f26ba88)).
 
 #### Testing and Evaluation
 
@@ -526,7 +526,7 @@ Work that I did:
 
 * Melee Enemy AI: Implementation of the melee enemy's movement, strafing, and lunging behavior. ([`72741e8`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/72741e8fb1cf49d7040161baf80ac251ff6bc3b1))
 * Ranged Enemy AI: Implementation of the ranged enemy's movement, preferred distance, and projectiles being fired [synchronizing with the music](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/ranged_enemy.gd#L46-L66). 
-* Summoner Enemy AI: Implementation of the summoner enemy's states (`APPROACH`, `PREPARE_SUMMON`, `SUMMON`, `RECOVER`) and movement, preferred distance, ability to spawn minions, and manage the number of minions. (Example of the enemy's state logic[summoner.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/summoner_enemy.gd#L56-L80))
+* Summoner Enemy AI: Implementation of the summoner enemy's states (`APPROACH`, `PREPARE_SUMMON`, `SUMMON`, `RECOVER`) and movement, preferred distance, ability to spawn minions, and manage the number of minions. (Example of the enemy's state logic [summoner.gd](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/summoner_enemy.gd#L56-L80))
 * Melee Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `LUNGE_WINDUP`, `LUNGE`, `LUNGE_RECOVERY`, `SLAM_WINDUP`, `SLAM_RECOVERY`). ([melee_boss.gd_L71-124](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss.gd#L71-L124) and [melee_boss_hazard](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss_hazard.gd))
 * Ranged Boss AI: Design and implemented the boss' attack states (`APPROACH`, `STRAFE`, `TELEGRAPH`, `RAPID_FIRE`, `RECOVERY`). ([ranged_boss.gd_L67-96](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/ranged_boss.gd#L67-L96))
 * Music Synchronization: Connecting the enemy attacks to the game's beat system so that certain actions done by the enemies occur on beat with the music. (An example is MB's [ground slam](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/ad73c78870faa8b824b1b0aca1a7d3d6d15aa9aa/the-sounds-of-purgatory/scripts/Enemies/Bosses/melee_boss_hazard.gd#L26-L33))
@@ -640,22 +640,22 @@ I wanted the bosses to be especially punishing for not utilizing the dash mechan
 
 It was obvious that if each projectile did 10dmg and the player only had 100hp, the player would almost certainly die if they got hit in a rapid succession. So I nerfed the dmg from `10` to `2`, but the projectile speed felt like it should be faster if it dealt less damage, and that is what I also changed in commit [40e5dba](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/40e5dba28fa1d4b34ddef498c090a2939e7e8ab6#diff-2ced3213ed89b667b8160c261af7e6ad990ddfc4d3ecb30df14fd958c0928c94R21-R22). This was a change such that it wouldn't affect the projectile of R, but RB's rapid fire would be different. 
 
-After several more rounds of playtesting, one playtester told  me that the projectiles of RB could [speed up](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/023b159a080fe9c4b95b4e63b3c7aeda9286732b) because the player could just move back until they could safely weave between the projectiles. I liked the idea since it made retreating away from RB a bit more punishing and forced the player to find a good distance to go between the projectiles, but stay somewhat close to RB. 
+After several more rounds of playtesting, one playtester told  me that the projectiles of RB could [speed up](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/023b159a080fe9c4b95b4e63b3c7aeda9286732b) because the player could just move back until they could safely weave between the projectiles (or just keep moving away). I liked the idea since it made running away from RB a bit more punishing and forced the player to find a good distance to go between the projectiles, but stay somewhat close to RB so they won't be punished for the projectile's speed acceleration. 
 
 The decisions to change the bosses and their specifics in attacks help convey the challenge that the player has to face and hopefully be aware of the patterns that start to form during combat and make decisions appropriately. 
 
 #### Your Contribution 
-I added the support for enemies to be able to be tweaked slightly for a brand new enemy with the addition of `enemies.gd` after Aiden's initial iteration. Each of the bosses also made for a change in the normalized waves and gave the players something to look forwards to. It allowed for others to build on and provide more "juice" and feedback for the player, such as changes in sprites for attacking, warnings, and ultimately, the card upgrade system for leveling up after defeating enemies. 
+I added the support for enemies to be able to be tweaked slightly for a brand new enemy with the addition of [`enemies.gd`](the-sounds-of-purgatory/scripts/enemy.gd) after Aiden's [initial iteration](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/1d35dcc322bd169ff09c5ad752b4cad1d354580c#diff-a318840b7cbe05388f804c336015d9855499515072b28b31020b971b0dcd4699R1-R39). Each of the bosses also made for a change in the normalized waves and gave the players something to look forwards to. It allowed for others to build on and provide more "juice" and feedback for the player, such as changes in sprites for attacking, warnings, and ultimately, the card upgrade system for leveling up after defeating enemies. 
 
 ---
 
 ### Claim 2: Versioning and Team Development - Mastered 
 
 **GitHub Username: Etnwong**   
-**Relevant Game System(s): Team Communication, Versioning/Changelogs ** 
+**Relevant Game System(s): Team Communication, Versioning/Changelogs** 
 
 #### Claim 
-I am claiming Mastery in Versioning and Team Development for clearly conveying information to the team. Providing clear `Changelogs` allowed for versioning and tracking between what I have done. Additionally, I had gotten help from the others on the team to either debug, or test my PR. 
+I am claiming Mastery in Versioning and Team Development for clearly conveying information to the team. Providing clear `Changelogs` (See Changlogs in [ethan_evidence](Comptency_Claims_Picture_Evidence/ethan_evidence) or below in [`Supporting Evidence`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory#supporting-evidence-6)) allowed for versioning and tracking between what I have done. Additionally, I had gotten help from the others on the team to either debug, or test my PR. 
 
 #### Implementation / Technical Approach
 This is of course, a team project, so development involved working with fellow group members to have different features implemented. Discord was our primary form of communication where we did voice chats and text messages. Our secondary form of communication was in person after the lectures/discussions to go over what needs to be done or thoughts that were jarring to say the least. Implementing different features and small changes would easily get lost, so I  provided changelogs that had a description of what I had added/changed. As for team development, it was crucial to communicate anything including ideas, thoughts, and feedback. Check the supporting evidence below for proof.
@@ -674,21 +674,21 @@ Noting specific changelogs for whatever I did and communication between groupmat
 
 #### Supporting Evidence 
 <!-- God damn that's a lot of stuff... Hey why are you here??? -->
-* [Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts.png)
-* [Initial Thoughts Response](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response.png)
-* [Initial Thoughts Response RESPONSE](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response%20Response.png)
+* [Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts.png) - How I felt about the game state and making a call for starting.
+* [Initial Thoughts Response](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response.png) - Response gotten about the state and ramp up by Cory. 
+* [Initial Thoughts Response RESPONSE](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response%20Response.png) - My response to the above. 
 * [Changelog #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%231.png)
 * [Changelog #2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%232.png)
 * [Changelog #3](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%233.png)
-* [Changelog #4](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%234.png)
-* [Add Juice!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/JUICE.png)
+* [Changelog #4](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%234.png) 
+* [Add Juice!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/JUICE.png) - A simple feedback about making the stimulation more prevalent. 
 * [Jed Solves R Not Despawning](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20R%20Not%20Despawning.png)
-* [Jed Solves More Bugs!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png)
-* [Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
-* [Heart Notification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Team%20Development.png)
+* [Jed Solves More Bugs!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png) - Jed solves the summoner/player bug and catching me forgetting to put the hazard scene in the inspector.
+* [Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png) - Quick text about how I organized some folders if anybody needed to reference it. 
+* [Heart Notification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Team%20Development.png) - Quick text about how I implemented the heart collection mechanic since it was a way to end the game. 
 * [Example of todo list](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Todo.png)
-* [Wave Progression Idea Facilitation](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Wave%20Idea%20Facilitations.png)
-* [Safe to Work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png)
+* [Wave Progression Idea Facilitation](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Wave%20Idea%20Facilitations.png) - A conversation clearing up how the wave progression is going to work. 
+* [Safe to Work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png) - Confirmation that the branch is safe to work on after I accidentally put the entire folder in some other folder causing duplicates. 
 
 ---
 
@@ -739,8 +739,8 @@ The enemy system is divided into shared functionality, and specialized behaviors
 Organizing files as needed and making sure that `enemy.gd` was working so other files can safely rely on it as a parent class. 
 
 #### Supporting Evidence
-* [Dash Clarification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Dash%20Clarification.png)
-* [Opportunity for more indications of the perfect/good/bad system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%233%20(Accidental%20Discovery).png)
+* [Dash Clarification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Dash%20Clarification.png) - Me understanding how the dash works after it was revamped. 
+* [Opportunity for more indications of the perfect/good/bad system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%233%20(Accidental%20Discovery).png) - Me accidentally providing feedback about being unable to tell when you got a perfect, which leads to the projectiles changing colors in later iterations.
 * [Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
 
 ---
@@ -791,10 +791,10 @@ See [`Supporting Evidence`](https://github.com/CoryPham05/The-Sounds-Of-Purgator
 
 
 #### Supporting Evidence
-* [Feedback for Josh #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%231.png)
+* [Feedback for Josh #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%231.png) - My feedback after trying Josh's [commit 0d11290](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/0d11290e5db931be7ab72ba34d3e521f492dbcf1)
 * [Feedback for Josh #2 / Discovery of possible Player Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%232.png)
-* [Roommate Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Roommate%20as%20Playtester.png)
-* [Bugs that I eventually got through](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png)
+* [Roommate Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Roommate%20as%20Playtester.png) - Feedback I got from my roommate in an earlier iteration of the game state which led to a version where there was a delay after the cards shows up.
+* [Bugs that I eventually got through](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png) - List of bugs that I knew I had to go through and get help from others. 
 * [Google Form Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Initial%20Thoughts.png)
 * [Google Form Replayability Rating](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20replayability.png)
 * [Google Form Bugs Found](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Bugs%20Found.png)
