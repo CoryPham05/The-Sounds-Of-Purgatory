@@ -1199,7 +1199,8 @@ Fixed double heart collection bug and one card picked despite multiple level ups
 
 #### Supporting Evidence
 [`Commit`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)
-
+[`Initial Response`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/cory_evidence/SupportingEvidence3.png)
+[`Feedback`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/cory_evidence/SupportingEvidence2.png)
 
 
 
