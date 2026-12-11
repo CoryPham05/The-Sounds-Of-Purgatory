@@ -839,6 +839,39 @@ I created feature commits, branches, and pull requests for player movement/dash,
 - [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd)
 - [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd)
 
+### Claim 2: Debugging and Testing - Mastered 
+
+**GitHub Username:** 2Luxuria
+
+**Relevant Game System(s):** Player movement/dash state machine (`player.gd`), tutorial combat/timing synchronization (`tutorial.gd`), and web build pause/fullscreen input handling (`pause_menu.gd`). 
+
+#### Claim 
+I am claiming Mastered in Debugging and Testing for figuring out state transition, and web input bugs across our player controller, tutorial scene, and itch.io web, using state checks, and test scenarios to double check fixes. 
+
+#### Technical Approach 
+When debugging physics and UI in Godot, I focused on state transitions by itself and found edge cases: 
+
+1. **Tutorial System Desynchronization:** At the start of coding the tutorial, I used an independent BPM timer and angle based hit checks, which was out of sync with FMOD's time and ignored `PlayerStats` timing windows. Rather than tuning the numbers, I changed `tutorial.gd` to sync to `Conductor.start_music()`, `player.shot_fired`, and `player.dashed`, and tested with a new `user://save_data.cfg` state to check for progress across the 4 steps of the tutorial. 
+2. **Web Fullscreen & Pause:** On the itch.io, pressing `Esc` exited the browser fullscreen while also toggling pause. I recreated the behavior in the website, and verified that the input created issues. I then added `P` as a second pause binding
+3. There were also many occasions where there were singular letter errors between the nodes and code, causing functions to not work properly which I learned to fix
+
+#### Development and Iteration 
+**Enemy testing in tutorial:** Spawning a `MeleeEnemy` in Step 4 initially allowed the enemy to lunge and damage the player while they were reading instructions. By changing `collision_damage = 0.0`, `lunge_speed = 0.0`, and `speed = 45.0` on the tutorial instance, players can safely test and learn the combat without having to worry about dying in the tutorial. 
+
+#### Testing and Evaluation 
+I verified each fix with test cases before merging:
+- **Reset Test:** Deleted `user://save_data.cfg` in Godot's user data folder, confirmed `Play` launched `tutorial.tscn` on first launch, tested both full completion and `Skip Tutorial >>`, and confirmed subsequent `Play` clicks passed the tutorial straight into `main.tscn`. 
+- **Dash Timing Matrix:** Tested `PERFECT`, `GOOD`, and `MISS` dashes to confirm `PERFECT` refunded cooldown (`0.01s`) while `GOOD` and `MISS` enforced `dash_cooldown * PlayerStats.dash_cooldown_mult` with distinct trail colors and durations. 
+- **Web:** Tested pause with `P` and confirmed the test paused without exiting fullscreen
+
+#### Your Contribution 
+I wrote the basic player physics/dash logic, tutorial tests, and pause menu input handling. 
+
+#### Supporting Evidence 
+- [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd) - Synced 4 step onboarding test connected to `Conductor`, `Player` signals, and safe `MeleeEnemy`.
+- [`pause_menu.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd) & [`project.godot`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/project.godot) - `P` key binding
+
+
 ### Claim 3: Code Standards and Review - Developed 
 
 **GitHub Username:** 2Luxuria
