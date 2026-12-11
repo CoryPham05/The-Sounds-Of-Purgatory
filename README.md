@@ -340,7 +340,7 @@ For each selection, the generator:
 
 Each card is a CardData resource with rarity, weight, min level, stack limit, tags, and stat bonuses ([`card_data.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_data.gd)). 
 
-Every card file in resources/cards/ s the pool automatically ([L42–51](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L42-L51)), so adding a card needs no code. Setting run_seed on the Main node replays the same exact card draws for testing and debugging ([`main.gd` L35](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L35)).
+Every card file in resources/cards/ joins the pool automatically ([L42–51](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/card_deck.gd#L42-L51)), so adding a card needs no code. Setting run_seed on the Main node replays the same exact card draws for testing and debugging ([`main.gd` L35](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/1cdd74b134e3e5f276360d912347788ed50e8d18/the-sounds-of-purgatory/scripts/main.gd#L35)).
 
 I also designed 12 of the upgrade cards: Heavy Notes, Light Feet, Projection, Quick Recovery, Thick Skin, Second Wind, Soft Miss, Encore, Overture, Staccato, Fortissimo and Maestro ([`f13c6ac`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/f13c6ac3f11adcf4f146ba3920836257f7becdec)).
 
