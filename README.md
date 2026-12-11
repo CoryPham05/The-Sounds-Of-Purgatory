@@ -773,19 +773,19 @@ See [`Supporting Evidence`](https://github.com/CoryPham05/The-Sounds-Of-Purgator
 
 ### Main Role: Movement & Physics
 
-As the team's Movement and Physics programmer, I implemented the foundational basic player movements, collision boundaries, and dash physics in `player.gd` and `tutorial.gd`. My goal was to make sure the character felt responsive during the bullet-hell / bullet heaven combat while combining the movement mechanics with the game's beat matching system.
+As the team's Movement and Physics programmer, I implemented the foundational basic player movements, collision boundaries, and dash physics in `player.gd` and `tutorial.gd` ([PR #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/1)). My goal was to make sure the character felt responsive during the bullet-hell / bullet heaven combat while combining the movement mechanics with the game's beat matching system.
 
 #### Core Movement & Collision 
 
-I implemented the character controller on Godot's `CharacterBody2D` using directional input vectors (`move_left`, `move_right`, `move_up`, `move_down`) originally multiplied by `PlayerStats.player_speed` (`scripts/player.gd`). Using `move_and_slide()` alongside physics layers (`Player` on Layer 1, `Enemies` on Layer 2, `PlayerProjectiles` on Layer 3) made sure of smooth sliding against obstacles and enemy hitboxes without being caught, however it got changed to another mechanic that made more sense later on. These changes still served as a baseline.
+I implemented the character controller on Godot's `CharacterBody2D` using directional input vectors (`move_left`, `move_right`, `move_up`, `move_down`) originally multiplied by `PlayerStats.player_speed` (`scripts/player.gd`, [PR #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/1)). Using `move_and_slide()` alongside physics layers (`Player` on Layer 1, `Enemies` on Layer 2, `PlayerProjectiles` on Layer 3) made sure of smooth sliding against obstacles and enemy hitboxes without being caught, however it got changed to another mechanic that made more sense later on. These changes still served as a good baseline and start.
 
 ### Sub-Role: Player Onboarding & Tutorial Design
 
-As outlined in our initial plan, bullet-hell / heaven survival games with rhythm and deck building mechanics can overwhelm new players if it is their first time experiencing wave style combat. I designed and built an interactive narrative tutorial (`scenes/ui/tutorial.tscn`, `scripts/ui/tutorial.gd`) and title screen flow (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`) to onboard players cleanly.
+As outlined in our initial plan, bullet-hell / heaven survival games with rhythm and deck building mechanics can overwhelm new players if it is their first time experiencing wave style combat. I designed and built an interactive narrative tutorial (`scenes/ui/tutorial.tscn`, `scripts/ui/tutorial.gd`, [PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)) and title screen flow (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`, [PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13)) to onboard players cleanly.
 
 #### Narrative 4 Step Tutorial Onboarding
 
-Rather than presenting a wall of text to teach the player, I structured the tutorial as a progressive, interactive prologue connected with the *The Sounds of Purgatory*'s story (the fallen musician awakening in Purgatory and surviving waves for rebirth):
+Rather than presenting a wall of text to teach the player, I structured the tutorial as a progressive, interactive prologue connected with the *The Sounds of Purgatory*'s story (the fallen musician awakening in Purgatory and surviving waves for rebirth, [PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)):
 1. **Prologue: Awakening in Purgatory (Movement):** Requires the player to move `500 px` with `WASD` to learn movement controls.
 2. **I. Tune your Instrument (On-Beat Shooting):** Requires making `5` on-beat shots (`PERFECT` or `GOOD`), teaching the on beat and one shot mechanics.
 3. **II. Dash with Tempo (Rhythm Dash):** Requires making `3` on-beat dashes with `WASD + Space`, demonstrating longer dashes and cooldown refunds on `PERFECT` timing.
@@ -793,20 +793,20 @@ Rather than presenting a wall of text to teach the player, I structured the tuto
 
 #### First Time Tutorial & Skip Feature
 
-To give the player more control, I implemented state tracking using Godot's `ConfigFile` (`user://save_data.cfg`). Clicking **Play** on the Title Screen automatically launches the narrative tutorial on a player's first session. Once the player finishes Step 4 or clicks **Skip Tutorial >>**, `tutorial_done = true` is saved to disk and IndexedDB web, making subsequent **Play** clicks directly into `main.tscn` while changing the Title Screen's secondary button to **Replay Tutorial**.
+To give the player more control, I implemented state tracking using Godot's `ConfigFile` (`user://save_data.cfg`, [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)). Clicking **Play** on the Title Screen automatically launches the narrative tutorial on a player's first session. Once the player finishes Step 4 or clicks **Skip Tutorial >>**, `tutorial_done = true` is saved to disk and IndexedDB web, making subsequent **Play** clicks directly into `main.tscn` while changing the Title Screen's secondary button to **Replay Tutorial**.
 
 ### Contributions outside of roles.
 
 #### Title Screen Procedural Backdrop & Pause Menu
 
-* **Procedural Title Screen:** Replaced the black title screen background (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`) with a `SubViewportContainer` displaying Joshua's custom procedural environment  (`environment_material.tres`), smoothly panning across the map behind a dark overlay so the title remains readable while seeing Purgatory's atmosphere.
-* **Pause Menu & Web Fullscreen:** Implemented the pause overlay (`scripts/ui/pause_menu.gd`) on a `CanvasLayer` with `PROCESS_MODE_ALWAYS` so players can pause midwave. After observing that pressing `Esc` on itch.io webs also caused browsers to exit fullscreen, I added additional keybind `P` as a secondary `pause` input in `project.godot`.
+- **Procedural Title Screen:** Replaced the black title screen background (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`, [PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13)) with a `SubViewportContainer` displaying Joshua's custom procedural environment  (`environment_material.tres`), smoothly panning across the map behind a dark overlay so the title remains readable while seeing Purgatory's atmosphere.
+- **Pause Menu & Web Fullscreen:** Implemented the pause overlay (`scripts/ui/pause_menu.gd`, [PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13)) on a `CanvasLayer` with `PROCESS_MODE_ALWAYS` so players can pause midwave. After observing that pressing `Esc` on itch.io webs also caused browsers to exit fullscreen, I added additional keybind `P` as a secondary `pause` input in `project.godot` ([PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)).
 
 ### Joint contributions.
 
 #### Tutorial System
 
-I built the tutorial flow and UI, then combined it directly with the team's core gameplay and scenes by syncing `Conductor.start_music()` and `Conductor.stop_music()` (Jed), connecting `Player.shot_fired` and `Player.dashed` signals to `TimingIndicator` bursts (Jed & Joshua), and spawning a modified `MeleeEnemy` (Ethan & Cory) for the final combat step.
+I built the tutorial flow and UI ([PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)), then combined it directly with the team's core gameplay and scenes by syncing `Conductor.start_music()` and `Conductor.stop_music()` (Jed), connecting `Player.shot_fired` and `Player.dashed` signals to `TimingIndicator` bursts (Jed & Joshua), and spawning a modified `MeleeEnemy` (Ethan & Cory) for the final combat step.
 
 ---
 
@@ -822,12 +822,12 @@ I am claiming Mastered in Versioning and Team Development for coordinating featu
 #### Technical Approach
 Working in a 6 person team repository can cause issues such as  merge conflicts, so I structured my code around smaller feature branches and made sure to create pull requests for each implementation in case we needed to revert anything. 
 
-1. **Feature Branches:** Developed important features (player movement/dash, title screen, pause menu, and narrative tutorial) on dedicated branches rather than committing directly to `main`. 
+1. **Feature Branches:** Developed important features (player movement/dash, title screen, pause menu, and narrative tutorial) on dedicated branches rather than committing directly to `main` ([PR #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/1), [PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13), [PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)). 
 2. Instead of editing my teammates' core scripts (`conductor.gd`, `timing_indicator.gd`, or `melee_enemy.gd`) to support the tutorial and menus, I connected to their existing signals (`player.shot_fired`, `player.dashed`, `enemy.enemy_death`) and autoloads (`Conductor`, `PlayerStats`). This prevented merge conflicts while teammates were simultaneously working on boss AI and timing windows. 
 3. Coordinated with teammates on Discord. For example, deciding on who works on what feature like an interactive tutorial which I took up.
 
 #### Development and Iteration
-In the beginning, editing shared scenes like `main.tscn` alongside teammates created merge conflicts. By making the Title Screen (`title_screen.tscn`), Pause Menu (`pause_menu.tscn`), and Tutorial (`tutorial.tscn`) into different scenes, teammates could iterate on `main.tscn`, boss behavior, and card upgrades at the same time while I built and tested the menu and onboarding independently. 
+In the beginning, editing shared scenes like `main.tscn` alongside teammates created merge conflicts. By making the Title Screen (`title_screen.tscn`), Pause Menu (`pause_menu.tscn`), and Tutorial (`tutorial.tscn`) into different scenes, teammates could iterate on `main.tscn`, boss behavior, and card upgrades at the same time while I built and tested the menu and onboarding independently ([PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13), [PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24)). 
 
 #### Testing and Evaluation 
 Before pushing or merging feature branches, I double checked if there were bugs in Godot to make sure there was nothing broken. All of my merges did not have conflicts and didn’t require much review to be approved since all the implemented features were in its own scene. Having code reviews definitely could have helped in the case that there are duplicate implementations or bugs.
@@ -836,8 +836,16 @@ Before pushing or merging feature branches, I double checked if there were bugs 
 I created feature commits, branches, and pull requests for player movement/dash, title screen, pause menu, tutorial, and coordinated merges. There are descriptions of each of my implementations in the pull requests. AI was useful for addressing bugs and guiding me on the correct approach to implement a feature.
 
 #### Supporting Evidence
+- [`PR #1: Implement horde survival base mechanics`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/1)
+- [`PR #13: Add Title Screen and Pause Menu UI`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13)
+- [`PR #24: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24)
+- [`PR #32: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)
 - [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd)
 - [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd)
+
+<img width="1026" height="439" alt="Screenshot 2026-12-11 045428" src="https://github.com/user-attachments/assets/ac1be9e3-d7d3-4e22-924f-57de15294c21" />
+
+---
 
 ### Claim 2: Debugging and Testing - Mastered 
 
@@ -851,12 +859,12 @@ I am claiming Mastered in Debugging and Testing for figuring out state transitio
 #### Technical Approach 
 When debugging physics and UI in Godot, I focused on state transitions by itself and found edge cases: 
 
-1. **Tutorial System Desynchronization:** At the start of coding the tutorial, I used an independent BPM timer and angle based hit checks, which was out of sync with FMOD's time and ignored `PlayerStats` timing windows. Rather than tuning the numbers, I changed `tutorial.gd` to sync to `Conductor.start_music()`, `player.shot_fired`, and `player.dashed`, and tested with a new `user://save_data.cfg` state to check for progress across the 4 steps of the tutorial. 
-2. **Web Fullscreen & Pause:** On the itch.io, pressing `Esc` exited the browser fullscreen while also toggling pause. I recreated the behavior in the website, and verified that the input created issues. I then added `P` as a second pause binding
+1. **Tutorial System Desynchronization:** At the start of coding the tutorial, I used an independent BPM timer and angle based hit checks, which was out of sync with FMOD's time and ignored `PlayerStats` timing windows. Rather than tuning the numbers, I changed `tutorial.gd` to sync to `Conductor.start_music()`, `player.shot_fired`, and `player.dashed`, and tested with a new `user://save_data.cfg` state to check for progress across the 4 steps of the tutorial ([PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)). 
+2. **Web Fullscreen & Pause:** On the itch.io, pressing `Esc` exited the browser fullscreen while also toggling pause. I recreated the behavior in the website, and verified that the input created issues. I then added `P` as a second pause binding ([PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32))
 3. There were also many occasions where there were singular letter errors between the nodes and code, causing functions to not work properly which I learned to fix
 
 #### Development and Iteration 
-**Enemy testing in tutorial:** Spawning a `MeleeEnemy` in Step 4 initially allowed the enemy to lunge and damage the player while they were reading instructions. By changing `collision_damage = 0.0`, `lunge_speed = 0.0`, and `speed = 45.0` on the tutorial instance, players can safely test and learn the combat without having to worry about dying in the tutorial. 
+**Enemy testing in tutorial:** Spawning a `MeleeEnemy` in Step 4 initially allowed the enemy to lunge and damage the player while they were reading instructions. By changing `collision_damage = 0.0`, `lunge_speed = 0.0`, and `speed = 45.0` on the tutorial instance, players can safely test and learn the combat without having to worry about dying in the tutorial ([PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)). 
 
 #### Testing and Evaluation 
 I verified each fix with test cases before merging:
@@ -868,9 +876,11 @@ I verified each fix with test cases before merging:
 I wrote the basic player physics/dash logic, tutorial tests, and pause menu input handling. 
 
 #### Supporting Evidence 
+- [`PR #24: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24) & [`PR #32: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)
 - [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd) - Synced 4 step onboarding test connected to `Conductor`, `Player` signals, and safe `MeleeEnemy`.
 - [`pause_menu.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd) & [`project.godot`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/project.godot) - `P` key binding
 
+---
 
 ### Claim 3: Code Standards and Review - Developed 
 
@@ -888,10 +898,10 @@ Across the scripts that I wrote, I followed the Godot style implementation and n
 
 - **Enums readability:** Used named `enum` states (`enum Step { MOVE, SHOOT_ON_BEAT, DASH_ON_BEAT, BANISH_ENEMY, COMPLETE }`) and exposed tuning constants through `@export` (`dash_speed`, `dash_duration`, `dash_cooldown`, `pan_speed`, `main_scene_path`) so teammates could change parameters in the Inspector without modifying code. 
 
-- **Duplication:** When upgrading `tutorial.gd` from an initial base, I replaced duplicated timing calculations and custom UI bars with syncing to the team's shared `TimingJudge.TimingGrade` enum and `TimingIndicator` node, making the rhythm functions more connected and less confusing.
+- **Duplication:** When upgrading `tutorial.gd` from an initial base, I replaced duplicated timing calculations and custom UI bars with syncing to the team's shared `TimingJudge.TimingGrade` enum and `TimingIndicator` node, making the rhythm functions more connected and less confusing ([PR #24](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/24), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)).
 
  #### Development and Iteration 
-During iteration on `player.gd` and `tutorial.gd`, I cleaned up early shortcuts in the beginning code, such as replacing hardcoded scenes with `@export_file("*.tscn")`, getting savefiles writes into `tutorial_done()`, and separating UI updates `update_step_ui()` from input 
+During iteration on `player.gd` and `tutorial.gd`, I cleaned up early shortcuts in the beginning code, such as replacing hardcoded scenes with `@export_file("*.tscn")`, getting savefiles writes into `tutorial_done()`, and separating UI updates `update_step_ui()` from input ([PR #13](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13), [PR #32](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32))
 
 #### Testing and Evaluation 
 After each change, I ran through the full player movement, dash, pause, and tutorial moves to confirm gameplay behavior is same but cleaner
@@ -901,10 +911,11 @@ I wrote and changed `player.gd`, `title_screen.gd`, `pause_menu.gd`, and `tutori
 
 #### Supporting Evidence 
 
+- [`PR #13: Add Title Screen and Pause Menu UI`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/13) & [`PR #32: Narrative tutorial`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/pull/32)
 - [`player.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/player.gd) - Typed signals, `@export` movement/dash tuning parameters
 - [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd) - Enum, typed signals, and `_update_step_ui()` / `tutorial_done()` - 
 - [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd) 
-- [`pause_menu.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd) - Clean `@export_file` scene and snake case names 
+- [`pause_menu.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd) - Clean `@export_file` scene and snake case names
 
 
 ---
