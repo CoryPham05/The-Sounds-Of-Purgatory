@@ -785,8 +785,8 @@ As outlined in our initial plan, bullet-hell / heaven survival games with rhythm
 
 #### Narrative 4 Step Tutorial Onboarding
 
-Rather than presenting a wall of text to teach the player, I structured the tutorial as a progressive, interactive prologue connected with the *The Sounds of Purgatory*'s story (the fallen musician awakening in Purgatory and bargaining with an unknown entity for rebirth):
-1. **Prologue — Awakening in Purgatory (Movement):** Requires the player to move `500 px` with `WASD` to learn movement controls.
+Rather than presenting a wall of text to teach the player, I structured the tutorial as a progressive, interactive prologue connected with the *The Sounds of Purgatory*'s story (the fallen musician awakening in Purgatory and surviving waves for rebirth):
+1. **Prologue: Awakening in Purgatory (Movement):** Requires the player to move `500 px` with `WASD` to learn movement controls.
 2. **I. Tune your Instrument (On-Beat Shooting):** Requires making `5` on-beat shots (`PERFECT` or `GOOD`), teaching the on beat and one shot mechanics.
 3. **II. Dash with Tempo (Rhythm Dash):** Requires making `3` on-beat dashes with `WASD + Space`, demonstrating longer dashes and cooldown refunds on `PERFECT` timing.
 4. **III. Banish the Lost Soul (Combat Test):** Spawns a `MeleeEnemy` instance (`collision_damage` and `lunge_speed` zeroed to avoid tutorial death) so the player can practice aiming and defeating an enemy on the beat before entering `main.tscn`.
@@ -794,5 +794,18 @@ Rather than presenting a wall of text to teach the player, I structured the tuto
 #### First Time Tutorial & Skip Feature
 
 To give the player more control, I implemented state tracking using Godot's `ConfigFile` (`user://save_data.cfg`). Clicking **Play** on the Title Screen automatically launches the narrative tutorial on a player's first session. Once the player finishes Step 4 or clicks **Skip Tutorial >>**, `tutorial_done = true` is saved to disk and IndexedDB web, making subsequent **Play** clicks directly into `main.tscn` while changing the Title Screen's secondary button to **Replay Tutorial**.
+
+### Contributions outside of roles.
+
+#### Title Screen Procedural Backdrop & Pause Menu
+
+* **Procedural Title Screen:** Replaced the black title screen background (`scenes/ui/title_screen.tscn`, `scripts/ui/title_screen.gd`) with a `SubViewportContainer` displaying Joshua's custom procedural environment  (`environment_material.tres`), smoothly panning across the map behind a dark overlay so the title remains readable while seeing Purgatory's atmosphere.
+* **Pause Menu & Web Fullscreen:** Implemented the pause overlay (`scripts/ui/pause_menu.gd`) on a `CanvasLayer` with `PROCESS_MODE_ALWAYS` so players can pause midwave. After observing that pressing `Esc` on itch.io webs also caused browsers to exit fullscreen, I added additional keybind `P` as a secondary `pause` input in `project.godot`.
+
+### Joint contributions.
+
+#### Tutorial System
+
+I built the tutorial flow and UI, then combined it directly with the team's core gameplay and scenes by syncing `Conductor.start_music()` and `Conductor.stop_music()` (Jed), connecting `Player.shot_fired` and `Player.dashed` signals to `TimingIndicator` bursts (Jed & Joshua), and spawning a modified `MeleeEnemy` (Ethan & Cory) for the final combat step.
 
 ---
