@@ -745,13 +745,13 @@ Organizing files as needed and making sure that `enemy.gd` was working so other 
 
 ---
 
-### Claim 4: Debugging and Testing - Developed
+### Claim 4: Debugging and Testing - Mastered
 
 **GitHub Username: Etnwong**   
 **Relevant Game System(s): Debugging, Playtesting, Feedbacks from Others, Balances on Enemies/Bosses/Player** 
 
 #### Claim 
-I am claiming Developed for Debugging and Testing for finding bugs and changes that needed to be made to enemy logic. Playtesters were able to provide feedback on the game state in a google form that I shared whenever I asked people to playtest the game. I used that feedback to make tweaks to the difficulty of the game as a whole. 
+I am claiming mastered for Debugging and Testing for finding bugs and changes that needed to be made to enemy logic. Playtesters were able to provide feedback on the game state in a google form that I shared whenever I asked people to playtest the game. I used that feedback to make tweaks to the difficulty of the game as a whole. 
 
 #### Implementation/Technical Approach
 I came in to this project knowing that debugging and playtesting was going to be a close call towards the due date because we needed to polish everything to an acceptable standard. I also knew that debugging would be a huge block for me at least because I was still learning. Look above at `Sub Role: Gameplay Testing` for more specifics
@@ -782,7 +782,7 @@ When playtesting, I wanted to try and understand the problem instead of going in
 Another example was the [summoner "spawning" the player](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png). This was a bug that took a long time for me to fix, and I only understood after Jed found out and explained it to me. 
 
 #### Results/Evaluations
-There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
+There are lot more bugs that I eventually squashed, but the two above examples are pretty good as for why debugging and playtesting is important (at least to me). Debugging is something that a lot of programmers will deal with, and having more brains allows for a solution to either be sovled faster, or for a unique work-around. Gameplay testing is definetly something that needs to be addressed fairly early on because there are a lot of variables that a developer can change for balancing something. It is also important to get others to playtest a game because you may not think of something that another person may think of in a way to break the game. The more playtesters you have, the more brainpower you have for trying to stress-test the game.
 
 As long as you have people to play the game and see if it works, then you have a very basic playtest occuring. But the more people you have and more creative playtesters are, you will inevitable find bugs. Another difficult part of playtesting is finding the cutoff of where the game's difficult is actually hard, or it is a skill issue by the players. We've had mixed options on the game; some people think that it is too easy and needs more enemies and more enemy projectiles. Others say that the game is too hard, and the speed of the enemies need to be lowered, however, a lot of people that we've talked to say that the game is in a good state between starting easy and the bosses being more difficult (and more fun!) The result of debugging and playtesting is a game in the sense of enemy AI is where the enemy and boss systems work consistently and closer to the intended designs where it is a balance point between difficulty and understandability. 
 
