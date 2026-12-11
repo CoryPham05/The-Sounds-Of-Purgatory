@@ -1069,6 +1069,30 @@ Added Sprites to most of the cards and changed card statistics and PlayerStats i
 [`Commit History 4`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/fda773ea7d391edb9603f5629564ee512f3a988d)
 [`Evaluation`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/cory_evidence/supportingEvidence1.png)
 
+### Claim 2: Debugging and Testing - Developed
+
+**GitHub Username:** CoryPham05
+
+**Relevant Game System(s):** 
+
+#### Claim
+I am claiming Developed in Debugging and Testing for being able to locate bugs in why things go unexpectedly depending on certain conditions. This involved finding the bug, how to replicate the bug, and how to make the conditions possible for the bug to happen disappear.
+
+#### Technical Approach
+The first part was finding potential cases for bugs. Usually this involved edge case testing to see if the code is consistent throughout. So before the festival, I went to play a full round of the game to see what came up. One of the most apparent was the collecting two hearts after one boss kill bug which only happened after levelling up twice for some apparent reason. Normally, one boss usually results in one heart fragment, and collecting two hearts automatically triggered the win screen, meaning the range boss gets completely skipped. This was especially bad for the festival, since the whole run could take up to 4 minutes, and having the win screen displayed early was tedious if people wanted to get through the full game.
+
+#### Development and Iteration
+First, I replicated the conditions for the bug. Although it wasn't guaranteed, I needed to put myself in a position where levelling up twice from a single kill was possible. This put me in a situation where I would be Level 5. with 3 or 4 EXP remaining to spare before I leveled up, meaning after I killed the melee boss, which was roughly 100 exp, I could force a double level up to give myself a chance to get the bug. Once the bug occurs, the next step involves finding the reason why. In this case, there was a lot of times when freeing and unfreeing at different frames could cause issues since these instructions probably weren't atomic, and could be prone to race conditions, which meant it can cause weird behavior such as only picking one card after leveling up twice because the cards get freed before the player is able to choose. So having a global variable, which serves as an enforcer that lets the player pick all their cards worked well [`places with global variable` L122, L129, L145](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/main.gd). The double hearts collection was also fixed by just making any duplicate hearts un-pickupable by disabling their collisions once one has been collected from a boss. 
+
+#### Testing and Evaluation 
+Although it was not guaranteed, repeated iterations of testing the conditions for where the bug was previously possible worked well. Ethan and I confirmed that the changes to the code helped mitigate the bugs in at least some sense.
+
+#### Your Contribution 
+Fixed double heart collection bug and one card picked despite multiple level ups bug. Ethan did the hearthalf script for when a boss drops the heart upon death, I just fixed the bugs resulting from that.
+
+#### Supporting Evidence
+[`Commit`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/8aa3bedb9778d9f8a55c000040937ee7989dd9e7)
+
 
 
 
