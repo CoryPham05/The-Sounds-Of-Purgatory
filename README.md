@@ -835,7 +835,43 @@ Before pushing or merging feature branches, I double checked if there were bugs 
 #### Your Contribution 
 I created feature commits, branches, and pull requests for player movement/dash, title screen, pause menu, tutorial, and coordinated merges. There are descriptions of each of my implementations in the pull requests. AI was useful for addressing bugs and guiding me on the correct approach to implement a feature.
 
-#### Supporting Evidence - [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd) & [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd)
+#### Supporting Evidence
+- [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd)
+- [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd)
+
+### Claim 3: Code Standards and Review - Developed 
+
+**GitHub Username:** 2Luxuria
+
+**Relevant Game System(s):** Player controller (`player.gd`), UI scripts, narrative, and tutorial function (`title_screen.gd`, `pause_menu.gd`, `tutorial.gd`). 
+
+#### Claim 
+I am claiming Developed in Code Standards and Review for following Godot conventions like the typing, snake case, and enums. I’ve also changed code to eliminate duplicates.
+
+#### Technical Approach 
+Across the scripts that I wrote, I followed the Godot style implementation and naming conventions:
+
+- **Typing:** Used type annotations on variables, parameters, and return types (`func _completed_tutorial() -> bool`, `var current_step: Step`, `signal dashed(grade: TimingJudge.TimingGrade)` to catch type mismatches.
+
+- **Enums readability:** Used named `enum` states (`enum Step { MOVE, SHOOT_ON_BEAT, DASH_ON_BEAT, BANISH_ENEMY, COMPLETE }`) and exposed tuning constants through `@export` (`dash_speed`, `dash_duration`, `dash_cooldown`, `pan_speed`, `main_scene_path`) so teammates could change parameters in the Inspector without modifying code. 
+
+- **Duplication:** When upgrading `tutorial.gd` from an initial base, I replaced duplicated timing calculations and custom UI bars with syncing to the team's shared `TimingJudge.TimingGrade` enum and `TimingIndicator` node, making the rhythm functions more connected and less confusing.
+
+ #### Development and Iteration 
+During iteration on `player.gd` and `tutorial.gd`, I cleaned up early shortcuts in the beginning code, such as replacing hardcoded scenes with `@export_file("*.tscn")`, getting savefiles writes into `tutorial_done()`, and separating UI updates `update_step_ui()` from input 
+
+#### Testing and Evaluation 
+After each change, I ran through the full player movement, dash, pause, and tutorial moves to confirm gameplay behavior is same but cleaner
+
+#### Your Contribution 
+I wrote and changed `player.gd`, `title_screen.gd`, `pause_menu.gd`, and `tutorial.gd` following Godot standards. 
+
+#### Supporting Evidence 
+
+- [`player.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/player.gd) - Typed signals, `@export` movement/dash tuning parameters
+- [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd) - Enum, typed signals, and `_update_step_ui()` / `tutorial_done()` - 
+- [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd) 
+- [`pause_menu.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/pause_menu.gd) - Clean `@export_file` scene and snake case names 
 
 
 ---
