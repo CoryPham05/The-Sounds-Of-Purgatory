@@ -777,7 +777,7 @@ As the team's Movement and Physics programmer, I implemented the foundational ba
 
 #### Core Movement & Collision 
 
-I implemented the character controller on Godot's `CharacterBody2D` using directional input vectors (`move_left`, `move_right`, `move_up`, `move_down`) originally multiplied by `PlayerStats.player_speed` (`scripts/player.gd`). Using `move_and_slide()` alongside physics layers (`Player` on Layer 1, `Enemies` on Layer 2, `PlayerProjectiles` on Layer 3) made sure of smooth sliding against obstacles and enemy hitboxes without being caught, however it got changed to another mechanic that made more sense.
+I implemented the character controller on Godot's `CharacterBody2D` using directional input vectors (`move_left`, `move_right`, `move_up`, `move_down`) originally multiplied by `PlayerStats.player_speed` (`scripts/player.gd`). Using `move_and_slide()` alongside physics layers (`Player` on Layer 1, `Enemies` on Layer 2, `PlayerProjectiles` on Layer 3) made sure of smooth sliding against obstacles and enemy hitboxes without being caught, however it got changed to another mechanic that made more sense later on. These changes still served as a baseline.
 
 ### Sub-Role: Player Onboarding & Tutorial Design
 
@@ -807,5 +807,35 @@ To give the player more control, I implemented state tracking using Godot's `Con
 #### Tutorial System
 
 I built the tutorial flow and UI, then combined it directly with the team's core gameplay and scenes by syncing `Conductor.start_music()` and `Conductor.stop_music()` (Jed), connecting `Player.shot_fired` and `Player.dashed` signals to `TimingIndicator` bursts (Jed & Joshua), and spawning a modified `MeleeEnemy` (Ethan & Cory) for the final combat step.
+
+---
+
+### Claim 1: Versioning and Team Development - Mastered 
+
+**GitHub Username:** 2Luxuria 
+
+**Relevant Game System(s):** Team Git workflow, feature branching, pull requests, and merges
+
+#### Claim
+I am claiming Mastered in Versioning and Team Development for coordinating feature development across branches, implementing systems like UI, player physics, rhythm, and enemy scenes without breaking `main`, and maintaining communication with teammates during feature merges, playtest, and next steps. 
+
+#### Technical Approach
+Working in a 6 person team repository can cause issues such as  merge conflicts, so I structured my code around smaller feature branches and made sure to create pull requests for each implementation in case we needed to revert anything. 
+
+1. **Feature Branches:** Developed important features (player movement/dash, title screen, pause menu, and narrative tutorial) on dedicated branches rather than committing directly to `main`. 
+2. Instead of editing my teammates' core scripts (`conductor.gd`, `timing_indicator.gd`, or `melee_enemy.gd`) to support the tutorial and menus, I connected to their existing signals (`player.shot_fired`, `player.dashed`, `enemy.enemy_death`) and autoloads (`Conductor`, `PlayerStats`). This prevented merge conflicts while teammates were simultaneously working on boss AI and timing windows. 
+3. Coordinated with teammates on Discord. For example, deciding on who works on what feature like an interactive tutorial which I took up.
+
+#### Development and Iteration
+In the beginning, editing shared scenes like `main.tscn` alongside teammates created merge conflicts. By making the Title Screen (`title_screen.tscn`), Pause Menu (`pause_menu.tscn`), and Tutorial (`tutorial.tscn`) into different scenes, teammates could iterate on `main.tscn`, boss behavior, and card upgrades at the same time while I built and tested the menu and onboarding independently. 
+
+#### Testing and Evaluation 
+Before pushing or merging feature branches, I double checked if there were bugs in Godot to make sure there was nothing broken. All of my merges did not have conflicts and didn’t require much review to be approved since all the implemented features were in its own scene. Having code reviews definitely could have helped in the case that there are duplicate implementations or bugs.
+
+#### Your Contribution 
+I created feature commits, branches, and pull requests for player movement/dash, title screen, pause menu, tutorial, and coordinated merges. There are descriptions of each of my implementations in the pull requests. AI was useful for addressing bugs and guiding me on the correct approach to implement a feature.
+
+#### Supporting Evidence - [`title_screen.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/title_screen.gd) & [`tutorial.gd`](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/the-sounds-of-purgatory/scripts/ui/tutorial.gd)
+
 
 ---
