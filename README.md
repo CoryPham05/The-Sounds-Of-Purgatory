@@ -651,21 +651,21 @@ Noting specific changelogs for whatever I did and communication between groupmat
 
 #### Supporting Evidence 
 <!-- God damn that's a lot of stuff... Hey why are you here??? -->
-[Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts.png)
-[Initial Thoughts Response](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response.png)
-[Initial Thoughts Response RESPONSE](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response%20Response.png)
-[Changelog #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%231.png)
-[Changelog #2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%232.png)
-[Changelog #3](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%233.png)
-[Changelog #4](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%234.png)
-[Add Juice!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/JUICE.png)
-[Jed Solves R Not Despawning](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20R%20Not%20Despawning.png)
-[Jed Solves More Bugs!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png)
-[Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
-[Heart Notification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Team%20Development.png)
-[Example of todo list](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Todo.png)
-[Wave Progression Idea Facilitation](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Wave%20Idea%20Facilitations.png)
-[Safe to Work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png)
+* [Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts.png)
+* [Initial Thoughts Response](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response.png)
+* [Initial Thoughts Response RESPONSE](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Initial%20Thoughts%20Response%20Response.png)
+* [Changelog #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%231.png)
+* [Changelog #2](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%232.png)
+* [Changelog #3](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%233.png)
+* [Changelog #4](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Changelog%20%234.png)
+* [Add Juice!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/JUICE.png)
+* [Jed Solves R Not Despawning](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20R%20Not%20Despawning.png)
+* [Jed Solves More Bugs!](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Jed%20Solves%20More%20Bugs!.png)
+* [Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
+* [Heart Notification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Team%20Development.png)
+* [Example of todo list](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Todo.png)
+* [Wave Progression Idea Facilitation](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Wave%20Idea%20Facilitations.png)
+* [Safe to Work on](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Safe%20to%20Work%20on.png)
 
 ---
 
@@ -709,9 +709,9 @@ The enemy system is divided into shared functionality, and specialized behaviors
 Organizing files as needed and making sure that `enemy.gd` was working so other files can safely rely on it as a parent class. 
 
 #### Supporting Evidence
-[Dash Clarification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Dash%20Clarification.png)
-[Opportunity for more indications of the perfect/good/bad system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%233%20(Accidental%20Discovery).png)
-[Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
+* [Dash Clarification](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20%26%20Dash%20Clarification.png)
+* [Opportunity for more indications of the perfect/good/bad system](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%233%20(Accidental%20Discovery).png)
+* [Rearrangements of files](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Rearrangements.png)
 
 ---
 
@@ -755,14 +755,14 @@ See `Supporting Evidence` below. I also got feedback from
 
 
 #### Supporting Evidence
-[Feedback for Josh #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%231.png)
-[Feedback for Josh #2 / Discovery of possible Player Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%232.png)
-[Roommate Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Roommate%20as%20Playtester.png)
-[Bugs that I eventually got through](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png)
-[Google Form Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Initial%20Thoughts.png)
-[Google Form Replayability Rating](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20replayability.png)
-[Google Form Bugs Found](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Bugs%20Found.png)
-[Google Form Potential Balancing Changes](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Balancing%20Changes.png)
-[Google Form Potential Additions to the Game](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Potential%20Additions.png)
+* [Feedback for Josh #1](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%231.png)
+* [Feedback for Josh #2 / Discovery of possible Player Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Feedback%20for%20Josh%20%232.png)
+* [Roommate Feedback](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Roommate%20as%20Playtester.png)
+* [Bugs that I eventually got through](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/Some%20Bugs%20I%20Discovered.png)
+* [Google Form Initial Thoughts](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Initial%20Thoughts.png)
+* [Google Form Replayability Rating](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20replayability.png)
+* [Google Form Bugs Found](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Bugs%20Found.png)
+* [Google Form Potential Balancing Changes](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Balancing%20Changes.png)
+* [Google Form Potential Additions to the Game](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/ethan_evidence/GF%20Potential%20Additions.png)
 
 ---
