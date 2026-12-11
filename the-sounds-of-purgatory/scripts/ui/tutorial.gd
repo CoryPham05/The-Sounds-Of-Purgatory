@@ -130,25 +130,26 @@ func update_step_ui() -> void:
 	match current_step:
 		Step.MOVE:
 			step_title.text = "PROLOGUE: AWAKENING IN PURGATORY"
-			step_desc.text = "\"The air here is suffocating...\" Use [W, A, S, D] to find your footing in the abyss."
+			step_desc.text = "A sudden accident cut your life short, leaving your soul trapped in Purgatory. You are now consumed by the regret of your unfulfilled potential. Use [W, A, S, D] to find your footing in the abyss."
 			progress_label.text = "Steps Taken: 0 / 500 px"
 		Step.SHOOT_ON_BEAT:
 			step_title.text = "I. TUNE YOUR INSTRUMENT"
-			step_desc.text =  "\"Only music can pierce the dark.\" [LEFT CLICK] as the beat matches the center. Off-beat notes do less damage."
+			step_desc.text =  "\"Only music can pierce the darkness. Survive the wave trials, fallen musician, and earn your rebirth.\" [LEFT CLICK] as the beat hits the center for extra damage"
 			progress_label.text = "Resonant Notes Fired: 0 / 5"
 		Step.DASH_ON_BEAT:
 			step_title.text = "II. DASH WITH TEMPO"
-			step_desc.text = "\"Move with the rhythm before the horde closes in.\" Hold [WASD] and press [SPACE] on the beat (Perfect dashes refund cooldown!)."
+			step_desc.text = "Lost souls wish to drag you down into eternal agony. Hold [WASD] and press [SPACE] on the beat to dash out of danger (Perfect dashes refund cooldown!)."
 			progress_label.text = "Perfect Dashes: 0 / 3"
 		Step.BANISH_ENEMY:
 			step_title.text = "III. BANISH THE LOST SOUL"
-			step_desc.text = "\"A lost soul approaches!\" Aim with your cursor and strike on the beat until it falls."
+			step_desc.text = "A restless soul closes in! Aim with your cursor and strike on the beat to banish it."
 			progress_label.text = "Defeat the Soul"
 		Step.COMPLETE:
-			step_title.text = "THE PERFORMANCE BEGINS"
-			step_desc.text = "\"Your melody holds back the dark. Gather EXP to get upgrade cards.\" [LEFT CLICK] to enter Purgatory!"
-			progress_label.text = "Ready!"
+			step_title.text = "RECLAIM YOUR HEART"
+			step_desc.text = "Draft upgrade cards wisely and gather fragments of your heart to earn a second chance at life. Fail, and your soul remains trapped forever. [LEFT CLICK] or press the button to enter Purgatory!"
+			progress_label.text = "Trial Ready!"
 			skip_button.text = "Enter Purgatory >>"
+			skip_button.modulate = Color("f4e153")
 
 func tutorial_done() -> void:
 	var config := ConfigFile.new()
