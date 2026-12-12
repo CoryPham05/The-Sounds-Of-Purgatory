@@ -1088,7 +1088,31 @@ However, during a playtest (the festival) one bug came up with the wave manager 
 
 The code for the wave manager and conductor was developed by me, besides the FMod integration and a few bug fixes
 
----
+### Competency 2: Debugging and Testing - Developed
+#### Note: This claim was written after the 3:00 PM deadline. If this invalidates the claim, I am completely okay with that. I'm just continuing to write it anyways
+
+I reviewed teammate's branches whenever bugs arose and was able to fix several bugs in systems beside my own.
+
+#### Technical Approach
+
+As systems and features continued to be added, different bugs started emerging within some of them. Our approach to reporting bugs was simply to ask in our group chat for a second pair of eyes, which solved the problem, especially when the fixes were simple but very hard to spot.
+
+#### Development and Iteration
+
+I fixed [two major bugs](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/blob/main/Comptency_Claims_Picture_Evidence/jed_evidence/bug%20list.png) early in the project:
+
+1. Ranged enemies wouldn't despawn after a wave when others did
+2. The player would randomly teleport to a summoner sometimes.
+
+To fix these, I went to the teammate's code and used a rubber-duck debug method along with print statements. For the first one, I noticed that the wave is cleared by freeing all nodes of the type "Enemies." So, I looked at the ranged enemy scene, and after seeing it didn't have that group, [I added it](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/dbdf80ddec25adc2a285b2949de5170d4699f457#diff-6d08baf818fac38c66655d79935a1979836286824f6c6e5c16466995cbdcd77f), which fixed the bug. For the second one, I saw that the player was teleporting when a minion spawned. Then, looking at the minion spawning code, I noticed that a minion was added to the scene, and then being teleported to the summoner. Thinking those two are linked (perhaps by collision), I changed the order of [spawning / teleporting](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/58ddcf43166e9f6722287bdd97c3cbce5c9b6855), fixing the bug.
+
+#### Testing and Evaluation
+
+I made sure my implementation worked locally, and then said my potential fix in the group chat and committed it onto the branch, [describing the bug and the fix in the commit](https://github.com/CoryPham05/The-Sounds-Of-Purgatory/commit/58ddcf43166e9f6722287bdd97c3cbce5c9b6855). Once I got feedback that the fix worked, then I felt more confident merging the branch to main
+
+### Your Contribution
+
+While the systems I debugged in this claim were not mine, the fixes were my idea.
 
 ## Member: Cory Pham (GitHub: CoryPham05, Email: copha@ucdavis.edu)
 
